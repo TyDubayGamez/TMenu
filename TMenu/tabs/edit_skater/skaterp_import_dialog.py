@@ -1,17 +1,5 @@
-"""
-skaterp_import_dialog.py
-========================
-The popup shown after a skater.p has been picked in EDIT SKATER > RECIPES.
-
-    SAVE SKATER   dropdown of the skaters found in the save
-    TO SLOT       Skater 1-5 on the PS3
-    IMPORT SELECTED   one save skater -> one slot
-    IMPORT ALL        save skater N -> slot N, for every skater found
-
-The dialog itself never touches the PS3. It builds a list of (slot, recipe)
-pairs and hands it to `import_fn`, which does the writing (off the GUI thread)
-and reports back through `show_result(ok, message)`.
-"""
+"""skaterp_import_dialog.py
+The popup shown after a skater.p has been picked in EDIT SKATER > RECIPES."""
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget
@@ -23,6 +11,7 @@ FIELD_W = 260
 
 
 def _label(parent, text, wrap=True, center=True):
+    """Label."""
     lbl = MetroLabel(parent, text=text)
     lbl.setWordWrap(wrap)
     if center:
@@ -32,6 +21,7 @@ def _label(parent, text, wrap=True, center=True):
 
 class SkaterPImportDialog(MetroForm):
 
+    """Skaterpimportdialog."""
     def __init__(self, parent, sp, export_folder, default_slot, import_fn, slots=5):
         super().__init__("Import Skater.p", heading="Import Skater.p", size=DIALOG_SIZE,
                          style=getattr(parent, "metro_style", None),
@@ -89,6 +79,7 @@ class SkaterPImportDialog(MetroForm):
         self._start([(i, r) for i, r in enumerate(self._sp.skaters, 1)])
 
     def _start(self, pairs):
+        """Start."""
         self.status.setText("Importing...")
         self._set_busy(True)
         if not self._import_fn(pairs):          # refused before starting (not connected, ...)

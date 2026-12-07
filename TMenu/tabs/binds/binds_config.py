@@ -1,50 +1,5 @@
-"""
-binds_config.py
-================
-Load/save for BINDS' own binds.json (lives in data/, next to settings.json -
-see app_paths.data_dir()). Same defensive style as settings.py: a missing,
-broken, or partial file just falls back to "nothing bound" rather than
-crashing, and unknown/renamed action ids are silently dropped instead of
-carried forward as dead entries.
-
-Every action lives under an id of the form "<group_key>:<item_key>" -
-see binds_data.BIND_GROUPS/get_item() for what those mean and how the UI
-(binds_tab.py) builds one.
-
-Shape on disk:
-    {
-        "toggle_binds": {
-            "onboard_toggle:no_fall_damage": "ctrl+f9",
-            "debug:debug_cam": "f9"
-        },
-        "value_binds": {
-            "adjustables_onboard:ollie_height": [
-                {"hotkey": "1", "value": 5.0},
-                {"hotkey": "2", "value": 12.0}
-            ]
-        }
-    }
-
-toggle_binds is one hotkey per action - re-binding replaces the old one,
-same as before. value_binds is different: an adjustable/visual field can
-have several hotkeys at once, each jumping straight to its own stored
-value - there's no separate "reset" bind; pressing a value hotkey again
-while that field is already sitting at that exact value puts it back to
-its own vanilla default instead (see binds_tab.py's make_value_fire_handler
-for that toggle-back logic - this module only stores the value each hotkey
-jumps to, not any "currently applied" state, which is re-derived from
-memory every time the hotkey fires). Nothing here actually fires these -
-see binds_runtime.py's KeyboardBindRouter for that; this module is purely
-the on-disk representation plus validation against binds_data's registry (a
-saved id that no longer exists, or whose group changed kind, is dropped
-rather than kept around as a dead entry that can never fire).
-
-EXPORT/IMPORT (the BINDS tab's own buttons, not auto-save) share this same
-class: export_to() just calls save() at a different path, import_from()
-loads that path's content into memory (validating the same way normal load
-does) and then writes it back out to the real binds.json so the import
-sticks around on the next launch too.
-"""
+"""binds_config.py
+Load/save for BINDS' own binds.json (lives in data/, next to settings.json - see app_paths.data_dir())."""
 
 import json
 import os

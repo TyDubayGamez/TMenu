@@ -1,30 +1,5 @@
-"""
-challenge_data.py
-==================
-Address/value data for the top-level CHALLENGE tab (PARTY PLAY and TIMERS
-subtabs - see challenge_tab.py).
-
-All addresses are plain 8-digit PS3 addresses. The ones that came from a
-Cheat Engine table as 9 digits (3xxxxxxxx) have had their leading "3"
-dropped, e.g. 3309848F8 -> 309848F8.
-
-PARTY PLAY
-    PARTY_PLAY_TOGGLES      "Better Party Play" - a normal on/off toggle
-                            (same shape as toggleables_data's toggles, so
-                            BINDS / SAVE CONFIG / RESET handle it as before).
-    ONE_PLAYER_PARTY_PLAY   one-way write of 01 to 3004A487. NOT a normal
-                            toggle: it has no "off", and it only works if
-                            it's pressed in the Party Play player-amount
-                            select screen, WITHOUT changing the selection,
-                            and then X is pressed in-game.
-
-TIMERS
-    TIMER_FIELDS            big-endian float fields (field_widgets specs).
-                            Each one's default is the game's vanilla value,
-                            which is what SET writes if the box is left
-                            empty - so an empty SET (or SET ALL) puts the
-                            timer back to normal.
-"""
+"""challenge_data.py
+Address/value data for the top-level CHALLENGE tab (PARTY PLAY and TIMERS subtabs - see challenge_tab.py)."""
 
 from ui.field_widgets import simple_float_field
 

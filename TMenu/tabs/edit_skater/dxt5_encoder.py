@@ -1,16 +1,11 @@
-"""
-Minimal DXT5 (BC3) block encoder.
-
-Not the fastest or highest-quality possible encoder, but correct and
-dependency-free (just numpy). Good enough for small UI/logo-style textures
-like the 256x128 graphic slots used here.
-"""
+"""Minimal DXT5 (BC3) block encoder."""
 
 import numpy as np
 import struct
 
 
 def _pack_565(r: int, g: int, b: int) -> int:
+    """Pack 565."""
     r5 = (r >> 3) & 0x1F
     g6 = (g >> 2) & 0x3F
     b5 = (b >> 3) & 0x1F
@@ -18,6 +13,7 @@ def _pack_565(r: int, g: int, b: int) -> int:
 
 
 def _unpack_565(v: int):
+    """Unpack 565."""
     r5 = (v >> 11) & 0x1F
     g6 = (v >> 5) & 0x3F
     b5 = v & 0x1F

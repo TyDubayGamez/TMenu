@@ -1,12 +1,5 @@
-"""
-online_data.py
-================
-Address/data constants for the ONLINE tab's four subtabs (CHALLENGES /
-SERVER / TOGGLEABLES / PLAYERS). Mirrors the toggleables_tab /
-toggleables_data split - this file has no UI code, just addresses, presets,
-JSON paths, and the small pack/unpack helpers the ONLINE tab's subtabs
-share.
-"""
+"""online_data.py
+Address/data constants for the ONLINE tab's four subtabs (CHALLENGES / SERVER / TOGGLEABLES / PLAYERS)."""
 
 import os
 import struct
@@ -38,7 +31,6 @@ CHALLENGE_TYPE_FIELD_WIDTH = 32
 # Freeskate toggle (ONLINE > TOGGLEABLES) - just writes the challenge type
 # straight to ADDR_CHALLENGE_TYPE as ascii, same address/mechanism as the
 # CHALLENGES subtab's own "Set Challenge". "22" is the Freeskate challenge
-# type, "53" (Spot Battle) is what it's set back to for off.
 FREESKATE_TYPE_ON = "22"
 FREESKATE_TYPE_OFF = "53"
 
@@ -95,7 +87,6 @@ VEC3_BE = struct.Struct(">fff")  # X, Y, Z packed as big-endian floats
 # -- Reset Player (RTM) -----------------------------------------------------------
 # Patches the function at RESET_FUNC_ADDR from `lwz r9,4(r3)` to `li r9,N`
 # (N = the player's slot, 0-5), pokes the two trigger bytes (the same two as
-# TELEPORT_FLAG_1/2) to 0x02, waits, then puts the original bytes back.
 RESET_FUNC_ADDR = 0x00698244
 RESET_FUNC_ORIG = bytes.fromhex("81230004")
 # TELEPORT_FLAG_1 (...DD0) is the debug cam write - the reset does NOT touch it
@@ -115,8 +106,6 @@ def li_r9(n: int) -> bytes:
 # -- Player list (names of everyone in the online lobby) ------------------------
 # Player 1's name; each following slot sits PLAYER_NAME_STRIDE bytes apart.
 # Read in one go: 5 strides + one name field covers all 6 slots. A name that
-# starts with 0x00 is an empty slot; if player 1's first byte is 0xAB the game
-# isn't in an online lobby yet and the names aren't populated.
 PLAYER_NAME_BASE = 0x300853B8
 PLAYER_NAME_STRIDE = 0xA8
 PLAYER_NAME_MAX = 0x20

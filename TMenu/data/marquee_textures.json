@@ -1,0 +1,3682 @@
+{
+ "ai_skater_01": {
+  "Arm": {
+   "diffuse": "000004DC03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000004E103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000004E403E38818",
+   "normal": "000004E303E38818"
+  },
+  "Feet": {
+   "diffuse": "000004E503E38818",
+   "normal": "000004E603E38818"
+  },
+  "Organ": {
+   "diffuse": "000004E703E38818",
+   "normal": "000004E803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000004E903E38818",
+   "normal": "000004EA03E38818"
+  },
+  "Pants": {
+   "diffuse": "000004EC03E38818",
+   "normal": "000004EB03E38818"
+  },
+  "Hat": {
+   "diffuse": "2C7F38180008004F",
+   "normal": "2C7F381800080050"
+  }
+ },
+ "ai_skater_02": {
+  "Arm": {
+   "diffuse": "000004EF03E38818",
+   "normal": "0000206803E38818",
+   "specular": "0000206903E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000229803E38818"
+  },
+  "Hair": {
+   "diffuse": "000004F003E38818",
+   "normal": "000004F103E38818",
+   "alpha": "000004F203E38818"
+  },
+  "Rostral": {
+   "diffuse": "000004F403E38818",
+   "normal": "0000206A03E38818",
+   "specular": "0000206B03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000227003E38818"
+  },
+  "Torso": {
+   "diffuse": "000004F603E38818",
+   "normal": "000004F503E38818"
+  },
+  "Feet": {
+   "diffuse": "000004F803E38818",
+   "normal": "000004F703E38818"
+  },
+  "Organ": {
+   "diffuse": "000004FA03E38818",
+   "normal": "000004F903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000004FC03E38818",
+   "normal": "000004FB03E38818"
+  },
+  "Pants": {
+   "diffuse": "000004FE03E38818",
+   "normal": "000004FD03E38818"
+  },
+  "Glasses": {
+   "diffuse": "2C7F381800080056",
+   "normal": "2C7F381800080055",
+   "alpha": "2C7F381800080054"
+  },
+  "WristItem": {
+   "diffuse": "2C7F381800080053",
+   "normal": "2C7F381800080052"
+  }
+ },
+ "ai_skater_03": {
+  "Arm": {
+   "diffuse": "000004FF03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000050403E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000050603E38818",
+   "normal": "0000050703E38818"
+  },
+  "Feet": {
+   "diffuse": "0000050803E38818",
+   "normal": "0000050903E38818"
+  },
+  "Organ": {
+   "diffuse": "0000050A03E38818",
+   "normal": "0000050B03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000050C03E38818",
+   "normal": "0000050D03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000050E03E38818",
+   "normal": "0000050F03E38818"
+  },
+  "Hat": {
+   "diffuse": "2C7F38180008005A",
+   "normal": "2C7F381800080059"
+  },
+  "InnerTorso": {
+   "diffuse": "2C7F38180008005C",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F38180008005B"
+  }
+ },
+ "ai_skater_04": {
+  "Arm": {
+   "diffuse": "0000051003E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F38180008005D",
+   "normal": "2C7F38180008005F",
+   "alpha": "2C7F38180008005E"
+  },
+  "Rostral": {
+   "diffuse": "0000051203E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000051403E38818",
+   "normal": "0000051503E38818"
+  },
+  "Feet": {
+   "diffuse": "0000051603E38818",
+   "normal": "0000051703E38818"
+  },
+  "Organ": {
+   "diffuse": "0000051803E38818",
+   "normal": "0000051903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000051A03E38818",
+   "normal": "0000051B03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000051C03E38818",
+   "normal": "0000051D03E38818"
+  },
+  "InnerTorso": {
+   "diffuse": "2C7F381800080061",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F381800080060"
+  }
+ },
+ "ai_skater_05": {
+  "Arm": {
+   "diffuse": "00001E4203E38818",
+   "normal": "0000229103E38818",
+   "specular": "0000229003E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000228F03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001E4703E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "00001E4803E38818",
+   "normal": "00001E4903E38818"
+  },
+  "Feet": {
+   "diffuse": "00001E4A03E38818",
+   "normal": "00001E4B03E38818"
+  },
+  "Organ": {
+   "diffuse": "00001E4C03E38818",
+   "normal": "00001E4D03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000052803E38818",
+   "normal": "0000052903E38818"
+  },
+  "Pants": {
+   "diffuse": "00001E5003E38818",
+   "normal": "00001E5103E38818"
+  }
+ },
+ "ai_skater_06": {
+  "Arm": {
+   "diffuse": "0000051E03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F381800080067",
+   "normal": "2C7F381800080066",
+   "alpha": "2C7F381800080068"
+  },
+  "Rostral": {
+   "diffuse": "0000052003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000052203E38818",
+   "normal": "0000052303E38818"
+  },
+  "Feet": {
+   "diffuse": "0000052403E38818",
+   "normal": "0000052503E38818"
+  },
+  "Organ": {
+   "diffuse": "0000052603E38818",
+   "normal": "0000052703E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "00001E4E03E38818",
+   "normal": "0000052903E38818"
+  },
+  "Pants": {
+   "diffuse": "0000052A03E38818",
+   "normal": "0000052B03E38818"
+  },
+  "InnerTorso": {
+   "diffuse": "00001E5203E38818"
+  }
+ },
+ "ai_skater_07": {
+  "Arm": {
+   "diffuse": "0000054003E38818",
+   "normal": "0000054103E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800020000",
+   "normal": "2C7F381800020003",
+   "specular": "2C7F381800020002",
+   "environment": "000000AE03E38818",
+   "blurmask": "2C7F381800020001"
+  },
+  "Hair": {
+   "diffuse": "0000054203E38818",
+   "normal": "0000054303E38818",
+   "alpha": "0000054403E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000054503E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000227003E38818"
+  },
+  "Torso": {
+   "diffuse": "0000054703E38818",
+   "normal": "0000054803E38818"
+  },
+  "Feet": {
+   "diffuse": "0000054903E38818",
+   "normal": "0000054A03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000051803E38818",
+   "normal": "0000051903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000054D03E38818",
+   "normal": "0000054E03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000054F03E38818",
+   "normal": "0000055003E38818"
+  }
+ },
+ "ai_skater_08": {
+  "Arm": {
+   "diffuse": "0000055103E38818",
+   "normal": "0000206803E38818",
+   "specular": "0000206903E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000229803E38818"
+  },
+  "Hair": {
+   "diffuse": "0000055303E38818",
+   "normal": "0000055403E38818",
+   "alpha": "0000055503E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000055603E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000227003E38818"
+  },
+  "Torso": {
+   "diffuse": "0000055803E38818",
+   "normal": "0000055903E38818"
+  },
+  "Feet": {
+   "diffuse": "0000055A03E38818",
+   "normal": "0000055B03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000051803E38818",
+   "normal": "0000051903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000055F03E38818",
+   "normal": "0000055E03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000056003E38818",
+   "normal": "0000056103E38818"
+  }
+ },
+ "ai_skater_09": {
+  "Arm": {
+   "diffuse": "00001E5303E38818",
+   "normal": "0000206803E38818",
+   "specular": "0000206903E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000229803E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001E5503E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000227003E38818"
+  },
+  "Torso": {
+   "diffuse": "00001E5603E38818",
+   "normal": "00001E5703E38818"
+  },
+  "Feet": {
+   "diffuse": "00001E5803E38818",
+   "normal": "00001E5903E38818"
+  },
+  "Organ": {
+   "diffuse": "00001E5A03E38818",
+   "normal": "00001E5B03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "00001E5D03E38818",
+   "normal": "00001E5C03E38818"
+  },
+  "Pants": {
+   "diffuse": "00001E5E03E38818",
+   "normal": "00001E5F03E38818"
+  },
+  "Hat": {
+   "diffuse": "00001E6003E38818",
+   "normal": "00001E6103E38818"
+  }
+ },
+ "alex_chalmers": {
+  "Arm": {
+   "diffuse": "0000057203E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8303E38818"
+  },
+  "Hair": {
+   "diffuse": "0000057403E38818",
+   "normal": "0000057503E38818",
+   "alpha": "0000057603E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000057703E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000057A03E38818",
+   "normal": "0000057903E38818"
+  },
+  "Feet": {
+   "diffuse": "0000057C03E38818",
+   "normal": "0000057B03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000057D03E38818",
+   "normal": "0000057E03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000058003E38818",
+   "normal": "0000057F03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000058203E38818",
+   "normal": "0000058103E38818"
+  },
+  "Hat": {
+   "diffuse": "0000058303E38818",
+   "normal": "0000058403E38818"
+  }
+ },
+ "andrew_reynolds": {
+  "Arm": {
+   "diffuse": "2C7F381800080A7E",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080A77",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F38180009019E",
+   "normal": "2C7F381800080A84"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080A79",
+   "normal": "2C7F381800080A80",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080A7A",
+   "normal": "2C7F381800080A85"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080A7B",
+   "normal": "2C7F381800080A83"
+  },
+  "Hat": {
+   "diffuse": "2C7F381800080A7C",
+   "normal": "2C7F381800080A81"
+  },
+  "OuterTorso": {
+   "diffuse": "2C7F381800080A7D",
+   "normal": "2C7F381800080A86"
+  }
+ },
+ "andrew_reynolds_prop": {
+  "Accessory": {
+   "diffuse": "2C7F381800172369",
+   "normal": "2C7F381800172368"
+  },
+  "Arm": {
+   "diffuse": "2C7F381800080A7E",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F38180009019E",
+   "normal": "2C7F381800080A84"
+  },
+  "Hat": {
+   "diffuse": "2C7F381800080A7C",
+   "normal": "2C7F381800080A81"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080A79",
+   "normal": "2C7F381800080A80",
+   "environment": "000000AE03E38818"
+  },
+  "OuterTorso": {
+   "diffuse": "2C7F381800080A7D",
+   "normal": "2C7F381800080A86"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080A7B",
+   "normal": "2C7F381800080A83"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080A77",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080A7A",
+   "normal": "2C7F381800080A85"
+  }
+ },
+ "attiba_jefferson": {
+  "Arm": {
+   "diffuse": "0000059103E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F3818000200C8",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000200D0",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000059503E38818",
+   "normal": "0000059603E38818"
+  },
+  "Feet": {
+   "diffuse": "0000059803E38818",
+   "normal": "0000059703E38818"
+  },
+  "Organ": {
+   "diffuse": "0000059903E38818",
+   "normal": "0000059A03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000059B03E38818",
+   "normal": "0000059C03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000059D03E38818",
+   "normal": "0000059E03E38818"
+  },
+  "Hat": {
+   "diffuse": "2C7F3818000200C9",
+   "normal": "2C7F3818000200CB"
+  },
+  "WristItem": {
+   "diffuse": "2C7F3818000200CA",
+   "normal": "2C7F3818000200CF"
+  }
+ },
+ "attiba_jefferson_prop": {
+  "Accessory": {
+   "diffuse": "2C7F381800080047",
+   "normal": "2C7F381800172366"
+  },
+  "Arm": {
+   "diffuse": "0000059103E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000059803E38818",
+   "normal": "0000059703E38818"
+  },
+  "Hat": {
+   "diffuse": "2C7F3818000200C9",
+   "normal": "2C7F3818000200CB"
+  },
+  "Leg": {
+   "diffuse": "2C7F3818000200C8",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Organ": {
+   "diffuse": "0000059903E38818",
+   "normal": "0000059A03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000059D03E38818",
+   "normal": "0000059E03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000200D0",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000059B03E38818",
+   "normal": "0000059C03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000059503E38818",
+   "normal": "0000059603E38818"
+  },
+  "WristItem": {
+   "diffuse": "2C7F3818000200CA",
+   "normal": "2C7F3818000200CF"
+  }
+ },
+ "benny_fairfax": {
+  "Arm": {
+   "diffuse": "2C7F381800080BD1",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F381800080BC4",
+   "normal": "2C7F381800080BCD",
+   "alpha": "2C7F381800080BCF"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080BCB",
+   "normal": "2C7F381800171EC6",
+   "specular": "2C7F381800171EBE",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800080BC9",
+   "normal": "2C7F381800080BC7"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800080BCE",
+   "normal": "2C7F381800080BC8"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080BC5",
+   "normal": "2C7F381800080BD2",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080BCC",
+   "normal": "2C7F381800080BD0"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080BCA",
+   "normal": "2C7F381800080BC6"
+  }
+ },
+ "big_black": {
+  "Arm": {
+   "diffuse": "000005AF03E38818",
+   "normal": "000005B003E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Hair": {
+   "diffuse": "000005B103E38818",
+   "normal": "000005B203E38818",
+   "alpha": "000005B303E38818"
+  },
+  "Rostral": {
+   "diffuse": "000005B403E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Torso": {
+   "diffuse": "000005B603E38818",
+   "normal": "000005B703E38818"
+  },
+  "Feet": {
+   "diffuse": "000005B803E38818",
+   "normal": "000005B903E38818"
+  },
+  "Organ": {
+   "diffuse": "000005BA03E38818",
+   "normal": "000005BB03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000005BD03E38818",
+   "normal": "000005BC03E38818"
+  },
+  "Pants": {
+   "diffuse": "000005BF03E38818",
+   "normal": "000005BE03E38818"
+  },
+  "Hat": {
+   "diffuse": "000005C003E38818",
+   "normal": "000005C103E38818"
+  },
+  "Jewellery": {
+   "diffuse": "000005C203E38818",
+   "normal": "000005C303E38818"
+  }
+ },
+ "brayden_szafranski": {
+  "Arm": {
+   "diffuse": "000005C403E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "000005C603E38818",
+   "normal": "000005C703E38818",
+   "alpha": "000005C803E38818"
+  },
+  "Rostral": {
+   "diffuse": "000005C903E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000005CC03E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "000005CB03E38818"
+  },
+  "Feet": {
+   "diffuse": "000005CE03E38818",
+   "normal": "000005CD03E38818"
+  },
+  "Organ": {
+   "diffuse": "000005CF03E38818",
+   "normal": "000005D003E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000005D203E38818",
+   "normal": "000005D103E38818"
+  },
+  "Pants": {
+   "diffuse": "000005D403E38818",
+   "normal": "000005D303E38818"
+  }
+ },
+ "chris_cole": {
+  "Arm": {
+   "diffuse": "000005D603E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "000005DE03E38818",
+   "normal": "000005DF03E38818"
+  },
+  "Hair": {
+   "diffuse": "000005D903E38818",
+   "normal": "000005D803E38818",
+   "alpha": "000005D703E38818"
+  },
+  "Jewellery": {
+   "diffuse": "000005EA03E38818",
+   "normal": "000005EB03E38818"
+  },
+  "Organ": {
+   "diffuse": "000005E103E38818",
+   "normal": "000005E003E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "000005E503E38818",
+   "normal": "000005E403E38818"
+  },
+  "Rostral": {
+   "diffuse": "000005DB03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000005E203E38818",
+   "normal": "000005E303E38818"
+  },
+  "Torso": {
+   "diffuse": "000005DC03E38818",
+   "normal": "000005DD03E38818"
+  },
+  "WristItem": {
+   "diffuse": "000005E603E38818",
+   "normal": "000005E703E38818"
+  }
+ },
+ "chris_haslam": {
+  "Arm": {
+   "diffuse": "000005EC03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "000005EE03E38818",
+   "normal": "000005EF03E38818",
+   "alpha": "000005F003E38818"
+  },
+  "Rostral": {
+   "diffuse": "000005F103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000005F303E38818",
+   "normal": "000005F403E38818"
+  },
+  "Feet": {
+   "diffuse": "000005F503E38818",
+   "normal": "000005F603E38818"
+  },
+  "Organ": {
+   "diffuse": "000005F703E38818",
+   "normal": "000005F803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000005F903E38818",
+   "normal": "000005FA03E38818"
+  },
+  "Pants": {
+   "diffuse": "000005FB03E38818",
+   "normal": "000005FC03E38818"
+  },
+  "Hat": {
+   "diffuse": "000005FD03E38818",
+   "normal": "000005FE03E38818"
+  },
+  "WristItem": {
+   "diffuse": "2C7F381800080A2D",
+   "normal": "2C7F381800080A2C"
+  }
+ },
+ "coach_frank": {
+  "Arm": {
+   "diffuse": "2C7F38180002021E",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800020221",
+   "normal": "2C7F38180002002A",
+   "specular": "2C7F381800020029",
+   "environment": "000000AE03E38818",
+   "blurmask": "2C7F38180002002B"
+  },
+  "Hair": {
+   "diffuse": "2C7F38180002021D",
+   "normal": "2C7F38180002020F",
+   "alpha": "2C7F381800020218"
+  },
+  "Rostral": {
+   "diffuse": "2C7F38180002021A",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800020214",
+   "normal": "2C7F381800020220"
+  },
+  "Feet": {
+   "diffuse": "2C7F38180002021B",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F38180002020E"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800020212",
+   "normal": "2C7F38180002021F",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800020219",
+   "normal": "2C7F38180002021C"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800020216",
+   "normal": "2C7F38180002020D"
+  },
+  "Hat": {
+   "diffuse": "2C7F381800020210",
+   "normal": "2C7F381800020213"
+  },
+  "Jewellery": {
+   "diffuse": "2C7F381800020211",
+   "normal": "2C7F381800020215"
+  },
+  "WristItem": {
+   "diffuse": "2C7F381800020217",
+   "normal": "2C7F381800020222"
+  }
+ },
+ "colin_mckay": {
+  "Arm": {
+   "diffuse": "000005FF03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000060603E38818",
+   "normal": "0000060503E38818"
+  },
+  "Hat": {
+   "diffuse": "0000060D03E38818",
+   "normal": "0000060E03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000060703E38818",
+   "normal": "0000060803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000060C03E38818",
+   "normal": "0000060B03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000060103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000060A03E38818",
+   "normal": "0000060903E38818"
+  },
+  "Torso": {
+   "diffuse": "0000060303E38818",
+   "normal": "0000060403E38818"
+  }
+ },
+ "cuz": {
+  "SkateBoard": {
+   "diffuse": "0000061E03E38818",
+   "normal": "0000061F03E38818"
+  },
+  "Arm": {
+   "diffuse": "0000061003E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "0000061203E38818",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F38180002022F",
+   "normal": "0000061403E38818",
+   "alpha": "0000061503E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000061603E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000061903E38818",
+   "normal": "0000061803E38818"
+  },
+  "Feet": {
+   "diffuse": "0000061B03E38818",
+   "normal": "0000061A03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000061C03E38818",
+   "normal": "0000061D03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000062103E38818",
+   "normal": "0000062003E38818"
+  }
+ },
+ "cuz_can": {
+  "Arm": {
+   "diffuse": "0000061003E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "0000061203E38818",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F38180002022F",
+   "normal": "0000061403E38818",
+   "alpha": "0000061503E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000061603E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000061903E38818",
+   "normal": "0000061803E38818"
+  },
+  "Feet": {
+   "diffuse": "0000061B03E38818",
+   "normal": "0000061A03E38818"
+  },
+  "Accessory": {
+   "diffuse": "0000062F03E38818",
+   "normal": "0000063003E38818"
+  },
+  "Organ": {
+   "diffuse": "0000061C03E38818",
+   "normal": "0000061D03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000061E03E38818",
+   "normal": "0000061F03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000062103E38818",
+   "normal": "0000062003E38818"
+  }
+ },
+ "dan_drehobl": {
+  "Arm": {
+   "diffuse": "2C7F381800080B77",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080B7F",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800080B83",
+   "normal": "2C7F381800080B82"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800080B81",
+   "normal": "2C7F381800080B76"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800080008",
+   "normal": "2C7F381800080009"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080B85",
+   "normal": "2C7F381800080B84",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080B8D",
+   "normal": "2C7F381800080B8E"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080B7D",
+   "normal": "2C7F381800080B80"
+  },
+  "Hat": {
+   "diffuse": "2C7F381800080B7C",
+   "normal": "2C7F381800080B7B"
+  }
+ },
+ "dan_drehobl_prop": {
+  "Arm": {
+   "diffuse": "2C7F381800080B77",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080B7F",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800080B83",
+   "normal": "2C7F381800080B82"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800080B81",
+   "normal": "2C7F381800080B76"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800080008",
+   "normal": "2C7F381800080009"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080B85",
+   "normal": "2C7F381800080B84",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080B8D",
+   "normal": "2C7F381800080B8E"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080B7D",
+   "normal": "2C7F381800080B80"
+  },
+  "Hat": {
+   "diffuse": "2C7F381800080B7C",
+   "normal": "2C7F381800080B7B"
+  }
+ },
+ "danny_way": {
+  "Arm": {
+   "diffuse": "000002EA03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "000002EC03E38818",
+   "normal": "000002ED03E38818",
+   "alpha": "000002EE03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000002EF03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000002F103E38818",
+   "normal": "000002F203E38818"
+  },
+  "Feet": {
+   "diffuse": "000002F503E38818",
+   "normal": "000002F603E38818"
+  },
+  "Organ": {
+   "diffuse": "000002F703E38818",
+   "normal": "000002F803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000002FA03E38818",
+   "normal": "000002F903E38818"
+  },
+  "Pants": {
+   "diffuse": "000002FB03E38818",
+   "normal": "000002FC03E38818"
+  }
+ },
+ "darren_navarette": {
+  "Arm": {
+   "diffuse": "0000063803E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000064103E38818",
+   "normal": "0000064003E38818"
+  },
+  "Hair": {
+   "diffuse": "0000063903E38818",
+   "normal": "0000063A03E38818",
+   "alpha": "0000063B03E38818"
+  },
+  "Hat": {
+   "diffuse": "0000064803E38818",
+   "normal": "0000064903E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080AAE",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Organ": {
+   "diffuse": "0000064203E38818",
+   "normal": "0000064303E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000064703E38818",
+   "normal": "0000064603E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000063C03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000064503E38818",
+   "normal": "0000064403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000063F03E38818",
+   "normal": "0000063E03E38818"
+  }
+ },
+ "darren_navarette_prop": {
+  "Arm": {
+   "diffuse": "0000063803E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080AAE",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Hair": {
+   "diffuse": "0000063903E38818",
+   "normal": "0000063A03E38818",
+   "alpha": "0000063B03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000063C03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000063F03E38818",
+   "normal": "0000063E03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000064103E38818",
+   "normal": "0000064003E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800080047",
+   "normal": "2C7F381800172366"
+  },
+  "Organ": {
+   "diffuse": "0000064203E38818",
+   "normal": "0000064303E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000064503E38818",
+   "normal": "0000064403E38818"
+  },
+  "Pants": {
+   "diffuse": "0000064703E38818",
+   "normal": "0000064603E38818"
+  },
+  "Hat": {
+   "diffuse": "0000064803E38818",
+   "normal": "0000064903E38818"
+  }
+ },
+ "deerman_of_darkwoods": {
+  "Arm": {
+   "diffuse": "2C7F3818000900D9",
+   "normal": "2C7F3818000900D2",
+   "specular": "2C7F3818000900EA",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F3818000900E3",
+   "normal": "2C7F3818000900EB"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000900E0",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F3818000900DE",
+   "normal": "2C7F3818000900DD"
+  },
+  "Feet": {
+   "diffuse": "2C7F3818000900D7",
+   "normal": "2C7F3818000900D8"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800090115",
+   "normal": "000002F803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F3818000900E6",
+   "normal": "2C7F3818000900E7"
+  },
+  "Pants": {
+   "diffuse": "2C7F3818000900CF",
+   "normal": "2C7F3818000900DF"
+  }
+ },
+ "dem_bones": {
+  "Leg": {
+   "diffuse": "00001E3E03E38818",
+   "normal": "00001E3F03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001E3E03E38818",
+   "normal": "00001E3F03E38818"
+  },
+  "Torso": {
+   "diffuse": "00001E3E03E38818",
+   "normal": "00001E3F03E38818"
+  },
+  "Accessory": {
+   "diffuse": "00001E3E03E38818",
+   "normal": "00001E3F03E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001E3E03E38818",
+   "normal": "00001E3F03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "00001E4003E38818",
+   "normal": "00001E4103E38818"
+  }
+ },
+ "dem_bones_hom": {
+  "Bones_Bicep_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Calf_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Ankle_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Skull": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Hips": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Ankle_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Bicep_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Hand_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Thigh_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Thigh_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Neck": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Toes_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Forearm_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Hand_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Toes_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Lower_Spine": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Forearm_Right": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Calf_Left": {
+   "diffuse": "2C7F38180018000D"
+  },
+  "Bones_Rib_Cage": {
+   "diffuse": "2C7F38180018000D"
+  }
+ },
+ "dennis_busenitz": {
+  "Arm": {
+   "diffuse": "0000065003E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000065203E38818",
+   "normal": "0000065303E38818",
+   "alpha": "0000065403E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000065503E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000065803E38818",
+   "normal": "0000065703E38818"
+  },
+  "Feet": {
+   "diffuse": "0000065A03E38818",
+   "normal": "0000065903E38818"
+  },
+  "Organ": {
+   "diffuse": "0000065B03E38818",
+   "normal": "0000065C03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000065E03E38818",
+   "normal": "0000065D03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000066003E38818",
+   "normal": "0000065F03E38818"
+  },
+  "Hat": {
+   "diffuse": "2C7F3818000900AD",
+   "normal": "2C7F3818000900AE"
+  }
+ },
+ "dennis_busenitz_prop": {
+  "Accessory": {
+   "diffuse": "2C7F381800172377",
+   "normal": "2C7F381800172376"
+  },
+  "Arm": {
+   "diffuse": "0000065003E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000065A03E38818",
+   "normal": "0000065903E38818"
+  },
+  "Hair": {
+   "diffuse": "0000065203E38818",
+   "normal": "0000065303E38818",
+   "alpha": "0000065403E38818"
+  },
+  "Hat": {
+   "diffuse": "2C7F3818000900AD",
+   "normal": "2C7F3818000900AE"
+  },
+  "Organ": {
+   "diffuse": "0000065B03E38818",
+   "normal": "0000065C03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000066003E38818",
+   "normal": "0000065F03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000065503E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000065E03E38818",
+   "normal": "0000065D03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000065803E38818",
+   "normal": "0000065703E38818"
+  }
+ },
+ "eric_koston": {
+  "Arm": {
+   "diffuse": "0000066F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F3818000900CC",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000067103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "0000067503E38818",
+   "normal": "0000067603E38818"
+  },
+  "Organ": {
+   "diffuse": "0000067703E38818",
+   "normal": "0000067803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000067A03E38818",
+   "normal": "0000067903E38818"
+  },
+  "Pants": {
+   "diffuse": "0000067C03E38818",
+   "normal": "0000067B03E38818"
+  },
+  "Hat": {
+   "diffuse": "0000067D03E38818",
+   "normal": "0000067E03E38818"
+  },
+  "OuterTorso": {
+   "diffuse": "0000067303E38818",
+   "normal": "0000067403E38818"
+  },
+  "Jewellery": {
+   "diffuse": "0000066F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  }
+ },
+ "eric_koston_prop": {
+  "Arm": {
+   "diffuse": "0000066F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F3818000900CC",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000067103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "0000067503E38818",
+   "normal": "0000067603E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800080047",
+   "normal": "2C7F381800172366"
+  },
+  "Organ": {
+   "diffuse": "0000067703E38818",
+   "normal": "0000067803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000067A03E38818",
+   "normal": "0000067903E38818"
+  },
+  "Pants": {
+   "diffuse": "0000067C03E38818",
+   "normal": "0000067B03E38818"
+  },
+  "Hat": {
+   "diffuse": "0000067D03E38818",
+   "normal": "0000067E03E38818"
+  },
+  "OuterTorso": {
+   "diffuse": "0000067303E38818",
+   "normal": "0000067403E38818"
+  },
+  "Jewellery": {
+   "diffuse": "0000066F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  }
+ },
+ "giovanni_reda": {
+  "Arm": {
+   "diffuse": "2C7F381800080B6D",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000069303E38818",
+   "normal": "0000069403E38818",
+   "alpha": "0000069203E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000069503E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000069703E38818",
+   "normal": "0000069803E38818"
+  },
+  "Feet": {
+   "diffuse": "0000069903E38818",
+   "normal": "0000069A03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000069B03E38818",
+   "normal": "0000069C03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000069D03E38818",
+   "normal": "0000069E03E38818"
+  },
+  "Pants": {
+   "diffuse": "000006A003E38818",
+   "normal": "0000069F03E38818"
+  },
+  "Hat": {
+   "diffuse": "000006A103E38818",
+   "normal": "000006A203E38818"
+  }
+ },
+ "giovanni_reda_prop": {
+  "Arm": {
+   "diffuse": "2C7F381800080B6D",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000069303E38818",
+   "normal": "0000069403E38818",
+   "alpha": "0000069203E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000069503E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000069703E38818",
+   "normal": "0000069803E38818"
+  },
+  "Feet": {
+   "diffuse": "0000069903E38818",
+   "normal": "0000069A03E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F38180002044C",
+   "normal": "000006AF03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000069B03E38818",
+   "normal": "0000069C03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000069D03E38818",
+   "normal": "0000069E03E38818"
+  },
+  "Pants": {
+   "diffuse": "000006A003E38818",
+   "normal": "0000069F03E38818"
+  },
+  "Hat": {
+   "diffuse": "000006A103E38818",
+   "normal": "000006A203E38818"
+  }
+ },
+ "jake_brown": {
+  "Arm": {
+   "diffuse": "000006B803E38818",
+   "normal": "000006B903E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Hair": {
+   "diffuse": "000006BA03E38818",
+   "normal": "000006BB03E38818",
+   "alpha": "000006BC03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000006BD03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Torso": {
+   "diffuse": "000006BF03E38818",
+   "normal": "000006C003E38818"
+  },
+  "Feet": {
+   "diffuse": "000006C103E38818",
+   "normal": "000006C203E38818"
+  },
+  "Organ": {
+   "diffuse": "000006C303E38818",
+   "normal": "000006C403E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000006C603E38818",
+   "normal": "000006C503E38818"
+  },
+  "Pants": {
+   "diffuse": "000006C803E38818",
+   "normal": "000006C703E38818"
+  },
+  "Hat": {
+   "diffuse": "000006C903E38818",
+   "normal": "000006CA03E38818"
+  }
+ },
+ "jason_dill": {
+  "Arm": {
+   "diffuse": "000004CF03E38818",
+   "normal": "0000229103E38818",
+   "specular": "0000229003E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000228F03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080003",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Rostral": {
+   "diffuse": "000004D103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "2C7F381800171EBE",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800080001",
+   "normal": "2C7F381800080002"
+  },
+  "Feet": {
+   "diffuse": "000004D303E38818",
+   "normal": "000004D403E38818"
+  },
+  "Organ": {
+   "diffuse": "000004D503E38818",
+   "normal": "000004D603E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000004D703E38818",
+   "normal": "000004D803E38818"
+  },
+  "Pants": {
+   "diffuse": "000004D903E38818",
+   "normal": "000004DA03E38818"
+  }
+ },
+ "jerry_hsu": {
+  "Arm": {
+   "diffuse": "000006CB03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "000006CD03E38818",
+   "normal": "000006CE03E38818",
+   "alpha": "000006CF03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000006D003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000006D203E38818",
+   "normal": "000006D303E38818"
+  },
+  "Feet": {
+   "diffuse": "000006D403E38818",
+   "normal": "000006D503E38818"
+  },
+  "Organ": {
+   "diffuse": "000006D603E38818",
+   "normal": "000006D703E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000006D803E38818",
+   "normal": "000006D903E38818"
+  },
+  "Pants": {
+   "diffuse": "000006DA03E38818",
+   "normal": "000006DB03E38818"
+  }
+ },
+ "joey_brezinski": {
+  "Arm": {
+   "diffuse": "2C7F381800080B9C",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080B99",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800080B9D",
+   "normal": "2C7F381800080B9F"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800080B9A",
+   "normal": "2C7F381800080BA2"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080B97",
+   "normal": "2C7F381800080B98",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080BB6",
+   "normal": "2C7F381800080BA6"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080BA0",
+   "normal": "2C7F381800080B9E"
+  },
+  "Hat": {
+   "diffuse": "2C7F381800080B9B",
+   "normal": "2C7F381800080BA1"
+  }
+ },
+ "john_cardiel": {
+  "Arm": {
+   "diffuse": "000006F903E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080B6A",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Hair": {
+   "diffuse": "000006FB03E38818",
+   "normal": "000006FC03E38818",
+   "alpha": "000006FD03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000006FE03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000070003E38818",
+   "normal": "0000070103E38818"
+  },
+  "Feet": {
+   "diffuse": "0000070203E38818",
+   "normal": "0000070303E38818"
+  },
+  "Organ": {
+   "diffuse": "0000070403E38818",
+   "normal": "0000070503E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000070603E38818",
+   "normal": "0000070703E38818"
+  },
+  "Pants": {
+   "diffuse": "0000070803E38818",
+   "normal": "0000070903E38818"
+  }
+ },
+ "john_cardiel_prop": {
+  "Arm": {
+   "diffuse": "000006F903E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080B6A",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Hair": {
+   "diffuse": "000006FB03E38818",
+   "normal": "000006FC03E38818",
+   "alpha": "000006FD03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000006FE03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000070003E38818",
+   "normal": "0000070103E38818"
+  },
+  "Feet": {
+   "diffuse": "0000070203E38818",
+   "normal": "0000070303E38818"
+  },
+  "Accessory": {
+   "diffuse": "0000062F03E38818",
+   "normal": "0000063003E38818"
+  },
+  "Organ": {
+   "diffuse": "0000070403E38818",
+   "normal": "0000070503E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000070603E38818",
+   "normal": "0000070703E38818"
+  },
+  "Pants": {
+   "diffuse": "0000070803E38818",
+   "normal": "0000070903E38818"
+  }
+ },
+ "john_rattray": {
+  "Arm": {
+   "diffuse": "0000070C03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000071503E38818",
+   "normal": "0000071603E38818"
+  },
+  "Hair": {
+   "diffuse": "0000070E03E38818",
+   "normal": "0000070F03E38818",
+   "alpha": "0000071003E38818"
+  },
+  "Hat": {
+   "diffuse": "0000071D03E38818",
+   "normal": "0000071E03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000071703E38818",
+   "normal": "0000071803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000071B03E38818",
+   "normal": "0000071C03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000071103E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000071903E38818",
+   "normal": "0000071A03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000071403E38818",
+   "normal": "0000071303E38818"
+  }
+ },
+ "josh_kalis": {
+  "Arm": {
+   "diffuse": "2C7F3818000200D3",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F3818000200D4",
+   "normal": "2C7F3818000200E2",
+   "alpha": "2C7F3818000200E1"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000200E9",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F3818000200D5",
+   "normal": "2C7F3818000200DC"
+  },
+  "Feet": {
+   "diffuse": "2C7F3818000200D6",
+   "normal": "2C7F3818000200DE"
+  },
+  "Organ": {
+   "diffuse": "2C7F3818000200E8",
+   "normal": "2C7F3818000200E7",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800020230",
+   "normal": "0000071A03E38818"
+  },
+  "Pants": {
+   "diffuse": "2C7F3818000200D7",
+   "normal": "2C7F3818000200DD"
+  },
+  "Hat": {
+   "diffuse": "2C7F3818000200D8",
+   "normal": "2C7F3818000200DB"
+  },
+  "Jewellery": {
+   "diffuse": "2C7F3818000200E0",
+   "normal": "2C7F3818000200DF"
+  }
+ },
+ "josh_kalis_prop": {
+  "Accessory": {
+   "diffuse": "2C7F381800172375",
+   "normal": "2C7F381800172374"
+  },
+  "Arm": {
+   "diffuse": "2C7F3818000200D3",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F3818000200D6",
+   "normal": "2C7F3818000200DE"
+  },
+  "Hair": {
+   "diffuse": "2C7F3818000200D4",
+   "normal": "2C7F3818000200E2",
+   "alpha": "2C7F3818000200E1"
+  },
+  "Hat": {
+   "diffuse": "2C7F3818000200D8",
+   "normal": "2C7F3818000200DB"
+  },
+  "Jewellery": {
+   "diffuse": "2C7F3818000200E0",
+   "normal": "2C7F3818000200DF"
+  },
+  "Organ": {
+   "diffuse": "2C7F3818000200E8",
+   "normal": "2C7F3818000200E7",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "2C7F3818000200D7",
+   "normal": "2C7F3818000200DD"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000200E9",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800020230",
+   "normal": "0000071A03E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F3818000200D5",
+   "normal": "2C7F3818000200DC"
+  }
+ },
+ "lizard_king": {
+  "Arm": {
+   "diffuse": "2C7F3818000900F3",
+   "normal": "0000223803E38818",
+   "specular": "0000223703E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223603E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F381800090102",
+   "normal": "2C7F381800090101",
+   "alpha": "2C7F381800090103"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000900FB",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F3818000900EE",
+   "normal": "2C7F3818000900ED"
+  },
+  "Feet": {
+   "diffuse": "2C7F3818000900F2",
+   "normal": "2C7F3818000900F1"
+  },
+  "Organ": {
+   "diffuse": "2C7F3818000900FD",
+   "normal": "2C7F3818000900FC",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F3818000900F9",
+   "normal": "2C7F3818000900FA"
+  },
+  "Pants": {
+   "diffuse": "2C7F3818000900F0",
+   "normal": "2C7F3818000900EF"
+  }
+ },
+ "lizard_king_prop": {
+  "Accessory": {
+   "diffuse": "00001FEC03E38818",
+   "normal": "00001FEB03E38818"
+  },
+  "Arm": {
+   "diffuse": "2C7F3818000900F3",
+   "normal": "0000223803E38818",
+   "specular": "0000223703E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223603E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F3818000900F2",
+   "normal": "2C7F3818000900F1"
+  },
+  "Hair": {
+   "diffuse": "2C7F3818000901BC",
+   "normal": "2C7F381800090101",
+   "alpha": "2C7F381800090103"
+  },
+  "Organ": {
+   "diffuse": "2C7F3818000900FD",
+   "normal": "2C7F3818000900FC",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "2C7F3818000900F0",
+   "normal": "2C7F3818000900EF"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000900FB",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F3818000900F9",
+   "normal": "2C7F3818000900FA"
+  },
+  "Torso": {
+   "diffuse": "2C7F3818000900EE",
+   "normal": "2C7F3818000900ED"
+  }
+ },
+ "lucas_puig": {
+  "Arm": {
+   "diffuse": "0000071F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000072803E38818",
+   "normal": "0000072903E38818"
+  },
+  "Hair": {
+   "diffuse": "0000072103E38818",
+   "normal": "0000072203E38818",
+   "alpha": "0000072303E38818"
+  },
+  "Organ": {
+   "diffuse": "0000072A03E38818",
+   "normal": "0000072B03E38818"
+  },
+  "Pants": {
+   "diffuse": "2C7F3818000900AA",
+   "normal": "2C7F3818000900A9"
+  },
+  "Rostral": {
+   "diffuse": "0000072403E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000072C03E38818",
+   "normal": "0000072D03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000072703E38818",
+   "normal": "0000072603E38818"
+  }
+ },
+ "marc_johnson": {
+  "Arm": {
+   "diffuse": "0000073203E38818",
+   "normal": "0000073303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000073403E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000073603E38818",
+   "normal": "0000073703E38818"
+  },
+  "Feet": {
+   "diffuse": "0000073803E38818",
+   "normal": "0000073903E38818"
+  },
+  "Organ": {
+   "diffuse": "0000073A03E38818",
+   "normal": "0000073B03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000073C03E38818",
+   "normal": "0000073D03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000073E03E38818",
+   "normal": "0000073F03E38818"
+  },
+  "Hat": {
+   "diffuse": "0000074003E38818",
+   "normal": "0000074103E38818"
+  }
+ },
+ "mark_appleyard": {
+  "Arm": {
+   "diffuse": "0000074203E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000074403E38818",
+   "normal": "0000074503E38818",
+   "alpha": "0000074603E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000074703E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000074903E38818",
+   "normal": "0000074A03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000074B03E38818",
+   "normal": "0000074C03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000074D03E38818",
+   "normal": "0000074E03E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000075003E38818",
+   "normal": "0000074F03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000075103E38818",
+   "normal": "0000075203E38818"
+  },
+  "Hat": {
+   "diffuse": "0000075303E38818",
+   "normal": "0000075403E38818"
+  }
+ },
+ "michael_burnette": {
+  "Arm": {
+   "diffuse": "0000075503E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000075703E38818",
+   "normal": "0000075803E38818",
+   "alpha": "0000075903E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000075A03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000075C03E38818",
+   "normal": "0000075D03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000075E03E38818",
+   "normal": "0000075F03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000076003E38818",
+   "normal": "0000076103E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000076203E38818",
+   "normal": "0000076303E38818"
+  },
+  "Pants": {
+   "diffuse": "0000076503E38818",
+   "normal": "0000076403E38818"
+  }
+ },
+ "michael_burnette_prop": {
+  "Arm": {
+   "diffuse": "0000075503E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000075703E38818",
+   "normal": "0000075803E38818",
+   "alpha": "0000076A03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000075A03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000075C03E38818",
+   "normal": "0000075D03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000075E03E38818",
+   "normal": "0000075F03E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800080047",
+   "normal": "2C7F381800172366"
+  },
+  "Organ": {
+   "diffuse": "0000076003E38818",
+   "normal": "0000076103E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000076203E38818",
+   "normal": "0000076303E38818"
+  },
+  "Pants": {
+   "diffuse": "0000076503E38818",
+   "normal": "0000076403E38818"
+  }
+ },
+ "mike_carroll": {
+  "Arm": {
+   "diffuse": "0000078B03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000078C03E38818",
+   "normal": "0000078D03E38818",
+   "alpha": "0000078E03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000079003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000079203E38818",
+   "normal": "0000079103E38818"
+  },
+  "Feet": {
+   "diffuse": "0000079303E38818",
+   "normal": "0000079403E38818"
+  },
+  "Organ": {
+   "diffuse": "0000079503E38818",
+   "normal": "0000079603E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000079803E38818",
+   "normal": "0000079703E38818"
+  },
+  "Pants": {
+   "diffuse": "0000079903E38818",
+   "normal": "0000079A03E38818"
+  }
+ },
+ "mike_carroll_prop": {
+  "Accessory": {
+   "diffuse": "2C7F381800172369",
+   "normal": "2C7F381800172368"
+  },
+  "Arm": {
+   "diffuse": "0000078B03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000079303E38818",
+   "normal": "0000079403E38818"
+  },
+  "Hair": {
+   "diffuse": "0000078C03E38818",
+   "normal": "0000078D03E38818",
+   "alpha": "0000078E03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000079503E38818",
+   "normal": "0000079603E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000079903E38818",
+   "normal": "0000079A03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000079003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000079803E38818",
+   "normal": "0000079703E38818"
+  },
+  "Torso": {
+   "diffuse": "0000079203E38818",
+   "normal": "0000079103E38818"
+  }
+ },
+ "mike_prop": {
+  "Arm": {
+   "diffuse": "0000078203E38818",
+   "normal": "0000078303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000077B03E38818",
+   "normal": "0000077903E38818",
+   "alpha": "0000079C03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000077C03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000077E03E38818",
+   "normal": "0000077F03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000078003E38818",
+   "normal": "0000078103E38818"
+  },
+  "Accessory": {
+   "diffuse": "0000078203E38818",
+   "normal": "0000078303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Equipment": {
+   "diffuse": "000007A603E38818",
+   "normal": "000007A703E38818"
+  },
+  "Organ": {
+   "diffuse": "0000078503E38818",
+   "normal": "0000069C03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000078603E38818",
+   "normal": "0000078703E38818"
+  },
+  "Pants": {
+   "diffuse": "0000078903E38818",
+   "normal": "0000078803E38818"
+  }
+ },
+ "pat_duffy": {
+  "Arm": {
+   "diffuse": "000007AF03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Hair": {
+   "diffuse": "000007B203E38818",
+   "normal": "000007B103E38818",
+   "alpha": "000007B003E38818"
+  },
+  "Rostral": {
+   "diffuse": "000007B303E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000007B603E38818",
+   "normal": "000007B503E38818"
+  },
+  "Feet": {
+   "diffuse": "000007B703E38818",
+   "normal": "000007B803E38818"
+  },
+  "Organ": {
+   "diffuse": "000007B903E38818",
+   "normal": "000007BA03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000007BC03E38818",
+   "normal": "000007BD03E38818"
+  },
+  "Pants": {
+   "diffuse": "000007BE03E38818",
+   "normal": "000007BF03E38818"
+  },
+  "Hat": {
+   "diffuse": "000007C103E38818",
+   "normal": "000007C003E38818"
+  }
+ },
+ "pj_ladd": {
+  "Arm": {
+   "diffuse": "000007C203E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "000007C403E38818",
+   "normal": "000007C503E38818",
+   "alpha": "000007C603E38818"
+  },
+  "Rostral": {
+   "diffuse": "000007C803E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000007CA03E38818",
+   "normal": "000007C903E38818"
+  },
+  "Feet": {
+   "diffuse": "000007CC03E38818",
+   "normal": "000007CB03E38818"
+  },
+  "Organ": {
+   "diffuse": "000007CD03E38818",
+   "normal": "000007CE03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000007CF03E38818",
+   "normal": "000007D003E38818"
+  },
+  "Pants": {
+   "diffuse": "000007D103E38818",
+   "normal": "000007D203E38818"
+  },
+  "Hat": {
+   "diffuse": "000007D403E38818",
+   "normal": "000007D303E38818"
+  }
+ },
+ "rob_dyrdek": {
+  "Arm": {
+   "diffuse": "000007E603E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000007E803E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "000007EB03E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "000007EA03E38818"
+  },
+  "Organ": {
+   "diffuse": "000007EC03E38818",
+   "normal": "000007ED03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000007EF03E38818",
+   "normal": "000007EE03E38818"
+  },
+  "Pants": {
+   "diffuse": "000007F103E38818",
+   "normal": "000007F003E38818"
+  },
+  "Hat": {
+   "diffuse": "000007F303E38818",
+   "normal": "000007F203E38818"
+  },
+  "OuterTorso": {
+   "diffuse": "000007F503E38818",
+   "normal": "000007F403E38818"
+  }
+ },
+ "rob_dyrdek_prop": {
+  "Arm": {
+   "diffuse": "000007E603E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000007E803E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "000007EB03E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "000007EA03E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800172369",
+   "normal": "2C7F381800172368"
+  },
+  "Organ": {
+   "diffuse": "000007EC03E38818",
+   "normal": "000007ED03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000007EF03E38818",
+   "normal": "000007EE03E38818"
+  },
+  "Pants": {
+   "diffuse": "000007F103E38818",
+   "normal": "000007F003E38818"
+  },
+  "Hat": {
+   "diffuse": "000007F303E38818",
+   "normal": "000007F203E38818"
+  },
+  "OuterTorso": {
+   "diffuse": "000007F503E38818",
+   "normal": "000007F403E38818"
+  }
+ },
+ "ryan_gallant": {
+  "Arm": {
+   "diffuse": "000007F603E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000007F803E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "000007FA03E38818",
+   "normal": "000007FB03E38818"
+  },
+  "Feet": {
+   "diffuse": "000007FC03E38818",
+   "normal": "000007FD03E38818"
+  },
+  "Organ": {
+   "diffuse": "000007FE03E38818",
+   "normal": "000007FF03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000080003E38818",
+   "normal": "0000080103E38818"
+  },
+  "Pants": {
+   "diffuse": "0000080303E38818",
+   "normal": "0000080203E38818"
+  },
+  "Hat": {
+   "diffuse": "0000080403E38818",
+   "normal": "0000080503E38818"
+  }
+ },
+ "ryan_smith": {
+  "Arm": {
+   "diffuse": "0000080603E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000080803E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000080A03E38818",
+   "normal": "0000080B03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000080C03E38818",
+   "normal": "0000080D03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000080E03E38818",
+   "normal": "0000080F03E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000081003E38818",
+   "normal": "0000081103E38818"
+  },
+  "Pants": {
+   "diffuse": "0000081203E38818",
+   "normal": "0000081303E38818"
+  },
+  "Hat": {
+   "diffuse": "0000081403E38818",
+   "normal": "0000081503E38818"
+  }
+ },
+ "sammy": {
+  "Arm": {
+   "diffuse": "0000081703E38818",
+   "normal": "0000081603E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000081803E38818",
+   "normal": "0000081A03E38818",
+   "alpha": "0000081903E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000081B03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000081E03E38818",
+   "normal": "0000081D03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000081F03E38818",
+   "normal": "0000082003E38818"
+  },
+  "Accessory": {
+   "diffuse": "0000082103E38818",
+   "normal": "0000082203E38818"
+  },
+  "Organ": {
+   "diffuse": "0000082303E38818",
+   "normal": "0000082403E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000082503E38818",
+   "normal": "0000082603E38818"
+  },
+  "Pants": {
+   "diffuse": "0000082803E38818",
+   "normal": "0000082703E38818"
+  }
+ },
+ "sammy_prop": {
+  "Arm": {
+   "diffuse": "0000081703E38818",
+   "normal": "0000081603E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Hair": {
+   "diffuse": "0000081803E38818",
+   "normal": "0000081A03E38818",
+   "alpha": "0000082C03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000081B03E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Torso": {
+   "diffuse": "0000081E03E38818",
+   "normal": "0000081D03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000081F03E38818",
+   "normal": "0000082003E38818"
+  },
+  "Accessory": {
+   "diffuse": "0000082103E38818",
+   "normal": "0000082203E38818"
+  },
+  "Equipment": {
+   "diffuse": "0000083603E38818",
+   "normal": "0000083703E38818"
+  },
+  "Organ": {
+   "diffuse": "0000082303E38818",
+   "normal": "0000082403E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000082503E38818",
+   "normal": "0000082603E38818"
+  },
+  "Pants": {
+   "diffuse": "0000082803E38818",
+   "normal": "0000082703E38818"
+  }
+ },
+ "seb": {
+  "Arm": {
+   "diffuse": "0000083F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F3818000900FF",
+   "normal": "2C7F38180002002A",
+   "specular": "2C7F381800020029",
+   "environment": "000000AE03E38818",
+   "blurmask": "2C7F38180002002B"
+  },
+  "Rostral": {
+   "diffuse": "0000084003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000084203E38818",
+   "normal": "0000084303E38818"
+  },
+  "Feet": {
+   "diffuse": "0000084403E38818",
+   "normal": "0000084503E38818"
+  },
+  "Organ": {
+   "diffuse": "0000084603E38818",
+   "normal": "0000084703E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000084803E38818",
+   "normal": "0000084903E38818"
+  },
+  "Pants": {
+   "diffuse": "0000084B03E38818",
+   "normal": "0000084A03E38818"
+  }
+ },
+ "seb_prop": {
+  "Torso": {
+   "diffuse": "0000084203E38818",
+   "normal": "0000084303E38818"
+  },
+  "Arm": {
+   "diffuse": "0000083F03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F3818000900FF",
+   "normal": "2C7F38180002002A",
+   "specular": "2C7F381800020029",
+   "environment": "000000AE03E38818",
+   "blurmask": "2C7F38180002002B"
+  },
+  "Rostral": {
+   "diffuse": "0000084003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "0000084403E38818",
+   "normal": "0000084503E38818"
+  },
+  "Accessory": {
+   "diffuse": "0000085403E38818",
+   "normal": "0000085503E38818"
+  },
+  "Organ": {
+   "diffuse": "0000084603E38818",
+   "normal": "0000084703E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000084803E38818",
+   "normal": "0000084903E38818"
+  },
+  "Pants": {
+   "diffuse": "0000084B03E38818",
+   "normal": "0000084A03E38818"
+  }
+ },
+ "security_03": {
+  "Rostral": {
+   "diffuse": "2C7F3818000901A0",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F38180009019F"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F3818000901AA",
+   "normal": "2C7F3818000901A9"
+  }
+ },
+ "shingo": {
+  "Arm": {
+   "diffuse": "0000086D03E38818",
+   "normal": "0000223803E38818",
+   "specular": "0000223703E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223603E38818"
+  },
+  "Hair": {
+   "diffuse": "0000086F03E38818",
+   "normal": "0000087003E38818",
+   "alpha": "0000087103E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000087203E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000087403E38818",
+   "normal": "0000087503E38818"
+  },
+  "Feet": {
+   "diffuse": "0000087603E38818",
+   "normal": "0000087703E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F3818000200AA",
+   "normal": "2C7F3818000200AB"
+  },
+  "Organ": {
+   "diffuse": "0000087803E38818",
+   "normal": "0000087903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000087A03E38818",
+   "normal": "0000087B03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000087C03E38818",
+   "normal": "0000087D03E38818"
+  }
+ },
+ "shingo_prop": {
+  "Arm": {
+   "diffuse": "0000086D03E38818",
+   "normal": "0000223803E38818",
+   "specular": "0000223703E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223603E38818"
+  },
+  "Hair": {
+   "diffuse": "0000086F03E38818",
+   "normal": "0000087003E38818",
+   "alpha": "0000087103E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000087203E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "0000087403E38818",
+   "normal": "0000087503E38818"
+  },
+  "Feet": {
+   "diffuse": "0000087603E38818",
+   "normal": "0000087703E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F38180002044C",
+   "normal": "000006AF03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000087803E38818",
+   "normal": "0000087903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000087A03E38818",
+   "normal": "0000087B03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000087C03E38818",
+   "normal": "0000087D03E38818"
+  },
+  "WristItem": {
+   "diffuse": "2C7F3818000200AA",
+   "normal": "2C7F3818000200AB"
+  }
+ },
+ "skate_ambassador": {
+  "Pants": {
+   "diffuse": "2C7F381800080A27",
+   "normal": "2C7F381800080A60"
+  },
+  "Arm": {
+   "diffuse": "2C7F381800080A23",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080A2A",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080A24",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800080A25",
+   "normal": "2C7F381800080A63"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080A26",
+   "normal": "2C7F381800080A64",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080A66",
+   "normal": "2C7F381800080A65"
+  },
+  "OuterTorso": {
+   "diffuse": "2C7F381800080A29",
+   "normal": "2C7F381800080A61"
+  }
+ },
+ "skate_ambassador_prop": {
+  "Arm": {
+   "diffuse": "2C7F381800080A23",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800080A2A",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800080A24",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800080A25",
+   "normal": "2C7F381800080A63"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800172369",
+   "normal": "2C7F381800172368"
+  },
+  "Organ": {
+   "diffuse": "2C7F381800080A26",
+   "normal": "2C7F381800080A64",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800080A66",
+   "normal": "2C7F381800080A65"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800080A27",
+   "normal": "2C7F381800080A60"
+  },
+  "OuterTorso": {
+   "diffuse": "2C7F381800080A29",
+   "normal": "2C7F381800080A61"
+  }
+ },
+ "terry_kennedy": {
+  "Accessory": {
+   "diffuse": "000008A603E38818",
+   "normal": "000008A703E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Arm": {
+   "diffuse": "0000089E03E38818",
+   "normal": "00001E6503E38818",
+   "specular": "00001E6603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AB03E38818"
+  },
+  "Feet": {
+   "diffuse": "000008A403E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "000008A503E38818"
+  },
+  "Organ": {
+   "diffuse": "000008A903E38818",
+   "normal": "000008A803E38818",
+   "specular": "00001E6403E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Pants": {
+   "diffuse": "000008AD03E38818",
+   "normal": "000008AC03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000008A003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F3818000900CA",
+   "normal": "000008AA03E38818"
+  },
+  "Torso": {
+   "diffuse": "000008A303E38818",
+   "normal": "000008A203E38818"
+  },
+  "WristItem": {
+   "diffuse": "2C7F3818000900C8",
+   "normal": "2C7F3818000900C7"
+  }
+ },
+ "tutorial_male": {
+  "Arm": {
+   "diffuse": "000008B103E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Hair": {
+   "diffuse": "000008B203E38818",
+   "normal": "000008B303E38818",
+   "alpha": "000008B403E38818"
+  },
+  "Rostral": {
+   "diffuse": "000008B603E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E6F03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Feet": {
+   "diffuse": "000008B803E38818",
+   "normal": "000008B703E38818"
+  },
+  "Organ": {
+   "diffuse": "000008BA03E38818",
+   "normal": "000008B903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000008BC03E38818",
+   "normal": "000008BB03E38818"
+  },
+  "Pants": {
+   "diffuse": "000008BE03E38818",
+   "normal": "000008BD03E38818"
+  },
+  "Hat": {
+   "diffuse": "000008C003E38818",
+   "normal": "000008BF03E38818"
+  },
+  "InnerTorso": {
+   "diffuse": "000008C403E38818",
+   "normal": "000008C303E38818"
+  },
+  "OuterTorso": {
+   "diffuse": "000008C403E38818",
+   "normal": "000008C303E38818"
+  }
+ },
+ "z_fresh_1": {
+  "Leg": {
+   "diffuse": "00001E7903E38818",
+   "normal": "2C7F38180002002A",
+   "specular": "2C7F381800020029",
+   "environment": "000000AE03E38818",
+   "blurmask": "2C7F38180002002B"
+  },
+  "Rostral": {
+   "diffuse": "2C7F3818000901B4",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F3818000901B3"
+  },
+  "Feet": {
+   "diffuse": "2C7F3818000901AF",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F3818000901B0"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F3818000200FA",
+   "normal": "2C7F3818000200F6"
+  }
+ },
+ "z_jason_dill": {
+  "Arm": {
+   "diffuse": "000004CF03E38818",
+   "normal": "000004D003E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Leg": {
+   "diffuse": "000004CF03E38818",
+   "normal": "000004D003E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Rostral": {
+   "diffuse": "000004D103E38818",
+   "normal": "000004D203E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Feet": {
+   "diffuse": "000004D303E38818",
+   "normal": "000004D403E38818"
+  },
+  "Organ": {
+   "diffuse": "000004D503E38818",
+   "normal": "000004D603E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "000004D703E38818",
+   "normal": "000004D803E38818"
+  },
+  "Pants": {
+   "diffuse": "000004D903E38818",
+   "normal": "000004DA03E38818"
+  }
+ },
+ "z_legend": {
+  "Torso": {
+   "diffuse": "0000204403E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "0000204003E38818"
+  },
+  "Feet": {
+   "diffuse": "0000203A03E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "0000204703E38818"
+  },
+  "Accessory": {
+   "diffuse": "2C7F38180008003E",
+   "normal": "2C7F38180008003F"
+  },
+  "SkateBoard": {
+   "diffuse": "0000203B03E38818",
+   "normal": "0000204203E38818"
+  },
+  "Pants": {
+   "diffuse": "0000204603E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "0000203E03E38818"
+  },
+  "InnerTorso": {
+   "diffuse": "2C7F381800080041",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F381800080040"
+  }
+ },
+ "z_pen": {
+  "Accessory": {
+   "diffuse": "00001FEC03E38818",
+   "normal": "00001FEB03E38818"
+  }
+ },
+ "z_pipeline_marquee": {
+  "OuterTorso": {
+   "diffuse": "2C7F381800020046",
+   "normal": "2C7F381800020047"
+  },
+  "Arm": {
+   "diffuse": "2C7F381800020045",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800020035",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000000AF03E38818"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800020036",
+   "normal": "000007EA03E38818"
+  },
+  "Organ": {
+   "diffuse": "2C7F38180002004B",
+   "normal": "2C7F381800020044",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F38180002004A",
+   "normal": "2C7F38180002004C"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800020048",
+   "normal": "2C7F381800020050"
+  },
+  "Hat": {
+   "diffuse": "2C7F38180002004D",
+   "normal": "2C7F38180002004E"
+  }
+ },
+ "z_podium": {
+  "Accessory": {
+   "diffuse": "00001FE503E38818",
+   "normal": "00001FE603E38818"
+  }
+ },
+ "z_railing_cap": {
+  "Accessory": {
+   "diffuse": "00001FE803E38818",
+   "normal": "00001FE703E38818"
+  }
+ },
+ "z_tally_board": {
+  "Accessory": {
+   "diffuse": "00001FE903E38818",
+   "normal": "00001FEA03E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001FE903E38818",
+   "normal": "00001FEA03E38818"
+  }
+ },
+ "danny_way_vert": {
+  "Arm": {
+   "diffuse": "2C7F381800020464",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F381800020462"
+  },
+  "Leg": {
+   "diffuse": "2C7F381800020465",
+   "normal": "0000212B03E38818",
+   "specular": "0000212C03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "0000223503E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F381800020468",
+   "normal": "000002ED03E38818",
+   "alpha": "000002EE03E38818"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800020469",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800020455",
+   "normal": "2C7F381800020456"
+  },
+  "Feet": {
+   "diffuse": "2C7F381800020470",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F38180002046F"
+  },
+  "Accessory": {
+   "diffuse": "2C7F381800020460",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F381800020461"
+  },
+  "Organ": {
+   "diffuse": "2C7F38180002046A",
+   "normal": "000002F803E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800020472",
+   "normal": "2C7F381800020471"
+  },
+  "Pants": {
+   "diffuse": "2C7F38180002045B",
+   "normal": "2C7F38180002045A"
+  },
+  "Hat": {
+   "diffuse": "2C7F38180002046B",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F38180002046C"
+  }
+ },
+ "slappy": {
+  "Arm": {
+   "diffuse": "0000087E03E38818",
+   "normal": "0000203103E38818",
+   "specular": "0000203203E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021AA03E38818"
+  },
+  "Feet": {
+   "diffuse": "0000088403E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "0000088503E38818"
+  },
+  "Hat": {
+   "diffuse": "0000088D03E38818",
+   "normal": "0000088C03E38818"
+  },
+  "Organ": {
+   "diffuse": "0000088603E38818",
+   "normal": "0000088703E38818",
+   "environment": "000000AE03E38818"
+  },
+  "Pants": {
+   "diffuse": "0000088B03E38818",
+   "normal": "0000088A03E38818"
+  },
+  "Rostral": {
+   "diffuse": "0000088003E38818",
+   "normal": "00001E2303E38818",
+   "specular": "00001E1E03E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "0000088803E38818",
+   "normal": "0000088903E38818"
+  },
+  "Torso": {
+   "diffuse": "0000088303E38818",
+   "decal2": "2C7F3818001702F9",
+   "normal": "0000088203E38818"
+  }
+ },
+ "z_kook_1": {
+  "Arm": {
+   "diffuse": "2C7F381800480015",
+   "normal": "0000216703E38818",
+   "specular": "0000216603E38818",
+   "environment": "000000AE03E38818",
+   "blurmask": "000021CD03E38818"
+  },
+  "Hair": {
+   "diffuse": "2C7F381800480012",
+   "normal": "2C7F381800480010",
+   "alpha": "2C7F381800480011"
+  },
+  "Rostral": {
+   "diffuse": "2C7F381800480014",
+   "normal": "2C7F381800171EC3",
+   "specular": "2C7F381800171EBF",
+   "environment": "000000AE03E38818",
+   "blurmask": "00001E8403E38818"
+  },
+  "Torso": {
+   "diffuse": "2C7F381800020017",
+   "normal": "2C7F381800020018"
+  },
+  "Feet": {
+   "diffuse": "2C7F38180048000A",
+   "decal2": "2C7F3818001702F9",
+   "normal": "2C7F38180048000B"
+  },
+  "Organ": {
+   "diffuse": "00000BBA03E38818",
+   "normal": "00000BB903E38818",
+   "environment": "000000AE03E38818"
+  },
+  "SkateBoard": {
+   "diffuse": "2C7F381800480004",
+   "normal": "0000061F03E38818"
+  },
+  "Pants": {
+   "diffuse": "2C7F381800480003",
+   "normal": "2C7F381800480002"
+  },
+  "WristItem": {
+   "diffuse": "2C7F381800480019",
+   "decal2": "0000135C03E38818",
+   "normal": "2C7F381800480018"
+  }
+ }
+}

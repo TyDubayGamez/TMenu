@@ -1,13 +1,4 @@
-"""
-Builds a DDS file matching the exact structure of edit_this.dds:
-  - 256x128
-  - DXT5 (BC3) compressed
-  - 128-byte standard header (no DX10 extension)
-  - Full 9-level mip chain (256x128 down to 1x1)
-  - 43,856 bytes total when target is 256x128
-
-Handles PNG / JPG / BMP / anything Pillow can open as input.
-"""
+"""Builds a DDS file matching the exact structure of edit_this.dds."""
 
 import numpy as np
 from PIL import Image
@@ -95,6 +86,7 @@ def generate_mip_chain(base_img: Image.Image):
 
 
 def _pad_to_multiple_of_4(rgba: np.ndarray) -> np.ndarray:
+    """Pad to multiple of 4."""
     h, w = rgba.shape[0], rgba.shape[1]
     pad_h = (-h) % 4
     pad_w = (-w) % 4
@@ -136,6 +128,7 @@ def build_dds(
 
 
 def save_dds(source_path: str, dest_path: str, **kwargs) -> int:
+    """Save dds."""
     data = build_dds(source_path, **kwargs)
     with open(dest_path, "wb") as f:
         f.write(data)

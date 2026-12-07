@@ -33,7 +33,8 @@ REM      afterward either way.
 REM   4. Copies the JSON files the app reads/writes at runtime into a data\
 REM      subfolder next to the exe (mirroring this repo's own data\ folder),
 REM      so they're editable and persist across runs/updates, and copies the
-REM      "Default Recipes" folder next to the exe too (the Default Recipes
+REM      "Default Recipes" folder and the "tools" folder (nvcompress / PsgCliTool,
+REM      used by EDIT SKATER > TEXTURE UPLOADING) next to the exe too (the Default Recipes
 REM      pickers in EDIT SKATER > RECIPES / ASSETS read it from there, so you
 REM      can add your own .recipe files to it)
 REM
@@ -124,6 +125,13 @@ if exist "..\Default Recipes" (
 ) else (
     echo WARNING: "..\Default Recipes" folder not found - the Default Recipes pickers will be empty.
 )
+echo.
+echo === Copying tools (texture uploader helpers) next to the exe ===
+if exist "..\tools" (
+    xcopy "..\tools" "..\dist\tools" /e /i /y >nul
+) else (
+    echo WARNING: "..\tools" folder not found - TEXTURE UPLOADING will not be able to convert pictures.
+)
 REM challenge.json isn't copied anymore - CHALLENGES export/import now go
 REM through a Save/Open dialog into a challenge\ folder instead of one fixed
 REM file, so there's no single fixed challenge.json for the app to read.
@@ -132,8 +140,8 @@ echo.
 echo === Done ===
 echo ..\dist\TMenu.exe is ready (icon.ico compressed into the exe itself, not
 echo a loose file), with a data\ folder (settings.json / theme.json /
-echo challenge*.json / Animation_AoBs.json) and a "Default Recipes" folder
-echo sitting next to it. Hand out the
+echo challenge*.json / Animation_AoBs.json), a "Default Recipes" folder and a
+echo "tools" folder sitting next to it. Hand out the
 echo whole dist\ folder
 echo together - it's created next to build\, not inside it.
 endlocal

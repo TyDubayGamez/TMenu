@@ -1,45 +1,5 @@
-"""
-app.py
-======
-Entry point. Builds the window and tab strip (TsUI_qt), then hands each tab
-frame off to its own module to fill in - the UI framework and the PS3MAPI
-logic never live in the same file. Run this file directly.
-
-    python app.py
-
-The window is not user-resizable (no size grip, no maximize button at all)
-- instead it auto-fits itself to whatever tab or subtab is currently on
-screen, so it never clips content and never has to be dragged bigger by
-hand. Tabs with a
-lot of subtabs (EDIT SKATER, TOGGLEABLES) have their own VIEW ALL button
-that opens a separate, fixed-size popup window showing every one of that
-tab's subtabs at once (see TsUI_qt.show_subtab_gallery) - that popup is its
-own bounded rectangle with a scrollbar, so it never has to grow the main
-window to cover most of the screen just to show everything.
-
-Colors/fonts come from TsUI_qt's hardcoded defaults unless a theme.json
-sits next to TsUI_qt.py, in which case it overrides them - see theme.json
-in this folder for the format (or SETTINGS' "New Default Theme.json" button,
-which (re)writes one matching the hardcoded defaults exactly, as a starting
-point to edit from), or delete it to fall back to the defaults. settings.json
-can also point at a different theme.json to load instead (the 'theme_path'
-key), applied at startup and re-applied live from SETTINGS.
-
-LIVE-APPLYING SETTINGS: applying a different theme changes things that are
-baked into widgets at construction time (QSS), so it can't just be
-re-styled on the existing widgets - it needs a rebuild. Rather than restart
-the whole process for that (fragile - re-exec'ing inside a live Qt event
-loop, or spawning a whole new OS process, both have more ways to go wrong),
-`main()` keeps the actual "build everything" step in its own function and
-hands SETTINGS a `rebuild_tabs` callback that builds a brand new window,
-shows it, and only then closes the old one. `state` (the PS3MAPI connection)
-and `settings` are created once in `main()` and threaded through every
-rebuild, so a rebuild never drops the current connection or asks the user to
-reconnect. Qt's parent/child ownership takes care of the rest - anything
-parented to the old window (its QTimers included, e.g. Clothing Lock's lock
-timer) gets torn down along with it once it's closed, so nothing from the
-old window keeps running in the background after a rebuild.
-"""
+"""app.py
+Entry point. Builds the window and tab strip (TsUI_qt), then hands each tab frame off to its own module to fill in - the UI framework and the PS3MAPI logic never live in the same file."""
 
 from PySide6.QtWidgets import QVBoxLayout
 
@@ -75,18 +35,11 @@ DEFAULT_SIZE = (750, 467)
 # icon.ico (in build/, see this repo's layout) is bundled into the exe as
 # PyInstaller data (see build.bat's --add-data) specifically so it's
 # available here at runtime to set as the window icon - --icon alone (also
-# in build.bat) only bakes it in as the exe's file icon (Explorer/shortcuts),
-# it doesn't make a frameless window show it in the taskbar/alt-tab on its own.
 WINDOW_ICON_PATH = resource_path("build", "icon.ico")
 
 
 def _refit_on_switch(tab_control, win):
-    """
-    Make a MetroTabControl resize the window to fit whatever tab it just
-    switched to. Wraps .set() instead of editing TsUI_qt.py, since tab
-    switching is generic UI behavior but "resize the app window" is specific
-    to this tool.
-    """
+    """Make a MetroTabControl resize the window to fit whatever tab it just switched to. Wraps .set() instead of editing TsUI_qt.py, since tab switching is generic UI behavior but "resize the app window" is specific to this tool."""
     original_set = tab_control.set
 
     def wrapped(name):
@@ -97,15 +50,7 @@ def _refit_on_switch(tab_control, win):
 
 
 def build_window(state, settings, binds_runtime, rebuild_tabs):
-    """
-    Builds one complete window (tabs, subtabs, everything) against the given
-    (already-created, persistent) `state`/`settings`/`binds_runtime`, and
-    returns (win, connection). Called once at startup, and again by
-    `rebuild_tabs` below whenever a setting that needs a fresh build changes.
-
-    `connection` is connection_tab's returned handle dict - only used by
-    main() right after the very first build, to fire auto-connect once.
-    """
+    """Builds one complete window (tabs, subtabs, everything) against the given (already-created, persistent) `state`/`settings`/`binds_runtime`, and returns (win, connection)."""
     win = MetroForm("TMenu Skate 3 RTM", heading="TMenu Skate 3 RTM", size=DEFAULT_SIZE,
                      style=TsUI_qt.ACTIVE_STYLE, theme=TsUI_qt.ACTIVE_THEME,
                      resizable=False, maximizable=False,
@@ -114,6 +59,7 @@ def build_window(state, settings, binds_runtime, rebuild_tabs):
     def fit_to_content():
         # DEFAULT_SIZE is the floor - the window never shrinks below it, it
         # only grows past it when the active tab/subtab needs more room.
+        """Fit to content."""
         win.layout().activate()
         win.body.layout().activate()
         hint = win.sizeHint()
@@ -162,6 +108,7 @@ def build_window(state, settings, binds_runtime, rebuild_tabs):
 
 
 def main():
+    """Main."""
     app = MetroForm.app()
 
     # Fresh SAVE CONFIG change-log every launch - see session_changes.py's
@@ -191,6 +138,7 @@ def main():
     current = {}
 
     def rebuild_tabs():
+        """Rebuild tabs."""
         old_win = current.get("win")
         new_win, _connection = build_window(state, settings, binds_runtime, rebuild_tabs)
         current["win"] = new_win
@@ -200,15 +148,11 @@ def main():
             # Closing (then deleting) the old window takes everything
             # parented to it down with it - including any QTimers it owns
             # (e.g. the Clothing Lock timer) - so nothing from the old
-            # window keeps running once this returns. Close before delete,
-            # and only after the new window is already shown, so Qt never
-            # sees "zero windows open" and quits the whole app in between.
             old_win.close()
             old_win.deleteLater()
         # Deliberately not re-firing auto-connect here - a rebuild only
         # happens from a setting change, by which point the user is either
         # already connected (state carries over, nothing to redo) or chose
-        # not to be. Auto-connect is a startup-only thing, fired once below.
 
     win, connection = build_window(state, settings, binds_runtime, rebuild_tabs)
     current["win"] = win

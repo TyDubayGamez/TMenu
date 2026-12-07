@@ -1,54 +1,12 @@
-"""
-recipe_type.py
-===============
-Works out what KIND of recipe a blob of recipe bytes is - Marquee (a pro /
-AI skater), Living World (peds and props), Vehicle, or Create-a-Character
-(the player's own `cas_db` skater) - straight from the recipe's header.
-
-NOT USED ANYWHERE YET. It's here for later (e.g. a texture swapper that
-needs to know which texture folder a recipe pulls from). Nothing imports it,
-so it has no effect on the running app.
-
-Where the type lives
---------------------
-The start of every recipe looks like this:
-
-    00 00 00 07          always the same
-    00 00 00 NN          NN = length of the recipe name   (byte 7)
-    <NN bytes>           the recipe name, e.g. "cas_db"
-    00 00 00 TT          TT = the recipe type             (byte 0x0B + NN)
-
-So the first 8 bytes only tell you how long the name is (byte 7); the type
-byte sits right after the name, at offset 0x0B + name_length. Because the
-name length varies, that offset isn't fixed - but it's always found by
-reading byte 7 first.
-
-    TT   type
-    --   -------------------------------
-    00   Marquee
-    01   Living World
-    02   Vehicle
-    03   Create-a-Character (cas_db)
-    04   Undefined
-    05   Test
-
-The names/values follow the S3RecipeHandler project's RecipeTypes enum
-(https://github.com/l-S4M-l/S3RecipeHandler, credits there: S4M, Wispp). On
-the 181 default recipes that ship with TMenu, Marquee/MarqueeDLC files are
-all 00, LivingWorld files all 01, and Vehicle files all 02. This module
-re-implements just that one header read - no code is copied from it.
-
-    from tabs.edit_skater.recipe_type import read_recipe_type, recipe_type_label
-
-    kind = read_recipe_type(raw)        # RecipeType.VEHICLE, or None
-    print(recipe_type_label(raw))       # "Vehicle" / "Unknown" / ...
-"""
+"""recipe_type.py
+Works out what KIND of recipe a blob of recipe bytes is - Marquee (a pro / AI skater), Living World (peds and props), Vehicle, or Create-a-Character (the player's own `cas_db` skater) - straight from the recipe's header."""
 
 from enum import IntEnum
 from typing import Optional
 
 
 class RecipeType(IntEnum):
+    """Recipetype."""
     MARQUEE = 0
     LIVINGWORLD = 1
     VEHICLE = 2

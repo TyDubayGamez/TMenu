@@ -1,31 +1,5 @@
-"""
-online_tab.py
-=============
-Builds the ONLINE tab as four subtabs - CHALLENGES, SERVER, TOGGLEABLES,
-and PLAYERS - using the same MetroTabControl-as-subtabs pattern
-edit_skater_tab.py / toggleables_tab.py use.
-
-This used to be four separate files (challenges_tab.py, server_tab.py,
-multiplayer_toggleables_tab.py, multiplayer_teleporter_tab.py) plus the
-multiplayer_tab.py that stitched them together. It's now one tab file +
-online_data.py for the addresses/presets/JSON paths, same split as
-toggleables_tab.py / toggleables_data.py.
-
-Subtabs -------------------------------------------------------------------
-  CHALLENGES  - sets challenge type/key/privacy/player-count/team/
-                difficulty in local memory, written all at once with
-                "Apply to Game". Export/Import via a Save/Open dialog
-                defaulted into the challenge/ folder next to the app.
-  SERVER      - routes the game at a target server IP, and sends chat
-                messages through that server's HTTP chat API.
-  TOGGLEABLES - Disable Border / Reset Border for the challenge boundary.
-  PLAYERS     - the lobby's player names (read on demand with REFRESH LIST,
-                never on a timer) with a Teleport button to the right of
-                each name, plus a Reset button (the RTM reset - then the
-                debug cam is teleported to that player first). More per-player
-                actions will go in that same spot later - plus a Custom Coordinates box. Local-only: it
-                never writes to another skater's slot.
-"""
+"""online_tab.py
+Builds the ONLINE tab as four subtabs - CHALLENGES, SERVER, TOGGLEABLES, and PLAYERS - using the same MetroTabControl-as-subtabs pattern edit_skater_tab.py / toggleables_tab.py use."""
 
 import json
 import os
@@ -50,6 +24,7 @@ SUBTAB_FONT = ("Segoe UI", 9)
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -88,6 +63,7 @@ class _ChallengeSignals(QObject):
 
 
 def _build_challenges(parent_tab, win, state):
+    """Build challenges."""
     signals = _ChallengeSignals(win)
 
     challenge_types = _load_json(data.CHALLENGE_TYPES_PATH)   # {"22": "Freeskate", ...}
@@ -153,6 +129,7 @@ def _build_challenges(parent_tab, win, state):
     # -- helpers --------------------------------------------------------------
 
     def current_values():
+        """Current values."""
         return {
             "challenge_type": type_dropdown.selected_key(),
             "challenge_key": key_dropdown.selected_key(),
@@ -162,6 +139,7 @@ def _build_challenges(parent_tab, win, state):
         }
 
     def do_apply(values):
+        """Do apply."""
         try:
             if not state.is_ready():
                 signals.apply_result.emit(False, "Connect and attach first.")
@@ -180,6 +158,7 @@ def _build_challenges(parent_tab, win, state):
             signals.apply_result.emit(False, str(e))
 
     def on_apply_clicked():
+        """On apply clicked."""
         values = current_values()
         if values["challenge_type"] is None or values["challenge_key"] is None:
             status_lbl.setText("Pick a challenge type and challenge/map first.")
@@ -199,6 +178,7 @@ def _build_challenges(parent_tab, win, state):
     #    fields instead of writing them) --------------------------------------
 
     def do_grab():
+        """Do grab."""
         try:
             if not state.is_ready():
                 signals.grab_result.emit(False, "Connect and attach first.", None)
@@ -222,6 +202,7 @@ def _build_challenges(parent_tab, win, state):
         threading.Thread(target=do_grab, daemon=True).start()
 
     def on_grab_result(ok, msg, loaded):
+        """On grab result."""
         grab_btn.setEnabled(True)
         if not ok:
             status_lbl.setText(msg)
@@ -238,6 +219,7 @@ def _build_challenges(parent_tab, win, state):
     # -- Export/Import --------------------------------------------------------
 
     def on_export_clicked():
+        """On export clicked."""
         values = current_values()
         if values["challenge_type"] is None or values["challenge_key"] is None:
             io_status_lbl.setText("Pick a challenge type and challenge/map first.")
@@ -256,11 +238,7 @@ def _build_challenges(parent_tab, win, state):
             io_status_lbl.setText(f"Export failed: {e}")
 
     def _apply_loaded_values(loaded):
-        """Pushes a {challenge_type, challenge_key, is_private,
-        is_team_challenge, difficulty_mode} dict into the fields, same shape
-        current_values()/on_export_clicked produce. Shared by Import (loaded
-        from challenge.json) and Grab Current (loaded from game memory).
-        Returns a list of any keys that couldn't be applied."""
+        """Pushes a {challenge_type, challenge_key, is_private, is_team_challenge, difficulty_mode} dict into the fields, same shape current_values()/on_export_clicked produce."""
         errors = []
 
         challenge_type = str(loaded.get("challenge_type", ""))
@@ -297,6 +275,7 @@ def _build_challenges(parent_tab, win, state):
         # Export now lets the user pick any name/location (defaulting into
         # challenge/), so Import prompts too instead of assuming a single
         # fixed challenge.json - it still opens in challenge/ by default.
+        """On import clicked."""
         path, _ = QFileDialog.getOpenFileName(
             group, "Import Challenge", export_dir("challenge"), "Challenge Files (*.json)"
         )
@@ -331,6 +310,7 @@ class _ServerSignals(QObject):
 
 
 def _build_server(parent_tab, win, state):
+    """Build server."""
     signals = _ServerSignals(win)
 
     layout = QVBoxLayout(parent_tab)
@@ -367,6 +347,7 @@ def _build_server(parent_tab, win, state):
     _suppress_edit_signal = {"on": False}
 
     def on_preset_changed(text):
+        """On preset changed."""
         for name, ip in data.SERVER_PRESETS:
             if name == text and ip is not None:
                 _suppress_edit_signal["on"] = True
@@ -376,6 +357,7 @@ def _build_server(parent_tab, win, state):
         # "Custom" selected directly - leave the text box as-is for editing.
 
     def on_ip_text_edited(_text):
+        """On ip text edited."""
         if _suppress_edit_signal["on"]:
             return
         # Manual edit -> flip the dropdown to "Custom" without re-triggering
@@ -392,6 +374,7 @@ def _build_server(parent_tab, win, state):
     ip_text.setText(data.SERVER_PRESETS[0][1])
 
     def do_apply(ip):
+        """Do apply."""
         try:
             if not state.is_ready():
                 signals.apply_result.emit(False, "Connect and attach first.")
@@ -404,6 +387,7 @@ def _build_server(parent_tab, win, state):
             signals.apply_result.emit(False, str(e))
 
     def on_apply_clicked():
+        """On apply clicked."""
         ip = ip_text.text().strip()
         if not ip:
             ip_status_lbl.setText("Enter or select a server IP first.")
@@ -436,6 +420,7 @@ def _build_server(parent_tab, win, state):
     chat_group.add(chat_status_lbl)
 
     def do_send_chat(message):
+        """Do send chat."""
         try:
             if not state.is_ready():
                 signals.chat_result.emit(False, "Connect and attach first.")
@@ -457,6 +442,7 @@ def _build_server(parent_tab, win, state):
             signals.chat_result.emit(False, str(e))
 
     def on_send_clicked():
+        """On send clicked."""
         message = chat_box.toPlainText()
         if not message.strip():
             chat_status_lbl.setText("Type a message first.")
@@ -466,6 +452,7 @@ def _build_server(parent_tab, win, state):
         threading.Thread(target=do_send_chat, args=(message,), daemon=True).start()
 
     def on_chat_result(ok, msg):
+        """On chat result."""
         chat_status_lbl.setText(msg)
         send_btn.setEnabled(True)
         if ok:
@@ -488,6 +475,7 @@ class _ToggleSignals(QObject):
 
 
 def _build_toggleables(parent_tab, win, state):
+    """Build toggleables."""
     signals = _ToggleSignals(win)
 
     layout = QVBoxLayout(parent_tab)
@@ -511,6 +499,7 @@ def _build_toggleables(parent_tab, win, state):
     group.add(status_lbl)
 
     def do_disable():
+        """Do disable."""
         if not state.is_ready():
             signals.result.emit(False, "Connect and attach first.")
             return
@@ -524,6 +513,7 @@ def _build_toggleables(parent_tab, win, state):
             signals.result.emit(False, str(e))
 
     def do_reset():
+        """Do reset."""
         if not state.is_ready():
             signals.result.emit(False, "Connect and attach first.")
             return
@@ -539,12 +529,14 @@ def _build_toggleables(parent_tab, win, state):
             signals.result.emit(False, str(e))
 
     def on_disable_clicked():
+        """On disable clicked."""
         disable_btn.setEnabled(False)
         reset_btn.setEnabled(False)
         status_lbl.setText("Working...")
         threading.Thread(target=do_disable, daemon=True).start()
 
     def on_reset_clicked():
+        """On reset clicked."""
         disable_btn.setEnabled(False)
         reset_btn.setEnabled(False)
         status_lbl.setText("Working...")
@@ -562,7 +554,6 @@ def _build_toggleables(parent_tab, win, state):
     # -- Freeskate ------------------------------------------------------------
     # Same flip mechanic as toggleables_tab.py's toggles: read the current
     # bytes at ADDR_CHALLENGE_TYPE, if they already match "on" (Freeskate,
-    # "22") write "off" (Spot Battle, "53") instead, otherwise write "on".
     freeskate_group = MetroGroupBox(parent_tab, title="Freeskate")
     freeskate_group.setFixedWidth(300)
     layout.addWidget(freeskate_group, alignment=Qt.AlignHCenter)
@@ -576,6 +567,7 @@ def _build_toggleables(parent_tab, win, state):
     freeskate_group.add(freeskate_status_lbl)
 
     def do_freeskate_toggle():
+        """Do freeskate toggle."""
         if not state.is_ready():
             signals.freeskate_result.emit(False, "Connect and attach first.")
             return
@@ -617,6 +609,7 @@ def _build_toggleables(parent_tab, win, state):
     proposals_group.add(proposals_status_lbl)
 
     def do_allow_proposals():
+        """Do allow proposals."""
         if not state.is_ready():
             signals.proposals_result.emit(False, "Connect and attach first.")
             return
@@ -646,6 +639,7 @@ def _build_toggleables(parent_tab, win, state):
 # ============================================================================
 
 class _PlayersSignals(QObject):
+    """Playerssignals."""
     result = Signal(bool, str)
     camera_coords = Signal(bool, str, float, float, float)
     names = Signal(bool, str, object, bool, int)   # ok, message, [name|None]*6, in_online_game, local slot (-1 unknown)
@@ -666,12 +660,7 @@ YOU_STYLE = "color: #4DA3FF; font-weight: bold; border: none; background: transp
 
 
 def _reset_player(state, index):
-    """Blocking (call off the GUI thread). Grabs player `index`'s (0-5)
-    coordinates and teleports the debug cam to them (the normal teleport -
-    this is the ONLY place the debug cam flag at TELEPORT_FLAG_1 is written),
-    then RTM-resets them: patch the function to `li r9,index`, poke the
-    remaining trigger byte, wait, restore the original bytes (always, even if
-    a write fails). Returns the player's (x, y, z)."""
+    """Blocking (call off the GUI thread)."""
     mem = state.ps3.Process.Memory
     pid = state.pid
     cur = bytes(mem.Get(pid, data.RESET_FUNC_ADDR, 4))
@@ -707,6 +696,7 @@ def _reset_player(state, index):
 
 
 def _build_players(parent_tab, win, state):
+    """Build players."""
     signals = _PlayersSignals(win)
 
     outer = QVBoxLayout(parent_tab)
@@ -796,13 +786,13 @@ def _build_players(parent_tab, win, state):
     # A word-wrapped label with no fixed width, centred in a layout, sizes
     # itself to its text and clips longer messages. Give it the same width as
     # the two columns above it (490 + 16 spacing + 300) so it wraps there and
-    # the layout reserves the right height, plus room for at least 2 lines.
     status_lbl.setFixedWidth(490 + 16 + 300)
     status_lbl.setMinimumHeight(status_lbl.fontMetrics().lineSpacing() * 2 + 6)
     outer.addWidget(status_lbl, alignment=Qt.AlignHCenter)
 
     # -- Refresh (manual only - no timer) ----------------------------------
     def do_refresh():
+        """Do refresh."""
         if not state.is_ready():
             signals.names.emit(False, "Connect and attach first.", [None] * data.NUM_SKATERS, True, -1)
             return
@@ -831,6 +821,7 @@ def _build_players(parent_tab, win, state):
         threading.Thread(target=do_refresh, daemon=True).start()
 
     def on_names(ok, msg, names, online, local):
+        """On names."""
         refresh_btn.setEnabled(True)
         for i, n in enumerate(names):
             text = n if n is not None else "N/A"
@@ -850,6 +841,7 @@ def _build_players(parent_tab, win, state):
 
     # -- Teleport to a listed player ---------------------------------------
     def do_teleport_to_skater(index, name):
+        """Do teleport to skater."""
         if not state.is_ready():
             signals.result.emit(False, "Connect and attach first.")
             return
@@ -862,7 +854,9 @@ def _build_players(parent_tab, win, state):
             signals.result.emit(False, str(e))
 
     def make_skater_handler(index):
+        """Make skater handler."""
         def handler():
+            """Handler."""
             status_lbl.setText("Teleporting...")
             # read the name here on the GUI thread, never from the worker
             threading.Thread(target=do_teleport_to_skater,
@@ -874,6 +868,7 @@ def _build_players(parent_tab, win, state):
 
     # -- Reset a listed player (RTM), then send the debug cam to them -------
     def do_reset(index, name):
+        """Do reset."""
         try:
             if not state.is_ready():
                 signals.reset_done.emit(False, "Connect and attach first.")
@@ -886,7 +881,9 @@ def _build_players(parent_tab, win, state):
             _reset_lock.release()
 
     def make_reset_handler(index):
+        """Make reset handler."""
         def handler():
+            """Handler."""
             if not _reset_lock.acquire(blocking=False):
                 status_lbl.setText("A reset is already running...")
                 return
@@ -903,6 +900,7 @@ def _build_players(parent_tab, win, state):
 
     def on_reset_done(ok, msg):
         # buttons come back only for slots that still have a name
+        """On reset done."""
         for i, b in enumerate(reset_btns):
             b.setEnabled(name_labels[i].text() not in ("-", "N/A"))
         status_lbl.setText(msg)
@@ -911,6 +909,7 @@ def _build_players(parent_tab, win, state):
 
     # -- Custom coordinates ---------------------------------------------------
     def do_teleport_to_custom(x, y, z):
+        """Do teleport to custom."""
         if not state.is_ready():
             signals.result.emit(False, "Connect and attach first.")
             return
@@ -921,6 +920,7 @@ def _build_players(parent_tab, win, state):
             signals.result.emit(False, str(e))
 
     def on_custom_clicked():
+        """On custom clicked."""
         try:
             x = float(coord_fields["X"].text())
             y = float(coord_fields["Y"].text())
@@ -934,6 +934,7 @@ def _build_players(parent_tab, win, state):
     custom_btn.clicked.connect(on_custom_clicked)
 
     def do_get_camera_coords():
+        """Do get camera coords."""
         if not state.is_ready():
             signals.result.emit(False, "Connect and attach first.")
             return
@@ -951,6 +952,7 @@ def _build_players(parent_tab, win, state):
     get_coords_btn.clicked.connect(on_get_coords_clicked)
 
     def on_camera_coords(ok, msg, x, y, z):
+        """On camera coords."""
         if ok:
             coord_fields["X"].setText(f"{x:.2f}")
             coord_fields["Y"].setText(f"{y:.2f}")

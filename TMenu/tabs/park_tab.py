@@ -1,26 +1,5 @@
-"""
-park_tab.py
-===========
-Builds the top-level PARK tab as its own row of subtabs, using the same
-MetroTabControl-as-subtabs pattern edit_skater_tab.py / misc_tab.py use.
-Right now it holds a single RGB subtab, converted from the standalone
-"S3 Park RGB" C# tool.
-
-PARK_RGB_BASE_ADDRESS is an 8-digit PS3 address, same style as the rest of
-this codebase - the original C# tool just wrote it as a decimal ulong
-(1088951392) with a hex comment (40E81460); this is that same value,
-written as the hex literal instead so it reads the same way every other
-address in this tool does. Nothing was stripped/converted - it was already
-8 digits.
-
-Grid math (unchanged from the C# tool): each of the 8x8 grid's cells is 16
-bytes (12 bytes of R/G/B float data + 4 bytes padding/unused), and each row
-is 8 cells wide (128 bytes), so:
-
-    address = PARK_RGB_BASE_ADDRESS + (row_index * 128) + (col_index * 16)
-
-where row_index/col_index are 0-based (Row 1/Column 1 -> index 0).
-"""
+"""park_tab.py
+Builds the top-level PARK tab as its own row of subtabs, using the same MetroTabControl-as-subtabs pattern edit_skater_tab.py / misc_tab.py use. Right now it holds a single RGB subtab, converted from the standalone "S3 Park RGB" C# tool."""
 
 import struct
 
@@ -50,23 +29,6 @@ def park_rgb_address(row_index: int, col_index: int) -> int:
 # Editor Border - Park Editor's camera/collision border controls, converted
 # from the standalone park_editor_tool.py. Two separate one-shot writes:
 #
-#   Disable Border        - do this once, BEFORE opening the park editor,
-#                            while still sat in a normal park (not
-#                            free-roam) - applying it from free-roam can
-#                            crash the game when you later back out of the
-#                            park editor.
-#   Disable Camera Border - the actual park-editor toggle; click it fresh
-#                            every time you open the park editor, not just
-#                            once.
-#
-# No Black Screen is a third button here, but it's not a separate write of
-# its own - it's the exact same TOGGLEABLES>VISUALS entry shown under the
-# top-level VISUALS tab (toggleables_data.VISUALS_TOGGLES), reused as-is
-# rather than duplicated. Reusing it (not copying its address/bytes) is what
-# lets this button and the VISUALS one stay bold-in-sync with each other -
-# see toggleables_tab.py's register_synced_button/set_bold_everywhere: on
-# open, if either was somehow already on, both buttons go bold; toggling
-# either one bolds/un-bolds both.
 # ---------------------------------------------------------------------------
 DISABLE_BORDER_ADDRESS = 0x018DE580
 DISABLE_BORDER_PATTERN = bytes.fromhex("0E2442C8A8142C17")  # 8 bytes
@@ -78,9 +40,6 @@ DISABLE_CAMERA_BORDER_DATA = bytes([0x00])
 # Overworld check - before every Disable Border write, the first 16 of its
 # 24 bytes are read back and compared against these. Each entry is one
 # normal (non-editable) map's own signature at that same address - Disable
-# Border is only meant for custom parks, so if the 16 bytes currently there
-# match ANY of these, the game is sat in one of these normal maps and the
-# write is refused instead of going through.
 NORMAL_MAP_SIGNATURES = {
     "Downtown": bytes.fromhex("4773016A41B2E05E4773016A41B2E05E"),
     "Industrial": bytes.fromhex("A8B1F47090679026A8B1F47090679026"),
@@ -99,22 +58,6 @@ NORMAL_MAP_SIGNATURES = {
 # Open World - converted from the standalone Skate 3 PS3 Park Tool (Park
 # Editor / Object Dropper / Park Saving). First true subsub-tab in this app:
 # a MetroTabControl nested inside a subtab's own frame, rather than the one
-# level of subtabs every other tab in this codebase uses.
-#
-# NOTE: OW_BLOCK_A/B_ADDRESS below are the exact same addresses as
-# DISABLE_BORDER_ADDRESS above (0x018DE580/588) - Enable Park Editor here and
-# Disable Border on the EDITOR BORDER subtab both write that same 24-byte
-# region. Kept as separate named constants (not shared/reused) so this
-# section reads as a faithful, self-contained port of the standalone tool -
-# but toggling one from either subtab affects the other's state too, since
-# it's really one shared flag underneath. EDITOR BORDER's
-# NORMAL_MAP_SIGNATURES safety check (refusing the write while sat in a real
-# map instead of a custom slot) is intentionally NOT applied here, to keep
-# this a faithful port - it could be pulled in here too if that turns out to
-# help with this subtab's writes as well.
-#
-# Loop write names (AvoidCrash1/2, RemoveCeiling) are the original dev's own
-# names from the real source, not made up for this port.
 # ---------------------------------------------------------------------------
 
 OW_INIT1_ADDRESS = 0x455F6B8F
@@ -149,6 +92,7 @@ OW_WRITE_INTERVAL_MS = 300
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -171,6 +115,7 @@ def build(parent_tab, win, state):
 
 
 def _build_open_world(tab, win, state):
+    """Build open world."""
     layout = QVBoxLayout(tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -218,6 +163,7 @@ def _build_open_world(tab, win, state):
     timer.setInterval(OW_WRITE_INTERVAL_MS)
 
     def on_tick():
+        """On tick."""
         if not state.is_ready():
             return
         try:
@@ -242,6 +188,7 @@ def _build_open_world(tab, win, state):
 
 
 def _build_ow_park_editor(tab, state, ow_state):
+    """Build ow park editor."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -271,6 +218,7 @@ def _build_ow_park_editor(tab, state, ow_state):
     group.add(status_lbl)
 
     def on_enable_clicked():
+        """On enable clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -296,6 +244,7 @@ def _build_ow_park_editor(tab, state, ow_state):
             status_lbl.setText(str(e))
 
     def on_saving_clicked():
+        """On saving clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -320,6 +269,7 @@ def _build_ow_park_editor(tab, state, ow_state):
 
 
 def _build_ow_object_dropper(tab, state, ow_state):
+    """Build ow object dropper."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -346,6 +296,7 @@ def _build_ow_object_dropper(tab, state, ow_state):
     group.add(status_lbl)
 
     def on_enable_clicked():
+        """On enable clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -365,6 +316,7 @@ def _build_ow_object_dropper(tab, state, ow_state):
 
 
 def _build_rgb(tab, win, state):
+    """Build rgb."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -432,6 +384,7 @@ def _build_rgb(tab, win, state):
     group.add(status_lbl)
 
     def on_picker_clicked():
+        """On picker clicked."""
         try:
             current = tuple(float(boxes[c].text().strip()) for c in ("RED", "GREEN", "BLUE"))
         except ValueError:
@@ -445,6 +398,7 @@ def _build_rgb(tab, win, state):
         open_color_picker(win, current, apply_rgb, title="Park RGB Color Picker")
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -463,6 +417,7 @@ def _build_rgb(tab, win, state):
             status_lbl.setText(str(e))
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -490,6 +445,7 @@ def _build_rgb(tab, win, state):
 
 
 def _build_editor_border(tab, state):
+    """Build editor border."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -523,6 +479,7 @@ def _build_editor_border(tab, state):
     group.add(status_lbl)
 
     def on_disable_border_clicked():
+        """On disable border clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -538,6 +495,7 @@ def _build_editor_border(tab, state):
             status_lbl.setText(str(e))
 
     def on_disable_camera_border_clicked():
+        """On disable camera border clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -558,6 +516,7 @@ def _build_editor_border(tab, state):
         return current == first["on"]
 
     def on_no_black_screen_clicked():
+        """On no black screen clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -581,8 +540,7 @@ def _build_editor_border(tab, state):
         # Silent, same "leave it as-is on a bad read" rule as
         # toggleables_tab.py's own refresh - covers the case where this
         # button is what's on-screen first and VISUALS>TOGGLEABLES hasn't
-        # been built/attached-through yet. The read (a failed read just
-        # skips this) happens on a background thread.
+        """Apply no black screen bold."""
         set_bold_everywhere("No Black Screen", is_on)
 
     on_attach_refresh(state, group, _apply_no_black_screen_bold, read=_no_black_screen_is_on)

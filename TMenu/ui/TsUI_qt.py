@@ -1,36 +1,4 @@
-"""
-TsUI (Qt edition) - "MetroFramework for Python", rebuilt on PySide6.
-
-Same idea as the customtkinter version, same names, same call shapes -
-swap your import and most code keeps working. The move to Qt buys us three
-things the tk version had to hand-roll:
-
- - QSS (Qt stylesheets) for real hover/pressed/checked states instead of
-   manually swapping colors in Python.
- - A native title-on-border group box (QGroupBox already draws its title
-   overlapping the top border - no more placing a label on top by hand).
- - QPropertyAnimation for a smoothly sliding tab underline and switch knob.
-
-Install:
-    pip install PySide6
-
-Usage mirrors the tk version:
-
-    from ui.TsUI_qt import MetroForm, MetroButton, MetroGroupBox, MetroColorStyle
-
-    app = MetroForm.app()                      # create the QApplication once
-    win = MetroForm("My Tool", size=(750, 460), style=MetroColorStyle.PURPLE)
-
-    box = MetroGroupBox(win.body, title="Connection")
-    btn = MetroButton(box, text="CONNECT")
-    box.add(btn)
-
-    win.show()
-    app.exec()
-
-See the __main__ block at the bottom for a full reproduction of the
-CONNECTION tab from the reference screenshot.
-"""
+"""TsUI (Qt edition) - "MetroFramework for Python", rebuilt on PySide6."""
 
 from __future__ import annotations
 
@@ -48,6 +16,7 @@ from PySide6.QtWidgets import (
 # ---------------------------------------------------------------------------
 
 class MetroColorStyle:
+    """Metrocolorstyle."""
     PURPLE = {"accent": "#7c4199", "hover": "#5a2f70"}
     RED = {"accent": "#C0392B", "hover": "#7B2A20"}
     BLUE = {"accent": "#1F6FEB", "hover": "#1857B8"}
@@ -57,6 +26,7 @@ class MetroColorStyle:
 
 
 class MetroThemeStyle:
+    """Metrothemestyle."""
     DARK = {
         "bg": "#111111",
         "panel": "#111111",
@@ -88,6 +58,7 @@ RADIUS = 0  # Metro/flat design: no rounded corners, anywhere
 
 
 def _font(spec, bold=False):
+    """Font."""
     f = QFont(spec[0], spec[1])
     if bold or "Semibold" in spec[0]:
         f.setBold(True)
@@ -100,20 +71,6 @@ def _font(spec, bold=False):
 # Everything above this point (MetroColorStyle, MetroThemeStyle, the FONT_*
 # tuples, RADIUS) is the hardcoded, always-available default set - nothing
 # below ever edits those. Instead, every widget class further down reads
-# from the ACTIVE_* copies below, which start out identical to the hardcoded
-# defaults and then get selectively overwritten by theme.json if one exists
-# next to this file. No theme.json (or one missing some keys, or one that's
-# just broken/unreadable) means those particular pieces simply keep using
-# the hardcoded defaults - there's no scenario where the app fails to start
-# or loses its built-in look because of a bad or missing theme file.
-#
-# Fonts are read from whatever's installed on the user's machine - a
-# "family" name is just handed to Qt and it resolves it locally, same as
-# any other font selection. If you'd rather ship a specific font file with
-# the tool (or point at one already sitting on disk) instead of relying on
-# it being installed, a font entry can also give a "path" to a .ttf/.otf
-# file; that file gets registered with Qt at load time and its family name
-# is used automatically, no separate install step needed.
 
 import json
 import os
@@ -157,21 +114,7 @@ def _register_font_file(path):
 
 
 def load_theme(path=None):
-    """
-    (Re)build ACTIVE_STYLE / ACTIVE_THEME / ACTIVE_FONTS / ACTIVE_RADIUS from
-    theme.json. Always starts back from the hardcoded defaults first, so a
-    key removed from the file (or the file removed entirely) correctly falls
-    back rather than leaving a stale override from a previous load in place.
-
-    Called once automatically at import time, below. Safe to call again by
-    hand later (e.g. wiring up a "reload theme" button) if that's ever
-    wanted - just re-create any widgets afterward, since QSS is baked in at
-    construction time rather than read live.
-
-    Returns True if a theme.json was found and applied, False if the
-    hardcoded defaults are in effect (no file, or the file couldn't be
-    parsed).
-    """
+    """(Re)build ACTIVE_STYLE / ACTIVE_THEME / ACTIVE_FONTS / ACTIVE_RADIUS from theme.json."""
     global ACTIVE_STYLE, ACTIVE_THEME, ACTIVE_RADIUS, ACTIVE_FONTS
 
     ACTIVE_STYLE = dict(MetroColorStyle.PURPLE)
@@ -223,17 +166,7 @@ load_theme()  # picks up theme.json next to this file at import time, if one exi
 
 
 def write_default_theme_json(path=None):
-    """
-    Write a theme.json containing the hardcoded defaults (MetroColorStyle.
-    PURPLE, MetroThemeStyle.DARK, the FONT_* tuples, RADIUS) in the same
-    schema load_theme() reads - style/theme/fonts/radius. Loading the file
-    this produces should look identical to having no theme.json at all;
-    it's meant as a starting point to edit from rather than something that
-    changes anything by itself.
-
-    Returns True on success, False if the file couldn't be written
-    (permissions/disk/etc - never raises).
-    """
+    """Write a theme.json containing the hardcoded defaults (MetroColorStyle. PURPLE, MetroThemeStyle.DARK, the FONT_* tuples, RADIUS) in the same schema load_theme() reads - style/theme/fonts/radius."""
     data = {
         "style": dict(MetroColorStyle.PURPLE),
         "theme": dict(MetroThemeStyle.DARK),
@@ -254,19 +187,7 @@ def write_default_theme_json(path=None):
 # ---------------------------------------------------------------------------
 
 class MetroForm(QWidget):
-    """
-    Frameless top-level window. Build your UI inside `self.body`.
-    Call MetroForm.app() once at program start to get the QApplication.
-
-    `icon`: path to an .ico/.png (or a QIcon) to use as the window's icon -
-    shown in the taskbar/alt-tab, since a frameless window has no native
-    title bar for Windows to pull one from otherwise. Also applied to the
-    QApplication, so it covers every window built.
-
-    `maximizable`: set False to leave the maximize glyph out of the title
-    bar entirely (just minimize/close) - for windows like TMenu's that
-    auto-fit their own size and don't want the user fighting that.
-    """
+    """Frameless top-level window. Build your UI inside `self.body`."""
 
     @staticmethod
     def app():
@@ -287,11 +208,6 @@ class MetroForm(QWidget):
         # `icon` can be a path (str) to an .ico/.png or an already-built
         # QIcon. Frameless windows (Qt.FramelessWindowHint) draw no native
         # title bar, so Windows has nothing to pull a taskbar/alt-tab icon
-        # from unless one is set explicitly here - the exe's own icon
-        # (baked in at build time via PyInstaller's --icon) only covers
-        # Explorer/shortcuts, not this. Also set on the QApplication so
-        # every window (this one, popups, dialogs) shares it, not just the
-        # first one built.
         if icon:
             qicon = icon if isinstance(icon, QIcon) else QIcon(icon)
             self.setWindowIcon(qicon)
@@ -344,6 +260,7 @@ class MetroForm(QWidget):
         self._heading_label.setVisible(bool(text))
 
     def resizeEvent(self, event):
+        """Resizeevent."""
         super().resizeEvent(event)
         if self._grip is not None:
             self._grip.move(self.width() - self._grip.width(),
@@ -352,6 +269,7 @@ class MetroForm(QWidget):
 
     # -- title bar -----------------------------------------------------
     def _build_controlbar(self):
+        """Build controlbar."""
         bar = QFrame()
         bar.setFixedHeight(28)
         bar.setStyleSheet(f"background-color: {self.theme['bg']}; border: none;")
@@ -433,6 +351,7 @@ class MetroForm(QWidget):
         return QIcon(pm)
 
     def _set_always_on_top(self, on):
+        """Set always on top."""
         self._pin_btn.setIcon(self._make_pin_icon(on))
         self._pin_btn.setToolTip("Unpin (stop keeping on top)" if on
                                  else "Keep window on top")
@@ -448,6 +367,7 @@ class MetroForm(QWidget):
             self.raise_()
 
     def _toggle_max(self):
+        """Toggle max."""
         if self._maximized:
             self.showNormal()
         else:
@@ -468,6 +388,7 @@ class MetroForm(QWidget):
 # ---------------------------------------------------------------------------
 
 class MetroButton(QPushButton):
+    """Metrobutton."""
     def __init__(self, master=None, text="BUTTON", style=None, theme=None,
                  width=180, height=42, command=None, selected=False, **kwargs):
         super().__init__(text, master)
@@ -520,10 +441,7 @@ class MetroButton(QPushButton):
 
 
 def set_widget_bold(widget, bold: bool):
-    """Flip a widget's current font bold on/off without touching anything
-    else about it (size, family, italics, etc). Used to mark a toggle
-    button as currently ON at a glance - see toggleables_tab.py's
-    build_toggle_group - without needing a whole second QSS state."""
+    """Flip a widget's current font bold on/off without touching anything else about it (size, family, italics, etc)."""
     f = widget.font()
     f.setBold(bool(bold))
     widget.setFont(f)
@@ -534,6 +452,7 @@ def set_widget_bold(widget, bold: bool):
 # ---------------------------------------------------------------------------
 
 class MetroLabel(QLabel):
+    """Metrolabel."""
     def __init__(self, master=None, text="", theme=None, **kwargs):
         super().__init__(text, master)
         theme = theme or getattr(master, "theme", None) or ACTIVE_THEME
@@ -542,6 +461,7 @@ class MetroLabel(QLabel):
 
 
 class MetroTextBox(QLineEdit):
+    """Metrotextbox."""
     def __init__(self, master=None, theme=None, width=200, height=26, **kwargs):
         super().__init__(master)
         theme = theme or getattr(master, "theme", None) or ACTIVE_THEME
@@ -559,6 +479,7 @@ class MetroTextBox(QLineEdit):
 
 
 class MetroTextArea(QTextEdit):
+    """Metrotextarea."""
     def __init__(self, master=None, theme=None, width=230, height=60, **kwargs):
         super().__init__(master)
         theme = theme or getattr(master, "theme", None) or ACTIVE_THEME
@@ -583,6 +504,7 @@ class MetroTextArea(QTextEdit):
 # ---------------------------------------------------------------------------
 
 class MetroDropdown(QComboBox):
+    """Metrodropdown."""
     def __init__(self, master=None, items=None, style=None, theme=None,
                  width=200, height=28, editable=False, command=None, **kwargs):
         super().__init__(master)
@@ -670,6 +592,7 @@ class SearchableDropdown(QWidget):
         self._refresh("")
 
     def _refresh(self, search_text):
+        """Refresh."""
         needle = search_text.strip().lower()
         matches = [(key, name) for key, name in self._all_entries if needle in name.lower()]
         self.dropdown.blockSignals(True)
@@ -682,6 +605,7 @@ class SearchableDropdown(QWidget):
         return self.dropdown.currentData()
 
     def set_selected_key(self, key):
+        """Set selected key."""
         for i in range(self.dropdown.count()):
             if self.dropdown.itemData(i) == key:
                 self.dropdown.setCurrentIndex(i)
@@ -710,6 +634,7 @@ class PlainKeyDropdown(QWidget):
         return self.dropdown.currentData()
 
     def set_selected_key(self, key):
+        """Set selected key."""
         for i in range(self.dropdown.count()):
             if self.dropdown.itemData(i) == key:
                 self.dropdown.setCurrentIndex(i)
@@ -730,6 +655,7 @@ def labeled_row(parent, label_text, widget):
 
 
 class MetroPanel(QFrame):
+    """Metropanel."""
     def __init__(self, master=None, theme=None, **kwargs):
         super().__init__(master)
         theme = theme or getattr(master, "theme", None) or ACTIVE_THEME
@@ -757,6 +683,7 @@ class MetroPanel(QFrame):
 # ---------------------------------------------------------------------------
 
 class MetroGroupBox(QGroupBox):
+    """Metrogroupbox."""
     def __init__(self, master=None, title="", style=None, theme=None, **kwargs):
         super().__init__(title.upper(), master)
         style = style or getattr(master, "metro_style", None) or ACTIVE_STYLE
@@ -796,23 +723,7 @@ class MetroGroupBox(QGroupBox):
 # ---------------------------------------------------------------------------
 
 class FlowLayout(QLayout):
-    """
-    Left-to-right layout that wraps to a new row only when the next widget
-    would run past the available width - like text wrapping, but for
-    widgets. Used for flat-mode subtab planes instead of QGridLayout.
-
-    The key difference from a grid: each row's height is just the tallest
-    widget placed IN that row. A grid forces every row to match its tallest
-    cell across the *entire* column (so a short widget sharing a column with
-    a tall one gets stuck inside a cell as tall as that other widget, with
-    all the leftover space showing as dead gap underneath it) - a flow
-    layout has no columns to keep in sync, so nothing pads out to match a
-    neighbor it isn't actually sharing a row with. That's what gives this
-    the "packed like a puzzle" look instead of a lot of empty space.
-
-    This is the standard Qt FlowLayout pattern (same one Qt's own C++
-    examples ship), just implemented directly here in Python.
-    """
+    """Left-to-right layout that wraps to a new row only when the next widget would run past the available width - like text wrapping, but for widgets. Used for flat-mode subtab planes instead of QGridLayout."""
 
     def __init__(self, parent=None, margin=0, h_spacing=12, v_spacing=12):
         super().__init__(parent)
@@ -855,6 +766,7 @@ class FlowLayout(QLayout):
         return self.minimumSize()
 
     def minimumSize(self):
+        """Minimumsize."""
         size = QSize()
         for item in self._items:
             size = size.expandedTo(item.minimumSize())
@@ -863,6 +775,7 @@ class FlowLayout(QLayout):
         return size
 
     def _do_layout(self, rect, test_only):
+        """Do layout."""
         left, top, right, bottom = self.getContentsMargins()
         effective = rect.adjusted(left, top, -right, -bottom)
         x, y = effective.x(), effective.y()
@@ -891,24 +804,7 @@ class FlowLayout(QLayout):
 
 
 class MasonryLayout(QLayout):
-    """
-    Pinterest-style column packing: the plane is divided into fixed-width
-    columns, and each widget is dropped into whichever column (or, for wide
-    widgets, whichever run of *adjacent* columns) is currently shortest.
-
-    This is the real fix for the gap FlowLayout still leaves: a row layout
-    only ever compares a widget against whatever's immediately next to it in
-    reading order, so a short widget next to a tall one still wastes all the
-    space below it - nothing *later* in the list is ever allowed to go back
-    and fill that space in. Masonry has no notion of "rows" at all, so a
-    later short widget can drop straight into a column that a short sibling
-    left mostly empty two items ago, instead of being forced onto a brand
-    new line.
-
-    A widget wider than one column spans however many adjacent columns its
-    own sizeHint width needs (rounded to the nearest whole column) - that's
-    Placement isn't strict registration order - see _do_layout for why.
-    """
+    """Pinterest-style column packing: the plane is divided into fixed-width columns, and each widget is dropped into whichever column (or, for wide widgets, whichever run of *adjacent* columns) is currently shortest."""
 
     def __init__(self, parent=None, margin=0, col_width=270, h_spacing=20, v_spacing=20):
         super().__init__(parent)
@@ -952,6 +848,7 @@ class MasonryLayout(QLayout):
         return self.minimumSize()
 
     def minimumSize(self):
+        """Minimumsize."""
         size = QSize()
         for item in self._items:
             size = size.expandedTo(item.minimumSize())
@@ -960,6 +857,7 @@ class MasonryLayout(QLayout):
         return size
 
     def _do_layout(self, rect, test_only):
+        """Do layout."""
         left, top, right, bottom = self.getContentsMargins()
         effective = rect.adjusted(left, top, -right, -bottom)
         step = self._col_width + self._h_spacing
@@ -978,18 +876,6 @@ class MasonryLayout(QLayout):
         # Placing strictly in registration order is what causes stranded
         # gaps: once a wide item forces every column it spans to jump to the
         # same height, whatever a shorter column was sitting on before that
-        # is gone for good - nothing placed *after* can ever reach back and
-        # fill space that's now behind a taller neighbor.
-        #
-        # So instead, at each step, every REMAINING item is checked for
-        # where it would land right now, and whichever one would end up
-        # lowest (i.e. fits some existing gap best) goes next - not
-        # necessarily whichever was added first. In practice this means
-        # small items naturally get pulled forward to plug short columns
-        # while a big item is still pending, instead of that big item
-        # steamrolling through and sealing the gap off first. Ties (equal
-        # resulting height) keep registration order, so this only reorders
-        # things when doing so actually saves space.
         while pending:
             best_idx = best_start = best_result = None
             for idx, (item, hint, span) in enumerate(pending):
@@ -1019,29 +905,7 @@ class MasonryLayout(QLayout):
 
 
 def show_subtab_gallery(win, title, size=(950, 700)):
-    """
-    Opens a secondary, FIXED-size window that shows every subtab of a tab
-    all at once - the "uncompacted" view. This is deliberately its own
-    separate, bounded rectangle rather than trying to inline-expand the main
-    window: there's no reasonable window size that's guaranteed to fit
-    "every subtab, fully expanded" for every tab, so instead of growing the
-    main window to chase that (which either has to cover most of the screen
-    for a tab with a lot of subtabs, or overflow it), this pops up a modest,
-    fixed-size window with a scroll area - content that doesn't fit within
-    `size` just scrolls, the window itself never grows past it.
-
-    Reuses MetroTabControl's existing flat/MasonryLayout packing (see that
-    class) for the actual "everything on one packed plane" layout - this
-    function is just "put that inside a scroll area, inside its own small
-    window" instead of inline in the main one.
-
-    Returns (gallery_window, tabs) - `tabs` is a fresh MetroTabControl
-    (compact=False) with nothing added yet; call .add()/.add_multi() on it
-    and build content into the frames it hands back, exactly like setting
-    up any other subtab set. The caller owns rebuilding this from scratch
-    each time it's opened (cheap - it's just widget construction), so
-    there's no stale-state to worry about between opens.
-    """
+    """Opens a secondary, FIXED-size window that shows every subtab of a tab all at once - the "uncompacted" view."""
     gallery = MetroForm(title, heading=title, size=size,
                          style=win.metro_style, theme=win.theme, resizable=False)
 
@@ -1064,21 +928,7 @@ def show_subtab_gallery(win, title, size=(950, 700)):
 
 
 class MetroTabControl(QWidget):
-    """
-    Tabbed control with a moving underline. Two layout modes:
-
-      - compact (default): one subtab visible at a time behind a tab bar,
-        the classic behaviour.
-      - flat (compact=False): the tab bar is hidden and every tab's frame is
-        shown stacked on one large plane, so nothing has to be clicked
-        through. Handy on large monitors. .set()/.tab()/.add() all still
-        work the same so builders don't have to care which mode is active.
-
-    add(name) registers a subtab with one content frame. add_multi(name,
-    count) registers one with `count` independent frames - use that instead
-    whenever a subtab is really several side-by-side groups (see its
-    docstring for why that distinction matters in flat mode specifically).
-    """
+    """Tabbed control with a moving underline. Two layout modes."""
 
     def __init__(self, master=None, style=None, theme=None, width=700, height=350,
                  bar_height=34, font=None, spacing=18, left_margin=12,
@@ -1120,11 +970,6 @@ class MetroTabControl(QWidget):
         # Compact mode stacks frames vertically (only one visible at a time).
         # Flat mode packs every frame into a MasonryLayout - each frame drops
         # into whichever column is currently shortest, so a short frame later
-        # in the list can backfill space a short frame earlier left empty
-        # under a tall neighbor, instead of every frame being stuck in strict
-        # reading-order rows. See MasonryLayout above for why that (instead
-        # of a grid, or even a plain row-wrapping flow layout) is what avoids
-        # dead gaps.
         self._plane_spacing = plane_spacing
         if compact:
             self._content_layout = QVBoxLayout(self._content)
@@ -1150,10 +995,7 @@ class MetroTabControl(QWidget):
         self._anim.setEasingCurve(QEasingCurve.OutCubic)
 
     def _register_tab_button(self, name, shown_widget):
-        """Shared by add()/add_multi(): the tab-bar button and bookkeeping
-        don't care whether `shown_widget` is a single content frame or a
-        panel wrapping several - .set()/.show()/.hide() just need one
-        QWidget to act on either way."""
+        """Shared by add()/add_multi(): the tab-bar button and bookkeeping don't care whether `shown_widget` is a single content frame or a panel wrapping several - .set()/.show()/.hide() just need one QWidget to act on either way."""
         btn = QPushButton(name)
         btn.setFont(_font(self._tab_font))
         btn.setCursor(Qt.PointingHandCursor)
@@ -1176,6 +1018,7 @@ class MetroTabControl(QWidget):
                 self.set(name)
 
     def add(self, name):
+        """Add."""
         frame = QWidget()
         frame.setStyleSheet(f"background-color: {self.theme['bg']};")
         # Flat mode: the frame stays visible, packed in with every other
@@ -1187,24 +1030,7 @@ class MetroTabControl(QWidget):
         return frame
 
     def add_multi(self, name, count):
-        """
-        Like add(), but for a subtab that's actually `count` independent
-        content groups meant to be shown together (e.g. RGB's "Colors" and
-        "RGB Swapping" groups) rather than one single frame.
-
-        Compact mode packs the `count` frames side by side in one row
-        inside a single panel, shown/hidden together and selected via the
-        tab bar exactly like any other subtab - looks identical to before.
-
-        Flat mode instead adds each of the `count` frames straight to the
-        outer MasonryLayout as fully independent items. That's the part
-        that actually matters: previously a subtab with two side-by-side
-        groups of different heights was ONE box to the masonry packer, sized
-        to whichever group was taller - the shorter group's leftover space
-        was dead, unreachable by anything else on the plane. As independent
-        items, the shorter one's column can get backfilled by whatever's
-        placed after it, same as any other box.
-        """
+        """Like add(), but for a subtab that's actually `count` independent content groups meant to be shown together (e.g. RGB's "Colors" and "RGB Swapping" groups) rather than one single frame."""
         frames = []
         if self._compact:
             panel = QWidget()
@@ -1237,6 +1063,7 @@ class MetroTabControl(QWidget):
         return self._tabs[name]["frame"]
 
     def set(self, name):
+        """Set."""
         if self._active is not None:
             self._tabs[self._active]["button"].setStyleSheet(f"""
                 QPushButton {{
@@ -1264,12 +1091,12 @@ class MetroTabControl(QWidget):
         # Flat mode hides the tab bar / divider / underline entirely - every
         # frame is shown stacked on one plane, so there's no underline to
         # position. Bail out before touching any of those hidden widgets.
+        """Update underline."""
         if not self._compact:
             return
         # Force layout to run first - at construction time (before the window
         # is shown) child widgets haven't been positioned yet, so reading
         # .x()/.y() too early gives 0 and the underline ends up misplaced
-        # (e.g. rendered above the tab row instead of under it).
         self._tabbar.layout().activate()
         self.layout().activate()
 
@@ -1304,6 +1131,7 @@ class MetroTabControl(QWidget):
 # ---------------------------------------------------------------------------
 
 class MetroSwitch(QPushButton):
+    """Metroswitch."""
     toggled_on = Signal(bool)
 
     def __init__(self, master=None, text="", style=None, theme=None, **kwargs):
@@ -1328,6 +1156,7 @@ class MetroSwitch(QPushButton):
             self._label.setStyleSheet(f"color: {theme['text']}; border: none;")
 
     def _qss(self, on):
+        """Qss."""
         bg = self._accent if on else self._off_color
         return f"""
             QPushButton {{
@@ -1342,26 +1171,10 @@ class MetroSwitch(QPushButton):
 # MetroSlider - flat horizontal QSlider wrapper matching the field/border
 # styling. The groove background can be overridden with any valid QSS
 # "background" value (a plain color, or a qlineargradient(...) stop string)
-# via track_style / set_track_style - that's what lets a hue bar show a
-# rainbow gradient, a saturation bar show white-to-hue, etc, while a plain
-# MetroSlider() with no track_style just looks like a normal flat slider.
 # ---------------------------------------------------------------------------
 
 class MetroSlider(QWidget):
-    """
-    A thin QWidget wrapper around QSlider (Qt has no flat "Metro" slider of
-    its own) so it can sit in a layout alongside the rest of TsUI the same
-    way every other Metro* widget does, while still exposing the handful of
-    QSlider methods callers actually need (value/setValue/setRange) plus a
-    valueChanged signal.
-
-    track_style accepts anything valid as a QSS "background" value - a flat
-    color like theme['field'], or a gradient string such as
-    "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f00, stop:1 #00f)".
-    Pass a fresh one to set_track_style() any time the gradient itself needs
-    to change (e.g. a saturation bar's white-to-hue endpoint moving as the
-    hue slider next to it changes).
-    """
+    """A thin QWidget wrapper around QSlider (Qt has no flat "Metro" slider of its own) so it can sit in a layout alongside the rest of TsUI the same way every other Metro* widget does, while still exposing the handful of QSlider methods callers actually need (value/setValue/setRange) plus a valueChanged signal."""
 
     valueChanged = Signal(int)
 
@@ -1390,6 +1203,7 @@ class MetroSlider(QWidget):
         self.slider.valueChanged.connect(self.valueChanged.emit)
 
     def _apply_qss(self):
+        """Apply qss."""
         theme = self._theme
         groove_bg = self._track_style or theme["field"]
         self.slider.setStyleSheet(f"""

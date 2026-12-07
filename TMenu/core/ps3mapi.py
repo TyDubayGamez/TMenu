@@ -1,42 +1,5 @@
-"""
-ps3mapi.py
-==========
-A compact, pure-Python port of PS3ManagerAPI (PS3MAPI.dll) - the .NET client
-library that talks to the "PS3MAPI" server built into webMAN-MOD on a PS3.
-
-Original library: a Windows Forms .NET DLL using a text/FTP-style TCP
-protocol (commands like "PS3 GETFWVERSION", "MEMORY GET ...", "PASV", etc.)
-plus a binary data-socket for memory read/write, exactly like classic FTP
-PORT/PASV transfers.
-
-This module re-implements every command from the original DLL, but as one
-small, dependency-free file. GUI bits (ConnectDialog/AttachDialog/LogDialog,
-which were WinForms popups) are replaced with simple optional console
-prompts so the library works headless - everything else maps 1:1 to the
-original API surface.
-
-Quick start
------------
-    from core import ps3mapi
-
-    ps3 = ps3mapi.PS3MAPI()
-    ps3.ConnectTarget("192.168.1.50")        # or ConnectTarget(port=7887)
-    ps3.AttachProcess(0x00010001)            # or AttachProcess() to pick interactively
-
-    print(ps3.PS3.GetFirmwareVersion_Str())
-    ps3.PS3.Notify("Hello from Python!")
-
-    data = ps3.Process.Memory.Get(ps3.Process.Process_Pid, 0x00000000, 16)
-    ps3.Process.Memory.Set(ps3.Process.Process_Pid, 0x00000000, b"\\x00" * 16)
-
-    ps3.DisconnectTarget()
-
-Or, as a context manager:
-
-    with ps3mapi.PS3MAPI() as ps3:
-        ps3.ConnectTarget("192.168.1.50")
-        ps3.PS3.RingBuzzer(ps3mapi.BuzzerMode.Single)
-"""
+"""ps3mapi.py
+A compact, pure-Python port of PS3ManagerAPI (PS3MAPI.dll) - the .NET client library that talks to the "PS3MAPI" server built into webMAN-MOD on a PS3."""
 
 from __future__ import annotations
 
@@ -118,7 +81,6 @@ class _Connection:
         # Every command/memory transfer is a multi-step exchange on shared
         # sockets, so two threads (e.g. the background offset scan and a
         # button press on the GUI thread) must never interleave. Re-entrant
-        # so cmd() -> send_command() etc. can nest freely.
         self.lock = threading.RLock()
 
     @property
@@ -128,6 +90,7 @@ class _Connection:
     # -- connection lifecycle --------------------------------------------
 
     def connect(self, ip: str | None = None, port: int | None = None) -> None:
+        """Connect."""
         if ip is not None:
             self.ip = ip
         if port is not None:
@@ -157,6 +120,7 @@ class _Connection:
             raise PS3MAPIError("PS3M_API PC_LIB (ps3mapi.py) OUTDATED! PLEASE UPDATE.")
 
     def disconnect(self) -> None:
+        """Disconnect."""
         self._close_data_socket()
         if self.sock is not None:
             try:
@@ -172,12 +136,14 @@ class _Connection:
     # -- raw protocol ------------------------------------------------------
 
     def send_command(self, command: str) -> None:
+        """Send command."""
         self.log += f"COMMAND: {command}\n"
         self.connect()  # ensures a live session, reconnecting with the last ip/port if needed
         self.sock.sendall((command + "\r\n").encode("ascii"))
         self._read_response()
 
     def _read_line(self) -> str:
+        """Read line."""
         while "\n" not in self.bucket:
             try:
                 chunk = self.sock.recv(4096)
@@ -190,6 +156,7 @@ class _Connection:
         return line
 
     def _read_response(self) -> None:
+        """Read response."""
         messages = ""
         while True:
             line = self._read_line()
@@ -226,6 +193,7 @@ class _Connection:
         self._check_ok()
 
     def _open_data_socket(self) -> None:
+        """Open data socket."""
         self.connect()
         self.send_command("PASV")
         if self.response_code != ResponseCode.EnteringPassiveMode:
@@ -242,6 +210,7 @@ class _Connection:
         self.data_sock.settimeout(self.timeout)
 
     def _close_data_socket(self) -> None:
+        """Close data socket."""
         if self.data_sock is not None:
             try:
                 self.data_sock.close()
@@ -258,6 +227,7 @@ class _Connection:
             self._memory_set(pid, address, data)
 
     def _memory_get(self, pid: int, address: int, length: int) -> bytes:
+        """Memory get."""
         self._set_binary_mode(True)
         self._open_data_socket()
         self.send_command(f"MEMORY GET {pid} {address:016X} {length}")
@@ -281,6 +251,7 @@ class _Connection:
         return bytes(data)
 
     def _memory_set(self, pid: int, address: int, data: bytes) -> None:
+        """Memory set."""
         self._set_binary_mode(True)
         self._open_data_socket()
         self.send_command(f"MEMORY SET {pid} {address:016X}")
@@ -303,6 +274,7 @@ class _Connection:
 # --------------------------------------------------------------------------
 
 class _ServerCmd:
+    """Servercmd."""
     def __init__(self, conn: _Connection):
         self._c = conn
 
@@ -328,6 +300,7 @@ class _ServerCmd:
 
 
 class _CoreCmd:
+    """Corecmd."""
     def __init__(self, conn: _Connection):
         self._c = conn
 
@@ -342,6 +315,7 @@ class _CoreCmd:
 
 
 class _PS3Cmd:
+    """Ps3cmd."""
     _POWER_CMDS = {
         PowerFlags.ShutDown: "PS3 SHUTDOWN",
         PowerFlags.QuickReboot: "PS3 REBOOT",
@@ -394,6 +368,7 @@ class _PS3Cmd:
         self._c.cmd(f"PS3 PDISABLESYSCALL8 {int(mode)}")
 
     def PartialCheckSyscall8(self) -> int:
+        """Partialchecksyscall8."""
         v = self._c.cmd_int("PS3 PCHECKSYSCALL8")
         return {
             0: Syscall8Mode.Enabled,
@@ -421,6 +396,7 @@ class _PS3Cmd:
 
 
 class _MemoryCmd:
+    """Memorycmd."""
     def __init__(self, conn: _Connection):
         self._c = conn
 
@@ -434,6 +410,7 @@ class _MemoryCmd:
 
 
 class _ModulesCmd:
+    """Modulescmd."""
     def __init__(self, conn: _Connection):
         self._c = conn
 
@@ -455,6 +432,7 @@ class _ModulesCmd:
 
 
 class _ProcessCmd:
+    """Processcmd."""
     def __init__(self, conn: _Connection):
         self._c = conn
         self.Memory = _MemoryCmd(conn)
@@ -470,6 +448,7 @@ class _ProcessCmd:
 
 
 class _VSHPluginsCmd:
+    """Vshpluginscmd."""
     def __init__(self, conn: _Connection):
         self._c = conn
 
@@ -490,11 +469,7 @@ class _VSHPluginsCmd:
 # --------------------------------------------------------------------------
 
 class PS3MAPI:
-    """Drop-in equivalent of the original PS3MAPI C# class.
-
-    Sub-objects mirror the original API 1:1:
-        .Server, .Core, .PS3, .Process (.Process.Memory / .Process.Modules), .VSH_Plugin
-    """
+    """Drop-in equivalent of the original PS3MAPI C# class."""
 
     def __init__(self):
         self._conn = _Connection()
@@ -548,6 +523,7 @@ class PS3MAPI:
         return True
 
     def DisconnectTarget(self) -> None:
+        """Disconnecttarget."""
         try:
             self._conn.disconnect()
         except Exception:

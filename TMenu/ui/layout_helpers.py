@@ -1,19 +1,5 @@
-"""
-layout_helpers.py
-=================
-Small shared pieces for the card-style tab layout (same look as ONLINE >
-PLAYERS): groups sit SIDE BY SIDE in a centered row instead of stacking into
-one tall column, and every button/card uses the same sizes.
-
-    row = card_row(tab)                       # centered, top-aligned row
-    build_toggle_group(tab, state, ..., parent_layout=row)
-    build_float_grid(tab, state, ..., parent_layout=row)
-
-Any builder that takes `parent_layout` and calls
-`layout.addWidget(group, alignment=Qt.AlignHCenter)` works unchanged - the
-row ignores the horizontal-center hint and pins every card to the top so
-cards of different heights line up along their top edge.
-"""
+"""layout_helpers.py
+Small shared pieces for the card-style tab layout (same look as ONLINE > PLAYERS): groups sit SIDE BY SIDE in a centered row instead of stacking into one tall column, and every button/card uses the same sizes."""
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout

@@ -1,44 +1,5 @@
-"""
-skaterp_extractor.py
-====================
-Small, dependency-free library that pulls the skater recipes out of a Skate 3
-`skater.p` save file. It is the logic of the standalone "Skater.p Recipe
-Extractor" tool with the GUI taken off, so TMenu can use it in the background.
-
-How a recipe is located (identical to the standalone tool)
-----------------------------------------------------------
-  * Search the save for a known recipe name (b"cas_db", b"male_skater_1", ...).
-  * The recipe starts START_PRE_OFFSET (8) bytes BEFORE the name, because every
-    recipe begins with a 4-byte version + 4-byte name length before the name.
-  * It ends END_OFFSET (37) bytes BEFORE the next b"average" marker.
-  * Repeat hits of the same name are numbered: cas_db, cas_db(2), cas_db(3)...
-  * After a hit, searching resumes just past that recipe's end.
-
-On top of that, every extracted blob is checked: the name length field has to
-match the name, and the recipe has to walk cleanly with asset_core's walker
-(the same one the asset editor uses). Blobs that fail are kept in `all` with an
-`error` message but never counted as skaters.
-
-Which recipes are "the skaters"
--------------------------------
-SKATER_RECIPE_NAMES (default: cas_db, the create-a-skater recipe name). They
-are returned in file order, so the first is Skater 1, and capped at 5.
-If a save ever stores them under another name, that one constant is all that
-needs changing.
-
-Typical use
------------
-    from tabs.edit_skater import skaterp_extractor as sx
-
-    sp = sx.read_skater_p(r"C:\\...\\skater.p")      # raises SkaterPError on a bad file
-    print(len(sp.skaters), "skater(s)")
-    for i, r in enumerate(sp.skaters, 1):
-        print(i, r.summary())                       # r.data is the .recipe bytes
-    folder = sx.export_skaters(sp, "recipes/saves") # recipes/saves/<save>_<time>/skater_N.recipe
-
-No Qt, no tkinter. Nothing here touches the PS3 - callers decide what to do
-with the bytes.
-"""
+"""skaterp_extractor.py
+Small, dependency-free library that pulls the skater recipes out of a Skate 3 `skater.p` save file. It is the logic of the standalone "Skater.p Recipe Extractor" tool with the GUI taken off, so TMenu can use it in the background."""
 
 import datetime
 import os
@@ -113,6 +74,7 @@ class SkaterPError(Exception):
 
 @dataclass
 class ExtractedRecipe:
+    """Extractedrecipe."""
     name: str                 # recipe name, e.g. "cas_db"
     occurrence: int           # 1 for the first hit of that name, 2 for the next...
     start: int                # byte offset of the recipe inside the save
@@ -138,6 +100,7 @@ class ExtractedRecipe:
 
 @dataclass
 class SkaterP:
+    """Skaterp."""
     path: str
     size: int
     all: list = field(default_factory=list)        # every recipe found, valid or not
@@ -223,6 +186,7 @@ def read_skater_p(path: str, skater_names=None) -> SkaterP:
 
 
 def parse_skater_p(raw: bytes, path: str = "skater.p", skater_names=None) -> SkaterP:
+    """Parse skater p."""
     skater_names = SKATER_RECIPE_NAMES if skater_names is None else skater_names
     sp = SkaterP(path=path, size=len(raw))
     sp.all = extract_recipes(raw, warnings=sp.warnings)

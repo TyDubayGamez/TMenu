@@ -1,32 +1,5 @@
-"""
-field_widgets.py
-=================
-Shared "simple field" building blocks for tabs that are just a grid of
-single global values (not per-skater, no skater selector) - ADJUSTABLES,
-VISUALS's ADJUSTABLES/ENVIRONMENT/SCREEN subtabs, and SAVE's STATS subtab
-all use this instead of each re-writing the same grid/GET/SET/placeholder
-boilerplate edit_skater_tab.py's Style subtab already established.
-
-Field spec dict (built by the factory functions below, or by hand for
-anything more custom):
-    {
-        "label": "Transparency",   # shown above the box
-        "kind": "float" or "int",  # controls parsing/formatting
-        "default": 255.0,          # shown as a greyed-out placeholder only -
-                                    # never pre-filled as real text, and never
-                                    # used silently: SET requires the box to
-                                    # actually have a value typed in unless
-                                    # `default` is not None, in which case an
-                                    # empty box falls back to it.
-        "get": lambda state: <value>,          # reads memory, returns a number
-        "set": lambda state, value: None,      # writes `value` to memory
-    }
-
-build_float_grid() lays a list of these out as a grid of label/box/GET+SET
-cells (GET on the left, SET on the right - same convention as Style), with
-an optional GET ALL / SET ALL row spread across the bottom when there's more
-than one field.
-"""
+"""field_widgets.py
+Shared "simple field" building blocks for tabs that are just a grid of single global values (not per-skater, no skater selector) - ADJUSTABLES, VISUALS's ADJUSTABLES/ENVIRONMENT/SCREEN subtabs, and SAVE's STATS subtab all use this instead of each re-writing the same grid/GET/SET/placeholder boilerplate edit_skater_tab.py's Style subtab already established."""
 
 import math
 import struct
@@ -80,11 +53,7 @@ def multi_address_float_field(label, addresses, default=None):
 
 
 def linked_offset_float_field(label, primary_address, secondary_address, offset, default=None):
-    """Two addresses that move together but aren't equal - `secondary_address`
-    is the real, user-facing value; `primary_address` always sits `offset`
-    above it. GET/SET only ever touch the field's own displayed number
-    (the secondary value); the primary address is kept in sync automatically
-    behind the scenes."""
+    """Two addresses that move together but aren't equal - `secondary_address` is the real, user-facing value; `primary_address` always sits `offset` above it."""
     def get(state):
         raw = bytes(state.ps3.Process.Memory.Get(state.pid, secondary_address, 4))
         return struct.unpack(">f", raw)[0]
@@ -125,12 +94,7 @@ def _format_placeholder(kind, default):
 
 
 def _is_default(kind, value, default):
-    """True if `value` (as read from memory) matches `default` closely
-    enough to still count as \"vanilla\" - floats read back from the game
-    are never bit-exact to a hand-typed default, so this is a tolerance
-    check, not ==. A field with no known default (default is None) is
-    never considered \"default\" - there's nothing to compare against, so
-    on-attach prefill always shows whatever's actually there."""
+    """True if `value` (as read from memory) matches `default` closely enough to still count as "vanilla" - floats read back from the game are never bit-exact to a hand-typed default, so this is a tolerance check, not ==."""
     if default is None:
         return False
     if kind == "int":
@@ -139,17 +103,7 @@ def _is_default(kind, value, default):
 
 
 def build_float_grid(tab, state, title, fields, columns=2, group_width=None, parent_layout=None):
-    """Builds one MetroGroupBox titled `title` into `tab`, laying `fields`
-    (a list of field-spec dicts, see module docstring) out as a grid with
-    `columns` columns. GET ALL / SET ALL is added at the bottom automatically
-    whenever there's more than one field.
-
-    `parent_layout`: pass an existing QVBoxLayout (already set up on `tab`)
-    to add this group into it instead of creating a fresh layout on `tab` -
-    needed when a subtab holds more than one group (e.g. VISUALS>WORLD's
-    Fog Color group plus this Fog Density/Distance grid, both on the same
-    tab widget - see visuals_tab.py). Leave as None for the normal
-    one-group-per-tab case, which behaves exactly as before."""
+    """Builds one MetroGroupBox titled `title` into `tab`, laying `fields` (a list of field-spec dicts, see module docstring) out as a grid with `columns` columns."""
     if parent_layout is None:
         layout = QVBoxLayout(tab)
         layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
@@ -208,13 +162,13 @@ def build_float_grid(tab, state, title, fields, columns=2, group_width=None, par
         # Exactly as wide as the box above, pinned to its left edge. Without
         # this the row stretches to the cell's width (which a long label can
         # make wider than the box) and the two buttons spread out and sit
-        # off-center from the box.
         btn_row.setFixedWidth(FIELD_WIDTH)
         cell_layout.addWidget(btn_row, alignment=Qt.AlignLeft)
 
         grid.addWidget(cell, row, col)
 
         def do_get(quiet=False, field=field, box=box, label=label, kind=kind):
+            """Do get."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -231,6 +185,7 @@ def build_float_grid(tab, state, title, fields, columns=2, group_width=None, par
                 return False
 
         def do_set(quiet=False, field=field, box=box, label=label, kind=kind, default=default):
+            """Do set."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -278,6 +233,7 @@ def build_float_grid(tab, state, title, fields, columns=2, group_width=None, par
         group.add(all_row)
 
         def on_get_all():
+            """On get all."""
             if not state.is_ready():
                 status_lbl.setText("Connect and attach first.")
                 return
@@ -285,6 +241,7 @@ def build_float_grid(tab, state, title, fields, columns=2, group_width=None, par
             status_lbl.setText("All values loaded." if ok else "Some values failed to load.")
 
         def on_set_all():
+            """On set all."""
             if not state.is_ready():
                 status_lbl.setText("Connect and attach first.")
                 return
@@ -299,8 +256,8 @@ def build_float_grid(tab, state, title, fields, columns=2, group_width=None, par
     # On attach, quietly load each field's current value into its box, but
     # only if it isn't the vanilla default (so an untouched field keeps its
     # greyed-out placeholder). The memory reads happen on a background
-    # thread; only the box.setText calls run on the GUI thread.
     def _read_on_attach():
+        """Read on attach."""
         values = []
         for field, _box, _kind, _default in prefill_fields:
             try:
@@ -323,9 +280,6 @@ def build_float_grid(tab, state, title, fields, columns=2, group_width=None, par
 # RGB color field - one 12-byte (3 adjacent big-endian floats, no padding)
 # color value at a single fixed address. Same shape as PARK's per-cell RGB
 # and EDIT SKATER's per-part clothing colors (color_picker.py), just without
-# a row/col or skater-part selector - for global colors like VISUALS>WORLD's
-# Fog Color or VISUALS>ADJUSTABLES' Skater Color (see visuals_data.py /
-# visuals_tab.py).
 # ---------------------------------------------------------------------------
 
 _RGB_CHANNELS = ("RED", "GREEN", "BLUE")
@@ -333,16 +287,7 @@ _RGB_CHANNELS = ("RED", "GREEN", "BLUE")
 
 def build_rgb_field_group(tab, win, state, title, address, default=None, parent_layout=None,
                            group_width=290, session_key=None):
-    """`default`, if given, is an (r, g, b) tuple - shown as each box's
-    placeholder and used for the same "only prefill on attach if it isn't
-    the vanilla default" rule build_float_grid's fields follow (see
-    _is_default above) - a color counts as non-default if ANY of its three
-    channels is meaningfully off from `default`.
-
-    `session_key`: pass "fog_color"/"skater_color" (matching
-    menu_config.VISUALS_RGB_GROUPS) so SET RGB reports here for SAVE
-    CONFIG's change-tracking (see session_changes.py) - leave as None for
-    an RGB group that isn't part of the whole-menu config."""
+    """`default`, if given, is an (r, g, b) tuple - shown as each box's placeholder and used for the same "only prefill on attach if it isn't the vanilla default" rule build_float_grid's fields follow (see _is_default above) - a color counts as non-default if ANY of its three channels is meaningfully off from `default`."""
     if parent_layout is None:
         layout = QVBoxLayout(tab)
         layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
@@ -394,6 +339,7 @@ def build_rgb_field_group(tab, win, state, title, address, default=None, parent_
         return struct.unpack(">fff", raw)
 
     def on_picker_clicked():
+        """On picker clicked."""
         try:
             current = tuple(float(boxes[c].text().strip()) for c in _RGB_CHANNELS)
         except ValueError:
@@ -407,6 +353,7 @@ def build_rgb_field_group(tab, win, state, title, address, default=None, parent_
         open_color_picker(win, current, apply_rgb, title=f"{title} Color Picker")
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -419,6 +366,7 @@ def build_rgb_field_group(tab, win, state, title, address, default=None, parent_
             status_lbl.setText(str(e))
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -448,6 +396,7 @@ def build_rgb_field_group(tab, win, state, title, address, default=None, parent_
     set_btn.clicked.connect(on_set_clicked)
 
     def _apply_on_attach(values):
+        """Apply on attach."""
         is_default = default is not None and all(
             math.isclose(v, d, rel_tol=1e-4, abs_tol=1e-4) for v, d in zip(values, default)
         )

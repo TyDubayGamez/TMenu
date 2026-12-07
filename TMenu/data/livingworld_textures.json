@@ -1,0 +1,562 @@
+{
+ "big_black_lw": {
+  "Rostral": {
+   "diffuse": "00001F3303E38818",
+   "normal": "00001F3403E38818"
+  }
+ },
+ "female_adult_1": {
+  "Hair": {
+   "diffuse": "00001F3503E38818",
+   "normal": "00001F3603E38818",
+   "alpha": "00001F3703E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F3803E38818",
+   "normal": "2C7F381800172787"
+  }
+ },
+ "female_adult_2": {
+  "Hair": {
+   "diffuse": "00001F3A03E38818",
+   "normal": "00001F3B03E38818",
+   "alpha": "00001F3C03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F3D03E38818",
+   "normal": "2C7F381800172788"
+  }
+ },
+ "female_adult_3": {
+  "Hair": {
+   "diffuse": "00001F3F03E38818",
+   "normal": "00001F4003E38818",
+   "alpha": "00001F4103E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F4203E38818",
+   "normal": "2C7F381800172789"
+  }
+ },
+ "female_business_1": {
+  "Hair": {
+   "diffuse": "00001F4503E38818",
+   "normal": "00001F4403E38818",
+   "alpha": "00001F4603E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F4703E38818",
+   "normal": "2C7F38180017278A"
+  }
+ },
+ "female_business_2": {
+  "Hair": {
+   "diffuse": "00001F4A03E38818",
+   "normal": "00001F4903E38818",
+   "alpha": "00001F4B03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F4C03E38818",
+   "normal": "2C7F38180017278B"
+  }
+ },
+ "female_business_3": {
+  "Rostral": {
+   "diffuse": "00001F4E03E38818",
+   "normal": "2C7F38180017278C"
+  }
+ },
+ "female_granny_1": {
+  "Rostral": {
+   "diffuse": "2C7F381800020450",
+   "normal": "2C7F38180017278D"
+  }
+ },
+ "female_granny_2": {
+  "Rostral": {
+   "diffuse": "00001F5203E38818",
+   "normal": "2C7F38180017278E"
+  },
+  "Accessory": {
+   "diffuse": "00001F5503E38818",
+   "normal": "00001F5403E38818",
+   "alpha": "00001F5603E38818"
+  }
+ },
+ "female_skater_1": {
+  "Hair": {
+   "diffuse": "00001F5803E38818",
+   "normal": "00001F5703E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F5903E38818",
+   "normal": "2C7F38180017278F"
+  }
+ },
+ "female_skater_2": {
+  "Hair": {
+   "diffuse": "00001F5C03E38818",
+   "normal": "00001F5B03E38818",
+   "alpha": "00001F5D03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F5E03E38818",
+   "normal": "2C7F381800172790"
+  }
+ },
+ "female_skater_3": {
+  "Hair": {
+   "diffuse": "00001F6103E38818",
+   "normal": "00001F6003E38818",
+   "alpha": "00001F6203E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F6303E38818",
+   "normal": "2C7F381800172791"
+  }
+ },
+ "female_teenager_1": {
+  "Rostral": {
+   "diffuse": "00001F6503E38818",
+   "normal": "2C7F381800172792"
+  }
+ },
+ "female_teenager_2": {
+  "Hair": {
+   "diffuse": "00001F6803E38818",
+   "normal": "00001F6703E38818",
+   "alpha": "00001F6903E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F6A03E38818",
+   "normal": "2C7F381800172793"
+  }
+ },
+ "female_teenager_3": {
+  "Hair": {
+   "diffuse": "00001F6D03E38818",
+   "normal": "00001F6C03E38818",
+   "alpha": "00001F6E03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F6F03E38818",
+   "normal": "2C7F381800172794"
+  }
+ },
+ "female_tourist_1": {
+  "Hair": {
+   "diffuse": "00001F7203E38818",
+   "normal": "0000201403E38818",
+   "alpha": "00001F7303E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F7403E38818",
+   "normal": "2C7F381800172795"
+  }
+ },
+ "female_tourist_2": {
+  "Hair": {
+   "diffuse": "00001F7703E38818",
+   "normal": "00001F7603E38818",
+   "alpha": "00001F7803E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F7903E38818",
+   "normal": "2C7F381800172796"
+  }
+ },
+ "female_tourist_3": {
+  "Hair": {
+   "diffuse": "00001F7B03E38818",
+   "normal": "00001F7C03E38818",
+   "alpha": "00001F7D03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001F7E03E38818",
+   "normal": "2C7F381800172797"
+  }
+ },
+ "male_adult_1": {
+  "Rostral": {
+   "diffuse": "00001F8103E38818",
+   "normal": "2C7F381800172799"
+  }
+ },
+ "male_adult_2": {
+  "Rostral": {
+   "diffuse": "00001F8303E38818",
+   "normal": "2C7F38180017279A"
+  }
+ },
+ "male_adult_3": {
+  "Rostral": {
+   "diffuse": "00001F8703E38818",
+   "normal": "2C7F38180017279B"
+  }
+ },
+ "male_ambassadors_big": {
+  "Rostral": {
+   "diffuse": "2C7F38180002008F",
+   "normal": "2C7F38180017279C"
+  }
+ },
+ "male_ambassadors_medium": {
+  "Rostral": {
+   "diffuse": "2C7F381800020090",
+   "normal": "2C7F38180017279D"
+  }
+ },
+ "male_bum_1": {
+  "Rostral": {
+   "diffuse": "00001F8D03E38818",
+   "normal": "2C7F38180017279E"
+  }
+ },
+ "male_bum_2": {
+  "Rostral": {
+   "diffuse": "00001F8F03E38818",
+   "normal": "2C7F3818001727A0"
+  }
+ },
+ "male_bum_3": {
+  "Rostral": {
+   "diffuse": "00001E2403E38818",
+   "normal": "2C7F3818001727A1"
+  }
+ },
+ "male_business_1": {
+  "Rostral": {
+   "diffuse": "00001F9103E38818",
+   "normal": "2C7F3818001727A2"
+  }
+ },
+ "male_business_2": {
+  "Rostral": {
+   "diffuse": "00001F9303E38818",
+   "normal": "2C7F3818001727A3"
+  }
+ },
+ "male_business_3": {
+  "Rostral": {
+   "diffuse": "00001F9503E38818",
+   "normal": "2C7F3818001727A4"
+  }
+ },
+ "male_jock_1": {
+  "Rostral": {
+   "diffuse": "00001F9703E38818",
+   "normal": "2C7F3818001727A5"
+  }
+ },
+ "male_jock_2": {
+  "Rostral": {
+   "diffuse": "00001F9903E38818",
+   "normal": "2C7F3818001727A6"
+  }
+ },
+ "male_jock_3": {
+  "Rostral": {
+   "diffuse": "00001F9B03E38818",
+   "normal": "2C7F3818001727A7"
+  }
+ },
+ "male_securityguard_1": {
+  "Rostral": {
+   "diffuse": "00001F9D03E38818",
+   "normal": "00001F9E03E38818"
+  }
+ },
+ "male_securityguard_2": {
+  "Rostral": {
+   "diffuse": "00001F9F03E38818",
+   "normal": "00001FA003E38818"
+  }
+ },
+ "male_securityguard_3": {
+  "Rostral": {
+   "diffuse": "00001FA103E38818",
+   "normal": "00001FA203E38818"
+  }
+ },
+ "male_skater_1": {
+  "Hair": {
+   "diffuse": "00001FA303E38818",
+   "normal": "00001FA403E38818",
+   "alpha": "00001FA503E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001FA603E38818",
+   "normal": "2C7F3818001727A8"
+  }
+ },
+ "male_skater_2": {
+  "Rostral": {
+   "diffuse": "00001FA803E38818",
+   "normal": "2C7F3818001727A9"
+  }
+ },
+ "male_skater_3": {
+  "Hair": {
+   "diffuse": "00001FAA03E38818",
+   "normal": "00001FAB03E38818",
+   "alpha": "00001FAC03E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001FAD03E38818",
+   "normal": "2C7F3818001727AA"
+  }
+ },
+ "male_teenager_1": {
+  "Hair": {
+   "diffuse": "00001FB003E38818",
+   "normal": "00001FB103E38818",
+   "alpha": "00001FB203E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001FB303E38818",
+   "normal": "2C7F3818001727AB"
+  }
+ },
+ "male_teenager_2": {
+  "Rostral": {
+   "diffuse": "00001FB503E38818",
+   "normal": "2C7F3818001727AC"
+  }
+ },
+ "male_teenager_3": {
+  "Hair": {
+   "diffuse": "00001FB703E38818",
+   "normal": "00001FB803E38818",
+   "alpha": "00001FB903E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001FBA03E38818",
+   "normal": "2C7F3818001727AD"
+  }
+ },
+ "male_tourist_1": {
+  "Rostral": {
+   "diffuse": "00001FBC03E38818",
+   "normal": "2C7F3818001727AE"
+  }
+ },
+ "male_tourist_2": {
+  "Hair": {
+   "diffuse": "00001FBE03E38818",
+   "normal": "00001FBF03E38818",
+   "alpha": "00001FC003E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001FC103E38818",
+   "normal": "2C7F3818001727AF"
+  }
+ },
+ "male_tourist_3": {
+  "Hair": {
+   "diffuse": "00001FC303E38818",
+   "normal": "00001FC403E38818",
+   "alpha": "00001FC503E38818"
+  },
+  "Rostral": {
+   "diffuse": "00001FC603E38818",
+   "normal": "2C7F3818001727B0"
+  }
+ },
+ "male_worker_1": {
+  "Rostral": {
+   "diffuse": "2C7F38180008011B",
+   "normal": "2C7F3818001727B1"
+  }
+ },
+ "male_worker_2": {
+  "Rostral": {
+   "diffuse": "2C7F38180008011D",
+   "normal": "2C7F3818001727B2"
+  }
+ },
+ "male_worker_3": {
+  "Rostral": {
+   "diffuse": "2C7F38180008011A",
+   "normal": "2C7F3818001727B3"
+  }
+ },
+ "male_worker_4": {
+  "Rostral": {
+   "diffuse": "2C7F38180008011C",
+   "normal": "2C7F3818001727B4"
+  }
+ },
+ "male_worker_5": {
+  "Rostral": {
+   "diffuse": "2C7F381800020093",
+   "normal": "2C7F3818001727B5"
+  }
+ },
+ "male_worker_6": {
+  "Rostral": {
+   "diffuse": "2C7F381800020092",
+   "normal": "2C7F3818001727B6"
+  }
+ },
+ "z_pipeline_lw_ped": {
+  "Rostral": {
+   "diffuse": "2C7F381800020054",
+   "normal": "2C7F381800020053"
+  }
+ },
+ "zprop_beachball": {
+  "Accessory": {
+   "diffuse": "00001FD103E38818",
+   "normal": "00001FD203E38818"
+  }
+ },
+ "zprop_big_camera": {
+  "Accessory": {
+   "diffuse": "2C7F38180017264A",
+   "normal": "2C7F381800172649"
+  }
+ },
+ "zprop_bleachers": {
+  "Accessory": {
+   "diffuse": "2C7F381800172646",
+   "normal": "2C7F381800172647"
+  }
+ },
+ "zprop_coffee_cup": {
+  "Accessory": {
+   "diffuse": "00001FD303E38818",
+   "normal": "00001FD403E38818"
+  }
+ },
+ "zprop_couch": {
+  "Accessory": {
+   "diffuse": "00001FD503E38818",
+   "normal": "00001FD603E38818"
+  }
+ },
+ "zprop_crumpled_paper": {
+  "Accessory": {
+   "diffuse": "00001FD703E38818",
+   "normal": "00001FD803E38818"
+  }
+ },
+ "zprop_dumpster": {
+  "Accessory": {
+   "diffuse": "2C7F38180017237C",
+   "normal": "2C7F38180017237B"
+  }
+ },
+ "zprop_garbage_can": {
+  "Accessory": {
+   "diffuse": "2C7F381800171F08",
+   "normal": "2C7F381800171F09"
+  }
+ },
+ "zprop_ghettoBlaster": {
+  "Accessory": {
+   "diffuse": "2C7F381800172383",
+   "normal": "2C7F381800172384"
+  }
+ },
+ "zprop_jumbo_sign": {
+  "Accessory": {
+   "diffuse": "2C7F38180017264C",
+   "normal": "2C7F38180017264B",
+   "alpha": "2C7F38180017264D"
+  },
+  "Equipment": {
+   "diffuse": "2C7F38180017264E",
+   "normal": "2C7F38180017264F"
+  }
+ },
+ "zprop_mediatower": {
+  "Accessory": {
+   "diffuse": "2C7F381800172650",
+   "normal": "2C7F381800172651"
+  }
+ },
+ "zprop_paperwrapped_bottle": {
+  "Accessory": {
+   "diffuse": "00001FD903E38818",
+   "normal": "00001FDA03E38818"
+  }
+ },
+ "zprop_patio_chair": {
+  "Accessory": {
+   "diffuse": "00001FDB03E38818",
+   "normal": "00001FDC03E38818"
+  }
+ },
+ "zprop_patio_table": {
+  "Accessory": {
+   "diffuse": "00001FDD03E38818",
+   "normal": "00001FDE03E38818"
+  }
+ },
+ "zprop_patio_umbrella": {
+  "Accessory": {
+   "diffuse": "00001FDF03E38818",
+   "normal": "00001FE003E38818"
+  }
+ },
+ "zprop_pen": {
+  "Accessory": {
+   "diffuse": "2C7F381800172778",
+   "normal": "00001FEB03E38818"
+  }
+ },
+ "zprop_picnicTable_wood": {
+  "Accessory": {
+   "diffuse": "2C7F38180017237F",
+   "normal": "2C7F381800172380"
+  }
+ },
+ "zprop_podium": {
+  "Accessory": {
+   "diffuse": "2C7F381800172779",
+   "normal": "00001FE603E38818"
+  }
+ },
+ "zprop_pop_can": {
+  "Accessory": {
+   "diffuse": "00001FE103E38818",
+   "normal": "00001FE203E38818"
+  }
+ },
+ "zprop_portapotty": {
+  "Accessory": {
+   "diffuse": "2C7F38180017266A",
+   "normal": "2C7F38180017266B"
+  }
+ },
+ "zprop_poster_01": {
+  "Accessory": {
+   "diffuse": "2C7F381800172775",
+   "normal": "000008CA03E38818"
+  }
+ },
+ "zprop_poster_02": {
+  "Accessory": {
+   "diffuse": "2C7F381800172774",
+   "normal": "000008CA03E38818"
+  }
+ },
+ "zprop_rail": {
+  "Accessory": {
+   "diffuse": "2C7F381800171F0B",
+   "normal": "2C7F381800171F0A"
+  }
+ },
+ "zprop_tent": {
+  "Accessory": {
+   "diffuse": "2C7F381800172655",
+   "normal": "2C7F381800172656"
+  }
+ },
+ "zprop_waterbottle": {
+  "Accessory": {
+   "diffuse": "00001FE303E38818",
+   "normal": "00001FE403E38818"
+  }
+ }
+}

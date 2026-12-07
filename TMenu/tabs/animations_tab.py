@@ -1,17 +1,5 @@
-"""
-animations_tab.py
-==================
-Builds the top-level ANIMATIONS tab: FLIP TRICKS (the animation replacer)
-and CACHE (status + manual clear), same MetroTabControl-as-subtabs pattern
-every other tab uses.
-
-See animations_data.py's module docstring for how the AOB scan/cache
-actually works - this file is just the UI on top of it: two dropdowns
-("Trick To Replace" / "Set To"), SWAP to perform the replacement, GET to
-read back which trick is currently sitting at the left dropdown's cached
-address, and RESET / RESET ALL to restore original AOB bytes. No GET ALL -
-not needed, per spec.
-"""
+"""animations_tab.py
+Builds the top-level ANIMATIONS tab: FLIP TRICKS (the animation replacer) and CACHE (status + manual clear), same MetroTabControl-as-subtabs pattern every other tab uses."""
 
 import os
 
@@ -30,6 +18,7 @@ SUBTAB_FONT = ("Segoe UI", 9)
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -48,9 +37,6 @@ def build(parent_tab, win, state):
     # Boot scan: runs on every attach (and right now if already attached) -
     # but in the BACKGROUND, so the UI never freezes. See
     # animations_data.ensure_cache_async for what "boot" means here (cache
-    # file missing -> rescan, otherwise just load). state.on_attach fires on
-    # the connect thread, and ensure_cache_async only spawns the scan thread
-    # and returns, so nothing here touches Qt widgets.
     state.on_attach.append(lambda: data.ensure_cache_async(state))
     if state.is_ready():
         data.ensure_cache_async(state)
@@ -66,6 +52,7 @@ FIELD_WIDTH = 300
 
 
 def _build_flip_tricks(tab, win, state):
+    """Build flip tricks."""
     tricks = data.flip_tricks()                # [(name, aob_bytes), ...] + NULL, for GET's match pool
     real_tricks = [t for t in tricks if t[0] != data.NULL_LABEL]
     by_name = dict(tricks)
@@ -73,7 +60,6 @@ def _build_flip_tricks(tab, win, state):
     # "Trick To Replace" only ever makes sense as a real, findable trick -
     # NULL has no cached address of its own, it's only ever a value you
     # SET something else to. "Set To" gets NULL appended so a trick can be
-    # blanked out on purpose.
     from_entries = [(name, name) for name, _ in real_tricks]
     to_entries = [(name, name) for name, _ in tricks]
 
@@ -119,15 +105,13 @@ def _build_flip_tricks(tab, win, state):
     group.add(btn_row)
 
     def _set_dropdown(dd, name):
-        """set_selected_key only matches against whatever's currently
-        showing (SearchableDropdown filters its list by its own search
-        box) - clear the search first so a match outside the current
-        filter still gets picked."""
+        """set_selected_key only matches against whatever's currently showing (SearchableDropdown filters its list by its own search box) - clear the search first so a match outside the current filter still gets picked."""
         if not dd.set_selected_key(name):
             dd.search_box.clear()
             dd.set_selected_key(name)
 
     def _addr_for(name):
+        """Addr for."""
         addr = data.current_cache().get(name)
         if addr is None and data.is_scanning():
             status_lbl.setText("Still scanning for offsets... try again in a moment.")
@@ -140,6 +124,7 @@ def _build_flip_tricks(tab, win, state):
         return addr
 
     def on_swap():
+        """On swap."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -158,6 +143,7 @@ def _build_flip_tricks(tab, win, state):
             status_lbl.setText(str(e))
 
     def on_get():
+        """On get."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -184,6 +170,7 @@ def _build_flip_tricks(tab, win, state):
             status_lbl.setText(f"{from_name} currently plays {match}.")
 
     def on_reset():
+        """On reset."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -201,6 +188,7 @@ def _build_flip_tricks(tab, win, state):
             status_lbl.setText(str(e))
 
     def on_reset_all():
+        """On reset all."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -233,6 +221,7 @@ def _build_flip_tricks(tab, win, state):
 # ============================================================================
 
 def _build_cache(tab, win, state):
+    """Build cache."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -255,6 +244,7 @@ def _build_cache(tab, win, state):
     group.add(status_lbl)
 
     def _refresh_info():
+        """Refresh info."""
         if data.is_scanning():
             info_lbl.setText("Still scanning for offsets...")
             return

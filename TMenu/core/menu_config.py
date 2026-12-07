@@ -1,70 +1,5 @@
-"""
-menu_config.py
-================
-Whole-menu "config" - a single JSON snapshot of every TOGGLEABLES /
-ADJUSTABLES / VISUALS value plus the full 8x8 PARK RGB grid, all at once.
-This is what SETTINGS' SAVE CONFIG / LOAD CUSTOM CONFIG buttons (see
-settings_tab.py) read and write - separate from BINDS' own binds.json
-(binds_config.py), which only ever stores hotkey assignments, never values.
-
-Also holds RESET EVERYTHING (settings_tab.py's other button): puts every
-toggle back to OFF and every adjustable/visual field (including the two RGB
-colors, Fog Color and Skater Color) back to its own vanilla default, all in
-one click - see reset_all() below for exactly what that does and doesn't
-touch.
-
-Not included (in both the config and the reset): MISC>DEBUG (Debug Cam is a
-one-shot action with no persistent "value" to reset or save; Animation
-Debug is a dev/debug switch, not a setting someone tunes and wants
-remembered), ONLINE (server-side state, not a local menu setting), and PARK
-RGB for RESET specifically (its 64 cells are user content painted in by
-hand - there's no single "default" color to put them back to, unlike a
-toggle's OFF or a field's own default - so RESET EVERYTHING leaves PARK
-alone; SAVE/LOAD CONFIG still covers it fine since those just round-trip
-whatever's actually there, no "default" needed). Everything else genuinely
-covered by TOGGLEABLES / ADJUSTABLES / VISUALS / PARK is included.
-
-Shape on disk:
-    {
-        "version": 1,
-        "toggleables": {
-            "On Board": {"No Fall Damage": true, ...},
-            "Off Board": {...}, "Environment": {...}, "Misc": {...}
-        },
-        "adjustables": {
-            "On Board": {"Ollie Height": -2.0, ...}, "Off Board": {...}
-        },
-        "visuals": {
-            "toggleables": {"Clean Replays": false, ...},
-            "hud_toggleables": {"Glitchy Text": false},
-            "adjustables": {"Transparency": 255.0, ...},
-            "environment": {"NPC Size": 1.0, ...},
-            "world": {"Fog Density": 1.0, "Fog Distance": 100.0},
-            "hud": {"Exposure": 0.0039, ...},
-            "screen": {"Brightness": 2.5, ...},
-            "fog_color": [0.043, 0.137, 0.267],
-            "skater_color": [1.0, 1.0, 1.0],
-            "hud_score_multiplier": 1.0
-        },
-        "park_rgb": [ [[r,g,b], ...8 cols...], ...8 rows... ]
-    }
-
-A toggle's saved value is just "is it currently on" (read the same way the
-TOGGLEABLES buttons do - see toggleables_tab.py's _is_on) - applying it back
-later doesn't care what it used to be, it just writes that toggle's "on" or
-"off" `writes` unconditionally.
-
-Every read/write here goes through the same field-spec / toggle `writes`
-dicts the tabs themselves already use (adjustables_data.py, visuals_data.py,
-toggleables_data.py) - nothing here talks to PS3MAPI directly except for
-the PARK RGB grid, the two RGB colors, and the HUD score multiplier, which
-(like their own tabs) aren't plain field-spec grids.
-
-Same defensive style as settings.py/binds_config.py: a broken/partial file
-just skips whatever it can't make sense of rather than raising - loading an
-old or hand-edited config never crashes the tool, it just applies less of
-it (LOAD's return message says how much came back).
-"""
+"""menu_config.py
+Whole-menu "config" - a single JSON snapshot of every TOGGLEABLES / ADJUSTABLES / VISUALS value plus the full 8x8 PARK RGB grid, all at once."""
 
 import json
 import struct
@@ -137,15 +72,12 @@ def _toggle_apply(state, cfg, turn_on: bool):
 
 
 def _save_toggle_group(state, toggles: dict) -> dict:
-    """Only what's actually been switched ON this session (see
-    session_changes.py) - not a live re-read of every toggle's current
-    memory state. A toggle nobody's touched, or one that was turned on
-    and then back off again, is correctly left out entirely rather than
-    saved as False."""
+    """Only what's actually been switched ON this session (see session_changes.py) - not a live re-read of every toggle's current memory state."""
     return session_changes.changed_toggles_for(toggles)
 
 
 def _apply_toggle_group(state, toggles: dict, saved: dict) -> int:
+    """Apply toggle group."""
     applied = 0
     if not isinstance(saved, dict):
         return applied
@@ -158,7 +90,6 @@ def _apply_toggle_group(state, toggles: dict, saved: dict) -> int:
             # Keeps the session log in step with what LOAD just applied -
             # a toggle a loaded config turned on is now "changed this
             # session" too, so a later SAVE (with no further edits) still
-            # round-trips it instead of silently dropping it.
             session_changes.mark_toggle(toggles, name, turn_on)
             applied += 1
         except Exception:
@@ -167,15 +98,12 @@ def _apply_toggle_group(state, toggles: dict, saved: dict) -> int:
 
 
 def _save_field_group(state, fields: list) -> dict:
-    """Only fields actually SET (directly, via SET ALL, or via a BINDS
-    hotkey) this session and still away from their own default - see
-    session_changes.py. `state` is accepted for signature-compatibility
-    with the rest of this module's save/apply helpers but isn't needed
-    here anymore."""
+    """Only fields actually SET (directly, via SET ALL, or via a BINDS hotkey) this session and still away from their own default - see session_changes.py."""
     return session_changes.changed_fields_for(fields)
 
 
 def _apply_field_group(state, fields: list, saved: dict) -> int:
+    """Apply field group."""
     applied = 0
     if not isinstance(saved, dict):
         return applied
@@ -198,6 +126,7 @@ def _save_rgb(state, address) -> list:
 
 
 def _apply_rgb(state, address, values) -> bool:
+    """Apply rgb."""
     if not (isinstance(values, list) and len(values) == 3):
         return False
     buf = struct.pack(">fff", *(float(v) for v in values))
@@ -206,6 +135,7 @@ def _apply_rgb(state, address, values) -> bool:
 
 
 def _save_park_rgb(state) -> list:
+    """Save park rgb."""
     rows = []
     for r in range(PARK_RGB_ROWS):
         row = []
@@ -219,6 +149,7 @@ def _save_park_rgb(state) -> list:
 
 
 def _apply_park_rgb(state, saved) -> int:
+    """Apply park rgb."""
     applied = 0
     if not isinstance(saved, list):
         return applied
@@ -246,14 +177,7 @@ def _apply_hud_score_multiplier(state, value):
 # ---------------------------------------------------------------------------
 
 def build_snapshot(state) -> dict:
-    """Builds the config snapshot from this session's change log
-    (session_changes.py), NOT a blind re-read of every covered address -
-    only a toggle/field/color/multiplier that was actually SET (button,
-    SET ALL, or a BINDS hotkey) this session, and is still away from its
-    own default, makes it in. `state` is accepted for signature
-    compatibility with the rest of this module (and because PARK RGB
-    still needs a live read - see _save_park_rgb) but the toggle/field/
-    RGB/multiplier groups below no longer touch memory at all."""
+    """Builds the config snapshot from this session's change log (session_changes.py), NOT a blind re-read of every covered address - only a toggle/field/color/multiplier that was actually SET (button, SET ALL, or a BINDS hotkey) this session, and is still away from its own default, makes it in."""
     data = {
         "version": CONFIG_VERSION,
         "toggleables": {name: _save_toggle_group(state, toggles)
@@ -283,10 +207,7 @@ def build_snapshot(state) -> dict:
 
 
 def apply_snapshot(state, data: dict) -> int:
-    """Writes every value `data` has back to memory. Unknown/malformed keys
-    are silently skipped (see the group helpers above) - returns how many
-    individual values were actually applied, so the caller can tell a
-    config that mostly-matched from one that mostly didn't."""
+    """Writes every value `data` has back to memory."""
     applied = 0
     if not isinstance(data, dict):
         return applied
@@ -378,17 +299,14 @@ def load_config(state, path: str):
 
 
 def reset_all(state):
-    """Puts every toggle back to OFF and every adjustable/visual field
-    (including Fog Color/Skater Color) back to its own vanilla default -
-    see this module's docstring for exactly what is and isn't covered
-    (short version: everything SAVE/LOAD CONFIG covers, minus PARK RGB,
-    which has no single default to reset to). Returns (ok, message)."""
+    """Puts every toggle back to OFF and every adjustable/visual field (including Fog Color/Skater Color) back to its own vanilla default - see this module's docstring for exactly what is and isn't covered (short version: everything SAVE/LOAD CONFIG covers, minus PARK RGB, which has no single default to reset to)."""
     if not state.is_ready():
         return False, "Connect and attach first."
 
     reset_count = 0
 
     def _reset_toggle_groups(groups):
+        """Reset toggle groups."""
         nonlocal reset_count
         for toggles in groups.values():
             for name, cfg in toggles.items():
@@ -397,13 +315,13 @@ def reset_all(state):
                     # Turning off is what un-marks it in the session log
                     # (mark_toggle only ever logs the ON state) - this is
                     # what makes RESET EVERYTHING naturally empty the log
-                    # for every toggle it touches.
                     session_changes.mark_toggle(toggles, name, False)
                     reset_count += 1
                 except Exception:
                     pass
 
     def _reset_field_groups(groups):
+        """Reset field groups."""
         nonlocal reset_count
         for fields in groups.values():
             for field in fields:

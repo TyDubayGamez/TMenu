@@ -1,28 +1,5 @@
-"""
-settings.py
-===========
-Loads and saves the tool's own settings.json (in data/, next to app.py -
-see app_paths.data_dir()), separate from TsUI_qt's theme.json. What lives here:
-
-  - theme_path: an optional path to a theme.json the user wants to link to.
-    Empty/missing means "use whatever theme.json (if any) sits next to
-    TsUI_qt.py", i.e. the built-in default behaviour is untouched.
-
-  - last_ip: the last IP address that was typed into the CONNECTION tab and
-    successfully connected to. Saved automatically so the box can be
-    pre-filled next launch.
-
-  - auto_connect: when True, the tool tries to connect (and attach) to
-    last_ip automatically on startup, so a returning user doesn't have to
-    click CONNECT/ATTACH every time. Defaults to False.
-
-Everything is defensive: a missing file, a broken file, or a file missing
-some keys all fall back to the defaults below rather than crashing. save()
-writes the current in-memory settings back out as pretty JSON.
-
-The SETTINGS tab edits an AppSettings instance live; app.py owns the single
-instance and passes it into the tab builders that care.
-"""
+"""settings.py
+Loads and saves the tool's own settings.json (in data/, next to app.py - see app_paths.data_dir()), separate from TsUI_qt's theme.json. What lives here."""
 
 import json
 import os

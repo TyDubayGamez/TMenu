@@ -1,19 +1,5 @@
-"""
-edit_skater_data.py
-====================
-Per-skater (1-5) memory offsets for the EDIT SKATER tab, parsed straight out of
-the "Skate_3_Skaters.CT" Cheat Engine table so the addresses match it exactly.
-
-SKATERS[n] holds three sections per skater:
-  - rgb_colors: body part -> {red, green, blue} addresses (Float Big Endian)
-  - body_mods:  body/face slider name -> single float address
-  - settings:   Stance / Style / Posture (Byte + dropdown options) and
-                Trucks Tightness / Wheels Hardness (float, unused by the UI today)
-
-GESTURES holds the 4 gesture slot addresses. These are NOT per-skater in the CT -
-there is only one set, and in-game it always applies to whichever skater is
-currently being edited. GESTURE_OPTIONS is the shared dropdown list for all 4.
-"""
+"""edit_skater_data.py
+Per-skater (1-5) memory offsets for the EDIT SKATER tab, parsed straight out of the "Skate_3_Skaters.CT" Cheat Engine table so the addresses match it exactly."""
 
 SKATERS = {
     1: {
@@ -305,16 +291,6 @@ BODY_MOD_FIELDS = list(SKATERS[1]["body_mods"].keys())
 # The RPCS3 tool's "swap" mechanic doesn't touch the R/G/B floats above at
 # all - it writes a 16-byte swatch/material reference into a *second* slot
 # that sits exactly 0x20 past each part's "red" float address. Whatever
-# swatch that reference points to is what the part renders as, which is how
-# e.g. socks can be made to render as the black custom board's color without
-# ever touching a float. Every part in rgb_colors (including the hidden
-# slots above) has one of these, so the target address is derived instead of
-# hardcoded a second time.
-#
-# Only Hat / Shirt / Pants / Socks / Hidden RGB 1-3 exposed this swap slot in
-# the original tool - hair/head/arms/legs never did, so they're left out of
-# SWAP_TARGET_PARTS on purpose even though the +0x20 math would "work" for
-# them too (untested territory in the original tool).
 SWAP_TARGET_PARTS = ["hat", "shirt", "socks", "pants", "hidden rgb 1", "hidden rgb 2", "hidden rgb 3"]
 
 
@@ -330,7 +306,6 @@ BOARD_SWATCH_BYTES = bytes.fromhex("A8 41 A6 5D 5C 4D D5 93 00 00 44 E2 03 E3 88
 # Everything else you can swap FROM is a live 16-byte swatch reference
 # already sitting in that skater's clothing recipe data (same 8048-byte
 # region RECIPE_ADDRESSES points at), so it has to be read from memory at
-# swap time rather than hardcoded. Offsets are relative to RECIPE_ADDRESSES.
 RGB_SWAP_SOURCE_OFFSETS = {
     "Current Necklace": 0x5CB0,
     "Current Glasses": 0x5C60,
@@ -357,9 +332,6 @@ def rgb_swap_source_address(skater: int, source: str) -> int:
 # Same recipe region as the RGB swap sources above - each of these is a
 # 16-byte clothing-item reference that the game keeps re-reading from, so
 # "locking" one just means continuously re-writing a snapshot of its bytes
-# over whatever the game (or the player, in-game) tries to change it to.
-# "Wrist Item" and "Current Watch" above are the same underlying slot -
-# that's not a bug, the recipe only has one address for it.
 CLOTHING_LOCK_OFFSETS = {
     "Hat": 0x5C40,
     "Shirt": 0x5C90,
@@ -383,15 +355,6 @@ def clothing_lock_address(skater: int, item: str) -> int:
 # Every clothing/cosmetic slot in the recipe is a 16-byte reference: an 8-byte
 # asset ID followed by an 8-byte material ID (parsed straight out of
 # "Edit_Skater_Asset_Data.CT" - each entry there is "<Part> Asset Data" at
-# RECIPE_ADDRESSES[skater] + this offset, with the leading "3" stripped same
-# as everywhere else in this file, e.g. 3018EA1A0 -> 018EA1A0). Forcing an
-# invalid material (by zeroing the first 4 bytes of the material half, while
-# leaving the asset ID and the material's last 4 bytes alone) makes the game
-# render that slot as a missing texture. Some players want that on purpose.
-#
-# ASSET_DATA_OFFSETS lists every slot found in the CT (kept here as the
-# single source of truth for the whole recipe, not just the missing-texture
-# subset below - Hat/Shirt reuse it for OTHER_CLOTHING_SLOT_ADDRESSES).
 ASSET_DATA_OFFSETS = {
     "Arms": 0x5B20,
     "Legs": 0x5B30,
@@ -428,15 +391,11 @@ MISSING_TEXTURE_ITEMS = [p for p in ASSET_DATA_OFFSETS if p not in MISSING_TEXTU
 # In-game default flag for "this slot has nothing equipped" - both the asset
 # ID half and material half are this same 8 bytes repeated. Used as a
 # safety check before writing: if a slot reads as this, the skater isn't
-# wearing anything there, so we skip the write instead of corrupting it.
 MISSING_TEXTURE_UNEQUIPPED_FLAG = bytes([0x01, 0x67, 0x8C, 0x48, 0x62, 0x13, 0x90, 0x59] * 2)
 
 
 def missing_texture_bytes(current_16_bytes: bytes) -> bytes:
-    """Given the current 16-byte asset+material reference, return the bytes
-    to write to force a missing texture: asset ID (first 8 bytes) and the
-    material's last 4 bytes are kept, the material's first 4 bytes are
-    zeroed."""
+    """Given the current 16-byte asset+material reference, return the bytes to write to force a missing texture: asset ID (first 8 bytes) and the material's last 4 bytes are kept, the material's first 4 bytes are zeroed."""
     return current_16_bytes[:8] + bytes(4) + current_16_bytes[12:16]
 
 
@@ -447,10 +406,6 @@ def missing_texture_bytes(current_16_bytes: bytes) -> bytes:
 # Flips between an "off" value and an "on" value at a fixed address. Most of
 # these are a single byte (off is always 0x00), but Invisible Feet needs two
 # bytes, so every entry stores explicit off/on byte strings instead of a bare
-# on_byte - keeps the format uniform regardless of width. Not per-skater -
-# the RPCS3 tool only ever had one set of these addresses, applying to
-# whichever skater is currently being edited in-game.
-# Kept in alphabetical order.
 INVISIBLE_TOGGLES = {
     "Invisible Arms":   {"address": 0x401565AB0, "off": bytes([0x00]),       "on": bytes([0x41])},
     "Invisible Deck":   {"address": 0x401565B20, "off": bytes([0x00]),       "on": bytes([0x53])},
@@ -475,28 +430,17 @@ INVISIBLE_PANTS_ON_BYTES = bytes([
 # Gender is stored per-skater (see each skater's settings["Gender"]) but the
 # option list itself (code -> label) is identical for all 5, so it's pulled
 # out once here for anything that needs to build a dropdown without caring
-# which skater is selected yet.
 GENDER_OPTIONS = SKATERS[1]["settings"]["Gender"]["options"]
 
 # Dropdown-ready list of invisible-part mods, alphabetical. Gender used to
 # live in here too (as an entry that swapped in a second dropdown), but now
 # has its own always-visible dropdown in the UI instead, so it's not part of
-# this list anymore.
 EXTRA_MOD_NAMES = sorted(list(INVISIBLE_TOGGLES.keys()) + ["Invisible Pants"])
 
 # ---------------------------------------------------------------------------
 # Other Clothing - branded items (Dr Pepper promo set). Same 16-byte
 # clothing-item-reference mechanism as Invisible Pants above, but unlike
 # that one this IS per-skater - each of the 5 skaters has its own Hat/Shirt
-# asset-data address. Two of the three items share the "Shirt" slot because
-# they're both worn there - selecting one just overwrites whatever the
-# other last wrote. Male/Female give different reference bytes for the same
-# visual item (the game keeps separate gendered meshes).
-#
-# Addresses kept exactly as provided (PS3/ps3mapi addresses, i.e. the
-# leading "3" from the RPCS3/Cheat Engine address already stripped - e.g.
-# 3018EA1A0 -> 018EA1A0). Not derived/computed, so if a skater's item ends
-# up wrong, recheck these first.
 # ---------------------------------------------------------------------------
 OTHER_CLOTHING_SLOT_ADDRESSES = {
     1: {"Hat": 0x018E4440, "Shirt": 0x018E4490},
@@ -544,7 +488,6 @@ OTHER_CLOTHING_NAMES = list(OTHER_CLOTHING_ITEMS.keys())
 # Fixed-length, zero-terminated ASCII strings, one buffer each - not
 # per-skater, these are team-roster slots. `length` is the full buffer size
 # in memory (including the zero terminator), taken straight from the CT
-# table, so the max usable characters is `length - 1`.
 NAME_FIELDS = {
     "Team Name":     {"address": 0x300DC3AC, "length": 16},
     "Player 1 Name": {"address": 0x30074650, "length": 6},
@@ -566,19 +509,12 @@ NAME_ICON_BOLT = "\u00BB"   # »
 # Ported from the standalone "Graphics Spoofer PS3" tool (Form1.cs): a single
 # "User ID" field written as a null-terminated ASCII string. That tool wrote
 # it to a plain literal address (21828720 decimal), not per-skater and not
-# length-bounded on the C# side - same here, address used exactly as given.
 GRAPHICS_SPOOFER_USER_ID_ADDRESS = 0x14D1470
 
 # ---------------------------------------------------------------------------
 # Graphic Editor - rotation / scale / x / y for each of a skater's 5 custom
 # graphic slots, from Skate_3_Skaters.CT. Every slot is 16 bytes: four
 # consecutive big-endian floats in memory in this exact order - Rotation,
-# Scale, X, Y - so a single 16-byte read/write covers all four fields at
-# once instead of doing it one float at a time.
-#
-# CT addresses are the RPCS3-tool style 9-digit 0x3XXXXXXXX values; PS3
-# addresses are 8 digits, so (per usual) the fix is just dropping that
-# leading "3" - e.g. the CT's 0x33005C4C0 becomes 0x3005C4C0 below.
 GRAPHICS_BASE_ADDRESSES = {
     1: 0x3005C4C0,
     2: 0x3005C540,
@@ -617,12 +553,6 @@ def graphics_slot_address(skater: int, slot_name: str) -> int:
 # Custom Graphic Injector - ported from the standalone "DDS Graphic Injector"
 # test tool. Not per-skater: this is the game's account-wide bank of 4
 # custom-photo graphic slots (the ones used for boards/shirts/tattoos/etc
-# once assigned in-game), addressed the same "drop the leading 3" way as
-# every other CT-derived address in this file.
-#
-# NOTE: BASE_ADDRESS below is still the test tool's *guess* at the real
-# hardware address (RPCS3 base with the leading "3" dropped) - confirm it
-# against real hardware before relying on it.
 # ---------------------------------------------------------------------------
 GRAPHIC_INJECTOR_BASE_ADDRESS = 0x427B6EF0
 GRAPHIC_INJECTOR_SLOT_STRIDE = 0xB114
@@ -640,15 +570,6 @@ GRAPHIC_INJECTOR_SLOTS = ["Slot 1", "Slot 2", "Slot 3", "Slot 4"]
 # Fixed header blob written alongside the pixel data for each slot, always
 # on in the background (not user-toggleable - see edit_skater_tab.py). Same
 # bytes every time regardless of which DDS is injected - this is what tells
-# the game the resource is still a valid texture (format/dimensions/etc)
-# after the pixel data underneath it changes. Pulled directly from the
-# original tool's Helpers.cs (GraphicHeaders list). A slot left as None has
-# its header write skipped rather than failing the whole injection.
-#
-# NOTE: every slot should be 826 bytes (PIXEL_OFFSET - HEADER_OFFSET =
-# 0x238 - (-0x102) = 0x33A = 826), matching slots 2-4 below. Slot 1 here is
-# only 814 bytes (12 short) - carried over exactly as given; worth
-# double-checking against the source before relying on it.
 GRAPHIC_INJECTOR_HEADERS_HEX = [
     "AD 08 68 74 74 70 3A 2F 2F 64 6F 77 6E 6C 6F 61 64 73 2E 73 6B 61 74 65 2E 6F 6E 6C 69 6E 65 2E 65 61 2E 63 6F 6D 2F 73 6B 61 74 65 33 2F 63 6F 6E 74 65 6E 74 2F 50 53 33 2F 4C 4F 47 4F 2F 30 31 34 38 2F 31 37 34 30 39 34 38 2F 38 39 32 30 34 34 30 35 2E 70 73 67 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 89 52 57 34 70 73 33 00 0D 0A 1A 0A 01 20 04 00 34 35 34 00 30 30 30 00 00 00 00 00 08 AC 21 BD 00 00 00 04 00 00 00 04 00 00 00 10 00 00 00 00 00 00 01 D8 00 00 00 C0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 38 00 00 00 10 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 AA D0 00 00 00 80 00 00 03 90 00 00 00 04 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 04 00 00 00 04 00 00 00 0C 00 00 00 1C 00 00 00 50 00 00 00 74 00 00 00 90 00 01 00 05 00 00 00 0A 00 00 00 0C 00 00 00 00 00 01 00 30 00 01 00 31 00 01 00 32 00 01 00 33 00 01 00 34 00 01 00 35 00 02 00 E8 00 EB 00 08 00 EB 00 0B 00 01 00 06 00 00 00 03 00 00 00 18 08 AC 21 BD FF B0 00 00 08 AC 21 BD 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 38 00 00 02 38 00 00 00 00 00 01 00 08 00 00 00 00 00 00 00 00 88 09 02 00 00 00 AA E4 01 00 00 80 00 01 00 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 55 72 00 88 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 14 00 00 00 2C 00 00 00 00 00 00 00 40 00 00 00 2C 9B 0F 16 78 CD A8 D2 A6 C2 97 3D 90 AC 46 2E 4A 00 00 00 01 38 39 32 30 34 34 30 35 2E 54 65 78 74 75 72 65 00 00 00 00 00 00 00 19 00 00 00 04 00 00 00 00 00 00 00 00 00 00 AA D0 00 00 00 80 00 00 00 05 00 01 00 34 00 00 01 5C 00 00 00 00 00 00 00 28 00 00 00 04 00 00 00 07 00 02 00 E8 00 00 01 90 00 00 00 00 00 00 00 40 00 00 00 10 00 00 00 09 00 EB 00 0B 00 00 01 D0 00 00 00 00 00 00 00 08",  # Slot 1
     "AD 08 68 74 74 70 3A 2F 2F 64 6F 77 6E 6C 6F 61 64 73 2E 73 6B 61 74 65 2E 6F 6E 6C 69 6E 65 2E 65 61 2E 63 6F 6D 2F 73 6B 61 74 65 33 2F 63 6F 6E 74 65 6E 74 2F 50 53 33 2F 4C 4F 47 4F 2F 30 31 34 38 2F 31 37 34 30 39 34 38 2F 38 39 34 31 33 33 37 31 2E 70 73 67 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 89 52 57 34 70 73 33 00 0D 0A 1A 0A 01 20 04 00 34 35 34 00 30 30 30 00 00 00 00 00 CD FC F3 91 00 00 00 04 00 00 00 04 00 00 00 10 00 00 00 00 00 00 01 D8 00 00 00 C0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 38 00 00 00 10 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 AA D0 00 00 00 80 00 00 03 90 00 00 00 04 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 04 00 00 00 04 00 00 00 0C 00 00 00 1C 00 00 00 50 00 00 00 74 00 00 00 90 00 01 00 05 00 00 00 0A 00 00 00 0C 00 00 00 00 00 01 00 30 00 01 00 31 00 01 00 32 00 01 00 33 00 01 00 34 00 01 00 35 00 02 00 E8 00 EB 00 08 00 EB 00 0B 00 01 00 06 00 00 00 03 00 00 00 18 CD FC F3 91 FF B0 00 00 CD FC F3 91 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 38 00 00 02 38 00 00 00 00 00 01 00 08 00 00 00 00 00 00 00 00 88 09 02 00 00 00 AA E4 01 00 00 80 00 01 00 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 55 72 00 88 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 14 00 00 00 2C 00 00 00 00 00 00 00 40 00 00 00 2C 9B 0F 16 78 07 72 A2 B5 E0 11 95 04 AC 46 2E 4A 00 00 00 01 38 39 34 31 33 33 37 31 2E 54 65 78 74 75 72 65 00 00 00 00 00 00 00 19 00 00 00 04 00 00 00 00 00 00 00 00 00 00 AA D0 00 00 00 80 00 00 00 05 00 01 00 34 00 00 01 5C 00 00 00 00 00 00 00 28 00 00 00 04 00 00 00 07 00 02 00 E8 00 00 01 90 00 00 00 00 00 00 00 40 00 00 00 10 00 00 00 09 00 EB 00 0B 00 00 01 D0 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00 00 00 00 00 00",  # Slot 2

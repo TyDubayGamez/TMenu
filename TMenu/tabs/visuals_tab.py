@@ -1,23 +1,5 @@
-"""
-visuals_tab.py
-================
-Builds the top-level VISUALS tab as six subtabs: TOGGLEABLES (the on/off
-visual mods that used to live under TOGGLEABLES>VISUALS before being split
-out into their own top-level tab), ADJUSTABLES (Transparency/FoV plus
-Skater Color), ENVIRONMENT, WORLD (Fog Color/Density/Distance), HUD (Score
-Multiplier, Exposure, and the Glitchy Text toggle - custom-built below since
-none of the three are a plain single-field grid), and SCREEN. Same
-MetroTabControl-as-subtabs pattern toggleables_tab.py / edit_skater_tab.py
-use.
-
-ADJUSTABLES/ENVIRONMENT/WORLD/SCREEN's plain float fields are built by
-field_widgets.build_float_grid against visuals_data.py; ADJUSTABLES' Skater
-Color and WORLD's Fog Color are built by field_widgets.build_rgb_field_group
-instead (a 12-byte/3-float RGB value isn't a single field). A subtab that
-holds more than one group (WORLD, and now ADJUSTABLES/HUD too) shares one
-QVBoxLayout across all of them via `parent_layout` - see those two
-functions' docstrings for why.
-"""
+"""visuals_tab.py
+Builds the top-level VISUALS tab as six subtabs: TOGGLEABLES (the on/off visual mods that used to live under TOGGLEABLES>VISUALS before being split out into their own top-level tab), ADJUSTABLES (Transparency/FoV plus Skater Color), ENVIRONMENT, WORLD (Fog Color/Density/Distance), HUD (Score Multiplier, Exposure, and the Glitchy Text toggle - custom-built below since none of the three are a plain single-field grid), and SCREEN."""
 
 import math
 import struct
@@ -42,11 +24,7 @@ from tabs.visuals_data import (
 
 
 def _build_score_multiplier(tab, state, parent_layout):
-    """One base value the person types in (e.g. 30) gets multiplied by 1 /
-    0.5 / 0.25 for ScoreX1 / X2 / X3 (30 / 15 / 7.5). GET reads ScoreX1
-    back and divides by 1 to recover the base. Added into HUD's shared layout by
-    _build_hud below, same `parent_layout` convention as
-    field_widgets.build_float_grid/build_rgb_field_group."""
+    """One base value the person types in (e.g. 30) gets multiplied by 1 / 0.5 / 0.25 for ScoreX1 / X2 / X3 (30 / 15 / 7.5)."""
     group = MetroGroupBox(tab, title="Score Multiplier")
     group.setFixedWidth(250)
     parent_layout.addWidget(group, alignment=Qt.AlignHCenter)
@@ -76,6 +54,7 @@ def _build_score_multiplier(tab, state, parent_layout):
     group.add(status_lbl)
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -87,6 +66,7 @@ def _build_score_multiplier(tab, state, parent_layout):
             status_lbl.setText(str(e))
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -116,6 +96,7 @@ def _build_score_multiplier(tab, state, parent_layout):
         # Same "only prefill if it isn't the vanilla default" rule as the
         # plain field grids (field_widgets.py) - base 1.0 is the untouched
         # state, anything else means someone's already set a multiplier.
+        """Apply on attach."""
         if not math.isclose(value, SCORE_MULTIPLIER_DEFAULT, rel_tol=1e-4, abs_tol=1e-4):
             box.setText(f"{value:.4f}")
 
@@ -123,6 +104,7 @@ def _build_score_multiplier(tab, state, parent_layout):
 
 
 def _build_adjustables(tab, win, state):
+    """Build adjustables."""
     layout = card_row(tab)   # Adjustables + Skater Color side by side
 
     build_float_grid(tab, state, "Adjustables", ADJUSTABLES_FIELDS, columns=2, parent_layout=layout)
@@ -133,6 +115,7 @@ def _build_adjustables(tab, win, state):
 
 
 def _build_world(tab, win, state):
+    """Build world."""
     layout = card_row(tab)   # Fog Color + Fog side by side
 
     build_rgb_field_group(
@@ -143,11 +126,7 @@ def _build_world(tab, win, state):
 
 
 def _build_hud(tab, state):
-    """Score Multiplier - one base value the person types in (e.g. 30) gets
-    multiplied by 1 / 0.5 / 0.25 for ScoreX1 / X2 / X3 (30 / 15 / 7.5). Exposure is a plain single float field. Glitchy Text is a
-    plain on/off toggle (toggleables_data.HUD_TOGGLES) - all three share
-    this one subtab/layout since none is a plain multi-field grid on its
-    own."""
+    """Score Multiplier - one base value the person types in (e.g. 30) gets multiplied by 1 / 0.5 / 0.25 for ScoreX1 / X2 / X3 (30 / 15 / 7.5)."""
     layout = card_row(tab)   # Score Multiplier / Exposure / toggles in one row
 
     _build_score_multiplier(tab, state, layout)
@@ -156,6 +135,7 @@ def _build_hud(tab, state):
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 

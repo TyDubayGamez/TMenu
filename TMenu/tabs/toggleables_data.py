@@ -1,29 +1,5 @@
-"""
-toggleables_data.py
-====================
-Address/value data for the TOGGLEABLES tab's subtabs (ON BOARD / OFF BOARD /
-ENVIRONMENT / MISC) plus VISUALS_TOGGLES, used by the top-level VISUALS
-tab's TOGGLEABLES subtab (see visuals_tab.py). Each toggle is a simple
-back-and-forth flip - same idea as the Extra subtab's Invisible mods: read
-the current bytes at its address, if they match "on" write "off", otherwise
-write "on".
-
-A toggle can touch more than one address at once (e.g. "Clean Replays"
-writes five separate values together) - that's what `writes` is for, a
-list of {address, off, on} dicts that all get read/written as one unit. The
-FIRST entry in that list is what decides whether the toggle currently reads
-as on or off; the rest just follow along.
-
-Byte width isn't stored separately - it's just len(off) / len(on) (which
-always match each other), so a toggle can mix single bytes, 4-byte
-floats/ints, and 8-byte doubles without anything extra to configure. The
-small helpers below (_f/_d/_i/_b) just make each value's type obvious at a
-glance instead of every entry being an opaque bytes.fromhex(...) call.
-
-These are plain 8-digit PS3 addresses (not the 9-digit 0x3XXXXXXXX style the
-recipe/RGB regions use), so there's nothing to strip here - they're used
-exactly as given in the SPRX source.
-"""
+"""toggleables_data.py
+Address/value data for the TOGGLEABLES tab's subtabs (ON BOARD / OFF BOARD / ENVIRONMENT / MISC) plus VISUALS_TOGGLES, used by the top-level VISUALS tab's TOGGLEABLES subtab (see visuals_tab.py)."""
 
 import struct
 
@@ -80,7 +56,6 @@ ONBOARD_TOGGLES = {
     # Full No Fall set. Shares 0xD52B80 with "No Air Timer" and 0xA7EA74 with
     # "No Speed Cap". First write (0xD699B0) is unique to this toggle, so it
     # decides whether the button reads as on. C1A25100 = lfs f13,0x5100(r2),
-    # forcing f13 = 1.0.
     "Tally's No Fall™": {
         "writes": [
             {"address": 0x00D699B0, "off": _i("C1BF00C0"), "on": _i("C1A25100")},
@@ -184,9 +159,6 @@ MISC_TOGGLES = {
 # Debug - not plain on/off flips like the rest, so kept separate from the
 # toggle dicts above and handled by its own subtab builder.
 #
-# Debug Cam is a ONE-WAY write: clicking it always pokes the same two bytes
-# (02 / 02), there's no "off" state to flip back to - see toggleables_tab's
-# DEBUG subtab. Animation Debug is a normal on/off flip (00 = on, 01 = off).
 # ---------------------------------------------------------------------------
 DEBUG_CAM_WRITES = [
     {"address": 0x47C98DD0, "value": _b(0x02)},

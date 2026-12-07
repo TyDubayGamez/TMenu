@@ -1,11 +1,5 @@
-"""
-save_tab.py
-============
-Builds the top-level SAVE tab as two subtabs: DIFFICULTY (a single dropdown
-that writes the same 00-03 code to both the saveable and active difficulty
-addresses at once) and STATS (currently just Board Sales, a plain int field
-built with field_widgets.py like ADJUSTABLES/VISUALS use for floats).
-"""
+"""save_tab.py
+Builds the top-level SAVE tab as two subtabs: DIFFICULTY (a single dropdown that writes the same 00-03 code to both the saveable and active difficulty addresses at once) and STATS (currently just Board Sales, a plain int field built with field_widgets.py like ADJUSTABLES/VISUALS use for floats)."""
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QWidget
@@ -25,6 +19,7 @@ STATS_FIELDS = [
 
 
 def _build_difficulty(tab, state):
+    """Build difficulty."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -53,6 +48,7 @@ def _build_difficulty(tab, state):
     group.add(status_lbl)
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -68,6 +64,7 @@ def _build_difficulty(tab, state):
             status_lbl.setText(str(e))
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -85,6 +82,7 @@ def _build_difficulty(tab, state):
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 

@@ -1,25 +1,5 @@
-"""
-misc_tab.py
-===========
-Builds the top-level MISC tab as its own row of subtabs, using the same
-MetroTabControl-as-subtabs pattern edit_skater_tab.py / toggleables_tab.py
-use. Right now it holds a single DEBUG subtab.
-
-DEBUG contains:
-
-  - Debug Cam - a one-way write button (no off state). Every click writes the
-    same fixed bytes to two addresses and reports "Debug Cam SET".
-        47C98DD0 = 02
-        47C68157 = 02
-
-  - Animation Debug - a plain on/off toggle at a single address. It reads the
-    current byte to decide direction, same mechanic as the TOGGLEABLES tab.
-        47C98DD2 = 00  (on)
-        47C98DD2 = 01  (off)
-
-These are plain 8-digit PS3 addresses (same style as toggleables_data), used
-exactly as given - nothing to strip.
-"""
+"""misc_tab.py
+Builds the top-level MISC tab as its own row of subtabs, using the same MetroTabControl-as-subtabs pattern edit_skater_tab.py / toggleables_tab.py use. Right now it holds a single DEBUG subtab."""
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QVBoxLayout
@@ -43,6 +23,7 @@ ANIMATION_DEBUG = {
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -59,6 +40,7 @@ def build(parent_tab, win, state):
 
 
 def _build_debug(tab, state):
+    """Build debug."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -76,6 +58,7 @@ def _build_debug(tab, state):
     group.add(debug_cam_btn)
 
     def on_debug_cam_clicked():
+        """On debug cam clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -94,6 +77,7 @@ def _build_debug(tab, state):
     group.add(anim_btn)
 
     def on_anim_clicked():
+        """On anim clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return

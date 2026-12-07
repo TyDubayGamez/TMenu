@@ -1,33 +1,5 @@
-"""
-connection_tab.py
-==================
-Builds the CONNECTION tab: an IP box, CONNECT, and DISCONNECT.
-
-CONNECT now does both steps in one click - it connects, then immediately
-looks for a running EBOOT.BIN process on the target and attaches to it. If
-EBOOT.BIN isn't running, the user is told to boot the game first instead of
-being handed a confusing error, but the connection itself is left up so they
-don't have to redo the socket handshake once the game is running - CONNECT
-can just be pressed again to retry the attach.
-
-DISCONNECT tears the whole session down (data socket, control socket, and
-resets state.connected / state.attached) so a clean CONNECT can be done
-again from scratch.
-
-The actual connect+attach steps (ConnectTarget / GetPidProcesses /
-AttachProcess) live in connection_core.py. They run on a background thread
-and report back through Qt signals so the UI never freezes while dialing in.
-
-Settings integration (optional `settings` arg):
-  - The IP box is pre-filled with settings.last_ip on launch.
-  - A successful connect saves that IP back to settings.last_ip.
-  - An "Auto-connect on startup" switch toggles settings.auto_connect. When
-    on, app.py calls the returned auto_connect() helper right after building
-    the window so a returning user is connected (and attached) automatically.
-
-The builder returns a dict of handles app.py needs: the group widget plus
-`connect` / `disconnect` / `auto_connect` callables it can fire programmatically.
-"""
+"""connection_tab.py
+Builds the CONNECTION tab: an IP box, CONNECT, and DISCONNECT."""
 
 import threading
 
@@ -45,6 +17,7 @@ class _Signals(QObject):
 
 
 def build(parent_tab, win, state, settings=None):
+    """Build."""
     signals = _Signals(win)  # parented to the window so it lives on the GUI thread
     win._connection = None  # populated below with the connect/disconnect/auto helpers
 
@@ -112,10 +85,10 @@ def build(parent_tab, win, state, settings=None):
     # The status shows the last connect/disconnect message, plus the live
     # state of the background offset scan (state.scanning etc.) underneath
     # it - so the user sees "Scanning for offsets..." instead of a stuck
-    # "Connecting...", and the rest of the tool stays usable meanwhile.
     base_msg = [status_lbl.text()]
 
     def render_status():
+        """Render status."""
         text = base_msg[0]
         if state.scanning:
             text += "\nScanning for offsets... (you can keep using the tool)"
@@ -130,6 +103,7 @@ def build(parent_tab, win, state, settings=None):
     # -- background work (runs off the GUI thread) ------------------------
 
     def do_connect():
+        """Do connect."""
         ip = ip_box.text().strip()
         if not ip:
             signals.connect_result.emit(False, "Enter an IP address first.")
@@ -138,6 +112,7 @@ def build(parent_tab, win, state, settings=None):
         signals.connect_result.emit(ok, msg)
 
     def do_disconnect():
+        """Do disconnect."""
         try:
             state.ps3.DisconnectTarget()
         except Exception:
@@ -151,6 +126,7 @@ def build(parent_tab, win, state, settings=None):
     # -- UI callbacks -------------------------------------------------------
 
     def on_connect_clicked():
+        """On connect clicked."""
         base_msg[0] = "Connecting..."
         if not state.scanning:
             state.scan_completed = False
@@ -160,6 +136,7 @@ def build(parent_tab, win, state, settings=None):
         threading.Thread(target=do_connect, daemon=True).start()
 
     def on_disconnect_clicked():
+        """On disconnect clicked."""
         base_msg[0] = "Disconnecting..."
         status_lbl.setText(base_msg[0])
         disconnect_btn.setEnabled(False)
@@ -171,6 +148,7 @@ def build(parent_tab, win, state, settings=None):
         connect_btn.setEnabled(True)
 
     def on_disconnect_result(ok, msg):
+        """On disconnect result."""
         base_msg[0] = msg
         render_status()
         disconnect_btn.setEnabled(True)

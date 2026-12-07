@@ -1,28 +1,5 @@
-"""
-default_recipes.py
-===================
-The "Default Recipes" picker shared by EDIT SKATER > RECIPES (inject a whole
-default recipe into a skater) and EDIT SKATER > ASSETS (pull a single asset
-out of a default recipe and add it to a skater).
-
-Default recipes ship in a "Default Recipes" folder next to the app (see
-app_paths.default_recipes_dir()), laid out as one subfolder per category
-with .recipe files inside:
-
-    Default Recipes/
-        LivingWorld/   male_adult_1.recipe, zprop_couch.recipe, ...
-        Marquee/       chris_cole.recipe, ...
-        MarqueeDLC/    ...
-        Vehicle/       muscle_car_01.recipe, ...
-
-Nothing here is hardcoded to those four names - the first dropdown lists
-whatever subfolders are actually on disk, the second lists the .recipe
-files inside the chosen one, and both are re-scanned each time the tab is
-shown so recipes dropped in by hand appear without a restart.
-
-This module only does the file side (scan / read) plus the two dropdowns;
-what to do with the chosen recipe is up to whichever tab embeds it.
-"""
+"""default_recipes.py
+The "Default Recipes" picker shared by EDIT SKATER > RECIPES (inject a whole default recipe into a skater) and EDIT SKATER > ASSETS (pull a single asset out of a default recipe and add it to a skater)."""
 
 import os
 
@@ -69,12 +46,7 @@ def read_recipe_file(folder: str, name: str) -> bytes:
 
 
 class DefaultRecipePicker:
-    """Folder dropdown + recipe dropdown, added straight into `group`
-    (a MetroGroupBox). Set `.on_recipe_changed` to a no-arg callable to be
-    told whenever the selected recipe changes - including after a folder
-    change or a re-scan - so an embedding tab can refresh anything that
-    depends on it. (An attribute rather than a constructor argument so the
-    callback can refer to widgets built after the picker.)"""
+    """Folder dropdown + recipe dropdown, added straight into `group` (a MetroGroupBox)."""
 
     def __init__(self, group, width):
         self.on_recipe_changed = None
@@ -106,6 +78,7 @@ class DefaultRecipePicker:
         return (folder, name) if folder and name else None
 
     def read_selected(self) -> bytes:
+        """Read selected."""
         sel = self.selected()
         if sel is None:
             raise FileNotFoundError("No default recipe selected - is the 'Default Recipes' folder next to the app?")
@@ -114,6 +87,7 @@ class DefaultRecipePicker:
     # -- internals ----------------------------------------------------------
 
     def _fill_recipes(self, keep=None):
+        """Fill recipes."""
         names = list_recipes(self.folder_dd.currentText())
         self.recipe_dd.blockSignals(True)
         self.recipe_dd.clear()

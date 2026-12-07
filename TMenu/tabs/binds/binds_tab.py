@@ -1,35 +1,5 @@
-"""
-binds_tab.py
-============
-Builds the BINDS tab: assign a PC keyboard hotkey (works system-wide, not
-just while TMenu has focus - see binds_keyboard.py) to a bindable action.
-
-Two dropdowns instead of a long list of rows: CATEGORY picks one of
-binds_data.BIND_GROUPS (mirrors the tab/subtab a group's actions actually
-live on - see that module's docstring for exactly what's covered), ACTION
-picks one item within it. What's shown below those two depends on the
-selected category's kind:
-
-  - "toggle" groups (most of TOGGLEABLES, MISC>DEBUG, ONLINE's Freeskate,
-    VISUALS>TOGGLEABLES): one hotkey fires the action, same as clicking its
-    own button - a single Set Bind/Clear row, like the old BINDS tab had.
-
-  - "value" groups (ADJUSTABLES, VISUALS>ADJUSTABLES/ENVIRONMENT/HUD/SCREEN):
-    a field can have SEVERAL hotkeys at once, each jumping straight to its
-    own stored value (e.g. "1" -> Ollie Height 5.0, "2" -> Ollie Height
-    12.0) - type a value, click Add Bind, press a key. Existing value binds
-    are listed with their own remove button. There's no separate reset
-    bind: pressing a value hotkey again while the field is already at that
-    exact value puts it back to the field's own vanilla default instead -
-    the field is re-read from memory each time the hotkey fires to decide
-    which of the two it's doing, so this needs no extra state of its own.
-
-IMPORT/EXPORT operate on the underlying binds.json.
-
-`runtime` (a BindsRuntime - see binds_runtime.py) is created once in
-app.py's main() and threaded through every rebuild, same as `state` and
-`settings` - see that module's docstring for why.
-"""
+"""binds_tab.py
+Builds the BINDS tab: assign a PC keyboard hotkey (works system-wide, not just while TMenu has focus - see binds_keyboard.py) to a bindable action."""
 
 import math
 import threading
@@ -50,6 +20,7 @@ class _StatusBridge(QObject):
 
 
 def _clear_layout(layout):
+    """Clear layout."""
     while layout.count():
         item = layout.takeAt(0)
         w = item.widget()
@@ -63,6 +34,7 @@ def _format_value(value) -> str:
 
 
 def build(parent_tab, win, state, runtime):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -78,15 +50,6 @@ def build(parent_tab, win, state, runtime):
     # A hotkey fires from `keyboard`'s own background thread, dispatched
     # onto the GUI thread via binds_keyboard.KeyboardBindRouter's signal -
     # see that module's docstring. That gets us safely onto the GUI thread,
-    # but the actual PS3MAPI read/write is a blocking network round-trip,
-    # and running it straight in that GUI-thread slot would freeze the
-    # whole window for as long as it takes - very noticeable for a bind on
-    # an ordinary key that also gets typed/clicked through elsewhere while
-    # using the tool. So the fire handlers below (make_toggle_fire_handler /
-    # make_value_fire_handler) run the actual memory I/O on ANOTHER
-    # background thread of their own, and only the resulting status text
-    # crosses back to the GUI thread - via this bridge, same cross-thread
-    # signal pattern binds_keyboard.py already uses for key capture.
     status_bridge = _StatusBridge(group)
     status_bridge.fire.connect(status_lbl.setText)
 
@@ -94,6 +57,7 @@ def build(parent_tab, win, state, runtime):
         """Runs `work` (a no-arg callable returning a status string) on a
         background thread so a bind firing never blocks the GUI thread."""
         def worker():
+            """Worker."""
             try:
                 msg = work()
             except Exception as e:
@@ -120,7 +84,9 @@ def build(parent_tab, win, state, runtime):
     # -- shared fire-registration helpers ----------------------------------
 
     def make_toggle_fire_handler(item):
+        """Make toggle fire handler."""
         def _on_fire():
+            """On fire."""
             def work():
                 ok, msg = item["fire"](state)
                 return msg
@@ -128,8 +94,11 @@ def build(parent_tab, win, state, runtime):
         return _on_fire
 
     def make_value_fire_handler(item, value):
+        """Make value fire handler."""
         def _on_fire():
+            """On fire."""
             def work():
+                """Work."""
                 if not state.is_ready():
                     return "Connect and attach first."
                 try:
@@ -138,9 +107,6 @@ def build(parent_tab, win, state, runtime):
                     # Pressing this hotkey again while the field is already
                     # sitting at `value` puts it back to the field's own
                     # vanilla default instead of just re-writing the same
-                    # value - only possible when both a "get" and a
-                    # "default" are available; otherwise this always just
-                    # sets `value`.
                     if default is not None and "get" in item:
                         current = item["get"](state)
                         if math.isclose(current, value, rel_tol=1e-4, abs_tol=1e-4):
@@ -178,6 +144,7 @@ def build(parent_tab, win, state, runtime):
     # -- toggle-kind content ------------------------------------------------
 
     def build_toggle_content(group_key, item_key, item):
+        """Build toggle content."""
         action_id = f"{group_key}:{item_key}"
 
         row = QWidget(content_holder)
@@ -197,10 +164,12 @@ def build(parent_tab, win, state, runtime):
             set_btn.setText(hotkey if hotkey else "Set Bind")
 
         def on_set_clicked():
+            """On set clicked."""
             set_btn.setEnabled(False)
             set_btn.setText("Press a key...")
 
             def on_captured(hotkey):
+                """On captured."""
                 set_btn.setEnabled(True)
                 if not hotkey:
                     status_lbl.setText("Capture cancelled.")
@@ -215,6 +184,7 @@ def build(parent_tab, win, state, runtime):
             runtime.keyboard_router.capture_next_key(on_captured)
 
         def on_clear_clicked():
+            """On clear clicked."""
             runtime.config.toggle_binds.pop(action_id, None)
             runtime.config.save()
             runtime.keyboard_router.clear_bind(action_id)
@@ -228,6 +198,7 @@ def build(parent_tab, win, state, runtime):
     # -- value-kind content ---------------------------------------------------
 
     def build_value_content(group_key, item_key, item):
+        """Build value content."""
         action_id = f"{group_key}:{item_key}"
         default = item.get("default")
 
@@ -251,6 +222,7 @@ def build(parent_tab, win, state, runtime):
             return runtime.config.value_binds.setdefault(action_id, [])
 
         def refresh_existing():
+            """Refresh existing."""
             _clear_layout(existing_layout)
             rows = entry()
             if not rows:
@@ -273,6 +245,7 @@ def build(parent_tab, win, state, runtime):
                 existing_layout.addWidget(row_widget)
 
                 def on_remove(_checked=False, row=row):
+                    """On remove."""
                     router_id = f"{action_id}:value:{row['hotkey']}"
                     runtime.keyboard_router.clear_bind(router_id)
                     rows[:] = [r for r in rows if r is not row]
@@ -297,6 +270,7 @@ def build(parent_tab, win, state, runtime):
         content_layout.addWidget(add_row)
 
         def on_add_clicked():
+            """On add clicked."""
             text = value_box.text().strip()
             if not text:
                 status_lbl.setText(f"{item['label']} needs a value to bind.")
@@ -311,6 +285,7 @@ def build(parent_tab, win, state, runtime):
             add_btn.setText("Press a key...")
 
             def on_captured(hotkey):
+                """On captured."""
                 add_btn.setEnabled(True)
                 add_btn.setText("Add Bind")
                 if not hotkey:
@@ -335,6 +310,7 @@ def build(parent_tab, win, state, runtime):
     # -- wiring the two dropdowns together -----------------------------------
 
     def rebuild_content():
+        """Rebuild content."""
         _clear_layout(content_layout)
         group_idx = category_dd.currentIndex()
         if group_idx < 0 or group_idx >= len(BIND_GROUPS):
@@ -353,6 +329,7 @@ def build(parent_tab, win, state, runtime):
             build_value_content(bind_group["key"], item_key, item)
 
     def on_category_changed(_index):
+        """On category changed."""
         bind_group = BIND_GROUPS[category_dd.currentIndex()]
         action_dd.blockSignals(True)
         action_dd.clear()
@@ -366,6 +343,7 @@ def build(parent_tab, win, state, runtime):
     # -- Import/Export ----------------------------------------------------
 
     def do_export():
+        """Do export."""
         path = export_save_path(
             group, "binds", "binds.json", "Export Binds", "Binds Config (*.json)"
         )
@@ -375,6 +353,7 @@ def build(parent_tab, win, state, runtime):
         status_lbl.setText("Binds exported." if ok else "Export failed.")
 
     def do_import():
+        """Do import."""
         path, _ = QFileDialog.getOpenFileName(
             group, "Import Binds", export_dir("binds"), "Binds Config (*.json)"
         )

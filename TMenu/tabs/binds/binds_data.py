@@ -1,54 +1,5 @@
-"""
-binds_data.py
-=============
-Static data + pure logic for the BINDS tab. Nothing in here touches Qt -
-binds_tab.py (UI) and binds_keyboard.py (keyboard hook) both import from
-this module instead of each rolling their own copy.
-
-BIND_GROUPS is the full registry of everything a keyboard hotkey can be
-attached to, grouped the same way their own tabs already group them. Two
-kinds of group:
-
-  - "toggle" groups: each item is a plain on/off (or one-way) action - a
-    single hotkey fires it, same as a click on its own tab's button. Item
-    shape: {"label": display name, "fire": callable(state) -> (ok, message)}.
-
-  - "value" groups: each item is one of the adjustable/visual float fields
-    (same field-spec dicts field_widgets.py's factories already build for
-    adjustables_data.py/visuals_data.py - label/kind/default/get/set), which
-    BINDS lets you attach MULTIPLE hotkeys to at once (e.g. "1" -> Ollie
-    Height 5.0, "2" -> Ollie Height 12.0). There's no separate "reset"
-    bind - pressing a value hotkey again while the field is already sitting
-    at that exact value puts it back to the field's own vanilla default
-    instead (binds_tab.py's make_value_fire_handler re-reads the field from
-    memory every time the hotkey fires to decide which of the two it's
-    doing). This module just supplies the field specs themselves; the
-    toggle-back-to-default logic lives in binds_tab.py, not here.
-
-Scope (what's covered, and what deliberately isn't):
-  - All four TOGGLEABLES subtabs (On Board / Off Board / Environment / Misc).
-  - CHALLENGE's Better Party Play toggle and all of its TIMERS fields. (The
-    one-way "1 Player Party Play" button isn't bindable - it only works when
-    pressed at one point in the party-play menu flow.)
-  - MISC > DEBUG's two actions (Debug Cam, Animation Debug).
-  - ONLINE's Freeskate toggle specifically - the one exception carved out of
-    an otherwise online-tab-free registry, since it's just as useful to
-    hotkey as anything on TOGGLEABLES.
-  - All of VISUALS (its own TOGGLEABLES subtab, ADJUSTABLES, ENVIRONMENT,
-    HUD's Score Multiplier, and SCREEN).
-  - Both ADJUSTABLES subtabs (On Board / Off Board).
-  - NOT included: the rest of ONLINE (server-side / session state, not a
-    local hotkey-able setting), EDIT SKATER / PARK / SAVE (per-skater or
-    per-cell selection makes "one hotkey = one action" ambiguous for these -
-    a future BIND_GROUPS entry could target one specific skater/cell if
-    that's ever wanted, but nothing today assumes that can't be added).
-
-(An earlier version of BINDS also had a CONTROLLER subtab - assign an
-in-game controller button, read live from PS3 memory via a polling engine
-and an AOB scan for its addresses. That didn't pan out and was removed;
-KEYBOARD (binds_keyboard.py, using the third-party `keyboard` package for
-system-wide PC hotkeys) is the only way to trigger a bindable action now.)
-"""
+"""binds_data.py
+Static data + pure logic for the BINDS tab. Nothing in here touches Qt - binds_tab.py (UI) and binds_keyboard.py (keyboard hook) both import from this module instead of each rolling their own copy."""
 
 import re
 import struct
@@ -69,10 +20,7 @@ from tabs.challenge.challenge_data import PARTY_PLAY_TOGGLES, TIMER_FIELDS
 
 
 def slug(label: str) -> str:
-    """'Ollie Height' -> 'ollie_height' - used as this action's stable id
-    within its group (see BIND_GROUPS), so a renamed display label doesn't
-    silently orphan a saved bind as long as the underlying field/toggle
-    itself doesn't move groups."""
+    """'Ollie Height' -> 'ollie_height' - used as this action's stable id within its group (see BIND_GROUPS), so a renamed display label doesn't silently orphan a saved bind as long as the underlying field/toggle itself doesn't move groups."""
     return re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")
 
 
@@ -81,16 +29,9 @@ def slug(label: str) -> str:
 # ---------------------------------------------------------------------------
 
 def _flip_fire(label, writes, toggles_obj=None):
-    """Same flip mechanic as toggleables_tab.py's build_toggle_group and
-    online_tab.py's Freeskate button: read writes[0]'s current bytes, if
-    they already match "on" write "off" instead, otherwise write "on".
-
-    `toggles_obj`, when given, is the exact ONBOARD_TOGGLES/VISUALS_TOGGLES/
-    etc. dict `label` came from - reported to session_changes so a hotkey
-    firing one of these counts the same as clicking its own tab's button
-    for SAVE CONFIG's change-tracking. Left as None for anything that
-    isn't part of the whole-menu config (MISC>DEBUG, ONLINE>Freeskate)."""
+    """Same flip mechanic as toggleables_tab.py's build_toggle_group and online_tab.py's Freeskate button: read writes[0]'s current bytes, if they already match "on" write "off" instead, otherwise write "on"."""
     def fire(state):
+        """Fire."""
         if not state.is_ready():
             return False, "Connect and attach first."
         try:
@@ -111,6 +52,7 @@ def _flip_fire(label, writes, toggles_obj=None):
 def _oneway_fire(label, writes):
     """One-way SET, no off state - same as Debug Cam's own button."""
     def fire(state):
+        """Fire."""
         if not state.is_ready():
             return False, "Connect and attach first."
         try:
@@ -235,6 +177,7 @@ GROUPS_BY_KEY = {g["key"]: g for g in BIND_GROUPS}
 
 
 def get_item(group_key: str, item_key: str):
+    """Get item."""
     group = GROUPS_BY_KEY.get(group_key)
     if group is None:
         return None, None

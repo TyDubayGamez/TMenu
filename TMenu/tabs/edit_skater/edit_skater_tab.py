@@ -1,34 +1,5 @@
-"""
-edit_skater_tab.py
-===================
-Builds the EDIT SKATER tab as its own row of subtabs (RGB / BODY MODS /
-STYLE / RECIPES / CLOTHING LOCK / GRAPHICS / EXTRA / TEAM NAMES), using the
-same MetroTabControl the top-level tabs use, just smaller - same underline
-animation, same look, scaled down.
-
-_populate_subtabs() is the single place that lists what belongs under EDIT
-SKATER and builds it into the normal inline subtab control.
-
-Subtabs are built once at startup and never torn down, so switching away to
-another top-level tab and back doesn't reset anything - whichever subtab you
-were last on is still selected. That state only lives in memory for this run
-though; nothing is saved to disk, so a fresh launch always starts back on
-the first subtab (RGB).
-
-RGB / Body Mods / Style / Clothing Lock / Extra each get their own
-"Skater 1-5" dropdown so you pick which of the 5 skater slots you're
-editing. Gestures (in Style) and the Extra subtab's Invisible/Set Other
-toggles are NOT per-skater in the underlying memory layout - there's only
-one set of those addresses, and in-game they always apply to whichever
-skater is currently being controlled/edited. That's just how the game
-stores them, so there's nothing to expose to the user about it - the
-dropdowns just work (or, for Extra, are simply not consulted for those
-particular mods).
-
-CLOTHING LOCK only ever keeps one clothing item locked at a time (across
-all skaters) - picking a different item/skater or hitting the toggle again
-replaces/clears whichever lock was previously active, it never stacks.
-"""
+"""edit_skater_tab.py
+Builds the EDIT SKATER tab as its own row of subtabs (RGB / BODY MODS / STYLE / RECIPES / CLOTHING LOCK / GRAPHICS / EXTRA / TEAM NAMES), using the same MetroTabControl the top-level tabs use, just smaller - same underline animation, same look, scaled down."""
 
 import os
 import struct
@@ -42,7 +13,7 @@ from ui.TsUI_qt import (
     MetroTabControl, MetroSwitch, show_subtab_gallery,
 )
 from ui.color_picker import open_color_picker
-from tabs.edit_skater import asset_editor_tab
+from tabs.edit_skater import asset_editor_tab, texture_upload_tab
 from tabs.edit_skater import skaterp_extractor
 from tabs.edit_skater.skaterp_import_dialog import SkaterPImportDialog
 from core.app_paths import export_dir, export_save_path
@@ -78,21 +49,10 @@ SUBTAB_FONT = ("Segoe UI", 9)
 
 
 def _populate_subtabs(subtabs, win, state):
-    """
-    Registers every EDIT SKATER subtab into `subtabs` and builds all their
-    content. Shared by the normal inline tab control (build(), below) and
-    the VIEW ALL gallery popup, so there's exactly one place that lists what
-    belongs under EDIT SKATER - the gallery just calls this again against a
-    second, freshly-made MetroTabControl rather than trying to share widgets
-    with the inline one.
-    """
+    """Registers every EDIT SKATER subtab into `subtabs` and builds all their content."""
     # RGB and GRAPHICS are each really two independently-bordered groups
     # shown together, not one group - add_multi keeps them paired in
     # compact mode but lets the gallery's masonry packing treat them as two
-    # separate boxes instead of one bounding box sized to whichever is
-    # taller (see MetroTabControl.add_multi's docstring). Registered in a
-    # fixed left-to-right order so the tab bar (and the gallery) always
-    # lists things the same way.
     colors_frame, rgb_swap_frame = subtabs.add_multi("RGB", 2)
     subtabs.add("BODY MODS")
     subtabs.add("STYLE")
@@ -101,6 +61,7 @@ def _populate_subtabs(subtabs, win, state):
     graphics_spoofer_frame, graphic_editor_frame = subtabs.add_multi("GRAPHICS", 2)
     subtabs.add("EXTRA")
     subtabs.add("ASSETS")
+    subtabs.add("TEXTURE UPLOADING")
     subtabs.add("TEAM NAMES")
 
     _build_rgb(colors_frame, rgb_swap_frame, win, state)
@@ -111,10 +72,12 @@ def _populate_subtabs(subtabs, win, state):
     _build_graphics(graphics_spoofer_frame, graphic_editor_frame, state)
     _build_extra(subtabs.tab("EXTRA"), state)
     asset_editor_tab.build(subtabs.tab("ASSETS"), win, state)
+    texture_upload_tab.build(subtabs.tab("TEXTURE UPLOADING"), win, state)
     _build_names(subtabs.tab("TEAM NAMES"), state)
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -140,6 +103,7 @@ def _skater_num(dropdown):
 
 
 def _status_label(group):
+    """Status label."""
     lbl = MetroLabel(group, text="")
     lbl.setAlignment(Qt.AlignCenter)
     lbl.setWordWrap(True)
@@ -170,19 +134,13 @@ def _hex_str_to_bytes(hex_str: str) -> bytes:
 # ---------------------------------------------------------------------------
 
 def _build_rgb(colors_tab, swap_tab, win, state):
-    """
-    Colors and RGB Swapping used to share one subtab frame via an internal
-    row layout - now they're each given their own independent frame (see
-    build()'s add_multi("RGB", 2) call) so flat mode's masonry packing can
-    treat them as two separate boxes instead of one bounding box sized to
-    whichever was taller. Compact mode still shows them side by side exactly
-    as before - add_multi handles that automatically.
-    """
+    """Colors and RGB Swapping used to share one subtab frame via an internal row layout - now they're each given their own independent frame (see build()'s add_multi("RGB", 2) call) so flat mode's masonry packing can treat them as two separate boxes instead of one bounding box sized to whichever was taller."""
     _build_colors(colors_tab, win, state)
     _build_rgb_swap(swap_tab, state)
 
 
 def _build_colors(tab, win, state):
+    """Build colors."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -227,6 +185,7 @@ def _build_colors(tab, win, state):
     group.add(status_lbl)
 
     def on_picker_clicked():
+        """On picker clicked."""
         try:
             current = tuple(float(boxes[c].text().strip()) for c in ("RED", "GREEN", "BLUE"))
         except ValueError:
@@ -241,6 +200,7 @@ def _build_colors(tab, win, state):
         open_color_picker(win, current, apply_rgb, title=f"{part_name} Color Picker")
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -265,6 +225,7 @@ def _build_colors(tab, win, state):
             status_lbl.setText(str(e))
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -289,13 +250,7 @@ def _build_colors(tab, win, state):
 
 
 def _build_rgb_swap(tab, state):
-    """
-    RGB Swapping - points one part's color/swatch reference at another
-    asset's swatch, the same mechanic the RPCS3 tool uses (e.g. making the
-    sock RGB become the black custom board's RGB). This writes a 16-byte
-    reference, not a float, so it's a completely separate write from the
-    Colors group even though they share the RGB subtab.
-    """
+    """RGB Swapping - points one part's color/swatch reference at another asset's swatch, the same mechanic the RPCS3 tool uses (e.g. making the sock RGB become the black custom board's RGB)."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -320,6 +275,7 @@ def _build_rgb_swap(tab, state):
     group.add(status_lbl)
 
     def on_swap_clicked():
+        """On swap clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -357,6 +313,7 @@ def _build_rgb_swap(tab, state):
 # ---------------------------------------------------------------------------
 
 def _build_body_mods(tab, state):
+    """Build body mods."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -385,6 +342,7 @@ def _build_body_mods(tab, state):
     group.add(status_lbl)
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -407,6 +365,7 @@ def _build_body_mods(tab, state):
             status_lbl.setText(str(e))
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -431,13 +390,6 @@ def _build_body_mods(tab, state):
 # Style - Stance / Style / Posture / Trucks Tightness / Wheels Hardness +
 # Gestures. Every field gets its own SET + GET pair instead of writing to
 # memory the instant a dropdown changes - picking a value is "safe", nothing
-# is actually poked until you click SET, and GET reads the field's current
-# value back into its dropdown/box. SET and GET sit side by side under each
-# field, together exactly as wide as the dropdown/value box above them.
-# Laid out as a 3-column grid instead of one long vertical column so the tab
-# doesn't turn into a scroll-fest, with the Skater 1-5 selector pinned to
-# the top-left above the grid and a GET ALL / SET ALL pair spread across the
-# bottom for touching every field on the tab at once.
 # ---------------------------------------------------------------------------
 
 _STYLE_BTN_HEIGHT = 30
@@ -447,6 +399,7 @@ _STYLE_HALF_BTN_WIDTH = (_STYLE_FIELD_WIDTH - _STYLE_BTN_SPACING) // 2
 
 
 def _build_style(tab, state):
+    """Build style."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -479,6 +432,7 @@ def _build_style(tab, state):
     all_fields = []  # (set_fn, get_fn) pairs, filled in as fields are registered below
 
     def make_cell(row, col, label_text):
+        """Make cell."""
         cell = QWidget(grid_holder)
         cell.setStyleSheet("background: transparent;")
         cell_layout = QVBoxLayout(cell)
@@ -489,10 +443,7 @@ def _build_style(tab, state):
         return cell, cell_layout
 
     def make_set_get_row(cell, cell_layout):
-        """A GET + SET pair side by side, together as wide as the field
-        above. GET goes on the left since reading a value in feels like a
-        starting point, SET on the right since committing a value feels
-        like an "enter"/confirm action."""
+        """A GET + SET pair side by side, together as wide as the field above. GET goes on the left since reading a value in feels like a starting point, SET on the right since committing a value feels like an "enter"/confirm action."""
         btn_row = QWidget(cell)
         btn_row.setStyleSheet("background: transparent;")
         btn_row_layout = QHBoxLayout(btn_row)
@@ -509,6 +460,7 @@ def _build_style(tab, state):
         return set_btn, get_btn
 
     def add_dropdown_setting(row, col, setting_name):
+        """Add dropdown setting."""
         options = SKATERS[1]["settings"][setting_name]["options"]  # same option list for every skater
         cell, cell_layout = make_cell(row, col, setting_name)
 
@@ -517,6 +469,7 @@ def _build_style(tab, state):
         set_btn, get_btn = make_set_get_row(cell, cell_layout)
 
         def do_set(quiet=False):
+            """Do set."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -535,6 +488,7 @@ def _build_style(tab, state):
                 return False
 
         def do_get(quiet=False):
+            """Do get."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -561,6 +515,7 @@ def _build_style(tab, state):
         all_fields.append((do_set, do_get))
 
     def add_float_setting(row, col, setting_name):
+        """Add float setting."""
         cell, cell_layout = make_cell(row, col, setting_name)
 
         box = MetroTextBox(cell, width=_STYLE_FIELD_WIDTH, height=26)
@@ -569,6 +524,7 @@ def _build_style(tab, state):
         set_btn, get_btn = make_set_get_row(cell, cell_layout)
 
         def do_set(quiet=False):
+            """Do set."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -593,6 +549,7 @@ def _build_style(tab, state):
                 return False
 
         def do_get(quiet=False):
+            """Do get."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -616,6 +573,7 @@ def _build_style(tab, state):
         all_fields.append((do_set, do_get))
 
     def add_gesture_setting(row, col, gesture_name):
+        """Add gesture setting."""
         addr = GESTURES[gesture_name]
         cell, cell_layout = make_cell(row, col, gesture_name)
 
@@ -624,6 +582,7 @@ def _build_style(tab, state):
         set_btn, get_btn = make_set_get_row(cell, cell_layout)
 
         def do_set(quiet=False):
+            """Do set."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -640,6 +599,7 @@ def _build_style(tab, state):
                 return False
 
         def do_get(quiet=False):
+            """Do get."""
             if not state.is_ready():
                 if not quiet:
                     status_lbl.setText("Connect and attach first.")
@@ -693,6 +653,7 @@ def _build_style(tab, state):
     group.add(all_row)
 
     def on_get_all_clicked():
+        """On get all clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -703,6 +664,7 @@ def _build_style(tab, state):
         )
 
     def on_set_all_clicked():
+        """On set all clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -722,11 +684,10 @@ def _build_style(tab, state):
 # Recipes - export a skater's full recipe blob to a .recipe file (via a Save
 # dialog defaulted into the recipes/ folder next to the app), or inject one
 # back in. The socket read/write is the same kind of blocking I/O as
-# CONNECT/ATTACH, so it runs on a background thread and reports back through
-# Qt signals; the file dialogs themselves run on the GUI thread as usual.
 # ---------------------------------------------------------------------------
 
 class _RecipeSignals(QObject):
+    """Recipesignals."""
     export_result = Signal(bool, str)
     import_result = Signal(bool, str)
     skaterp_result = Signal(bool, str)   # result of a skater.p -> PS3 import
@@ -734,6 +695,7 @@ class _RecipeSignals(QObject):
 
 
 def _build_recipes(tab, win, state):
+    """Build recipes."""
     signals = _RecipeSignals(tab)  # parented to the tab frame so it lives as long as the UI does
 
     # Two groups side by side: RECIPES (export/import your own) and
@@ -806,6 +768,7 @@ def _build_recipes(tab, win, state):
             signals.default_result.emit(False, str(e))
 
     def do_export(path, skater):
+        """Do export."""
         addr = RECIPE_ADDRESSES[skater]
         try:
             data = bytes(state.ps3.Process.Memory.Get(state.pid, addr, RECIPE_LENGTH))
@@ -820,6 +783,7 @@ def _build_recipes(tab, win, state):
             signals.export_result.emit(False, str(e))
 
     def do_import(path, skater):
+        """Do import."""
         addr = RECIPE_ADDRESSES[skater]
         try:
             with open(path, "rb") as f:
@@ -855,6 +819,7 @@ def _build_recipes(tab, win, state):
     dialog = {"ref": None}
 
     def start_skaterp_import(pairs):
+        """Start skaterp import."""
         if not state.is_ready():
             dialog["ref"].show_result(False, "Connect and attach first.")
             return False
@@ -862,6 +827,7 @@ def _build_recipes(tab, win, state):
         return True
 
     def open_skaterp(path):
+        """Open skaterp."""
         try:
             sp = skaterp_extractor.read_skater_p(path)
         except skaterp_extractor.SkaterPError as e:
@@ -882,6 +848,7 @@ def _build_recipes(tab, win, state):
     # -- UI callbacks -------------------------------------------------------
 
     def on_export_clicked():
+        """On export clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -897,6 +864,7 @@ def _build_recipes(tab, win, state):
         threading.Thread(target=do_export, args=(path, skater), daemon=True).start()
 
     def on_import_clicked():
+        """On import clicked."""
         skater = _skater_num(skater_dd)
         path, _ = QFileDialog.getOpenFileName(
             import_btn, "Import Recipe or Skater.p", export_dir("recipes"),
@@ -923,6 +891,7 @@ def _build_recipes(tab, win, state):
         import_btn.setEnabled(True)
 
     def on_inject_clicked():
+        """On inject clicked."""
         if not state.is_ready():
             default_status_lbl.setText("Connect and attach first.")
             return
@@ -967,11 +936,10 @@ def _build_recipes(tab, win, state):
 # Clothing Lock - RTM (real-time-memory) lock, re-writes a snapshot of one
 # clothing item's bytes every 500ms so the game can't change it. Only one
 # item (across all 5 skaters) can be locked at a time - picking a different
-# skater/item, or hitting the toggle again, always replaces or clears
-# whichever lock was previously running rather than stacking.
 # ---------------------------------------------------------------------------
 
 def _build_clothing_lock(tab, win, state):
+    """Build clothing lock."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 30, 0, 0)
@@ -1009,6 +977,7 @@ def _build_clothing_lock(tab, win, state):
     timer.setInterval(CLOTHING_LOCK_INTERVAL_MS)
 
     def on_tick():
+        """On tick."""
         if not lock["active"]:
             return
         if not state.is_ready():
@@ -1023,6 +992,7 @@ def _build_clothing_lock(tab, win, state):
     timer.start()
 
     def on_switch_toggled(checked):
+        """On switch toggled."""
         if not checked:
             lock["active"] = False
             status_lbl.setText("Clothing lock disabled.")
@@ -1058,6 +1028,7 @@ def _build_clothing_lock(tab, win, state):
     # forces you to re-arm the switch (and grab a fresh snapshot) instead of
     # silently locking a different item than the one you were looking at.
     def on_selection_changed(_=None):
+        """On selection changed."""
         if lock["active"]:
             lock["active"] = False
             lock_switch.setChecked(False)
@@ -1071,18 +1042,12 @@ def _build_clothing_lock(tab, win, state):
 # Graphics - Graphics Spoofer, ported from the standalone "Graphics Spoofer
 # PS3" tool. That tool did its own Connect/Attach (its Form1 had its own
 # PS3MAPI instance) - here we just use the menu's existing connection, so
-# all that's left is the User ID field + SPOOF button. Not per-skater, no
-# skater dropdown.
 # ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # Graphics - Graphics Spoofer (left) ported from the standalone "Graphics
 # Spoofer PS3" tool, plus a Graphic Editor (right) for the rotation/scale/
 # x/y of each skater's 5 custom graphic slots, from Skate_3_Skaters.CT.
-# Spoofer isn't per-skater (that tool had its own single literal address);
-# the editor is - pick the skater, then which of their 5 graphics, then
-# GET to read its current 16 bytes into the four fields, or SET to write
-# whatever's in the four fields back as one 16-byte block.
 # ---------------------------------------------------------------------------
 
 def _build_graphics(spoofer_tab, editor_tab, state):
@@ -1094,6 +1059,7 @@ def _build_graphics(spoofer_tab, editor_tab, state):
 
 
 def _build_graphics_spoofer(tab, state):
+    """Build graphics spoofer."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -1116,6 +1082,7 @@ def _build_graphics_spoofer(tab, state):
     group.add(status_lbl)
 
     def on_spoof_clicked():
+        """On spoof clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1148,22 +1115,7 @@ _INJECTOR_INPUT_FILTER = "Images (*.png *.jpg *.jpeg *.bmp *.tga *.tif *.tiff *.
 
 
 def _build_graphic_injector(tab, layout, state):
-    """Custom Graphic Injector - pick one of the 4 custom graphic slots and
-    a crop type, browse for a source image, and Inject converts it to the
-    game's fixed 256x128 DXT5 DDS format and writes it straight into that
-    slot's memory. The converted DDS is also dropped into a DDS Outputs
-    folder next to the exe (auto-numbered if a file with that name already
-    exists there) purely so the user has a copy - nothing has to be
-    manually saved for the injection itself to work.
-
-    The fixed header blob for the selected slot is always written right
-    after the pixel data - that isn't a user-facing option (unlike the
-    standalone test tool's checkbox), it's just always on.
-
-    Shares the Graphics Spoofer group's own QVBoxLayout (passed in as
-    `layout`) rather than installing a second layout on the same `tab`
-    widget - a widget can only ever have one layout.
-    """
+    """Custom Graphic Injector - pick one of the 4 custom graphic slots and a crop type, browse for a source image, and Inject converts it to the game's fixed 256x128 DXT5 DDS format and writes it straight into that slot's memory."""
     group = MetroGroupBox(tab, title="Custom Graphic Injector")
     group.setFixedWidth(250)
     layout.addWidget(group, alignment=Qt.AlignHCenter)
@@ -1192,12 +1144,14 @@ def _build_graphic_injector(tab, layout, state):
     selected_path = {"value": ""}
 
     def on_browse_clicked():
+        """On browse clicked."""
         path, _ = QFileDialog.getOpenFileName(group, "Select Graphic", "", _INJECTOR_INPUT_FILTER)
         if path:
             selected_path["value"] = path
             path_lbl.setText(os.path.basename(path))
 
     def on_inject_clicked():
+        """On inject clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1265,6 +1219,7 @@ def _build_graphic_injector(tab, layout, state):
 
 
 def _build_graphic_editor(tab, state):
+    """Build graphic editor."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -1315,6 +1270,7 @@ def _build_graphic_editor(tab, state):
     _FIELD_TO_MEMORY_NAME = {"Rotation": "Rotation", "X": "X", "Y": "Y", "Size": "Scale"}
 
     def on_get_clicked():
+        """On get clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1332,6 +1288,7 @@ def _build_graphic_editor(tab, state):
             status_lbl.setText(str(e))
 
     def on_set_clicked():
+        """On set clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1363,12 +1320,10 @@ def _build_graphic_editor(tab, state):
 # Extra - invisible parts (own dropdown + Apply) side by side with Gender
 # (own dropdown + Apply). They used to share one dropdown/button (Gender
 # swapped in as a value of the invisible-mod dropdown); now they're two
-# independent controls that just happen to sit next to each other. Gender
-# IS per-skater (unlike the invisible toggles), so it still reads the
-# skater dropdown at the top; the invisible toggles ignore it.
 # ---------------------------------------------------------------------------
 
 def _build_extra(tab, state):
+    """Build extra."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 30, 0, 0)
@@ -1419,7 +1374,6 @@ def _build_extra(tab, state):
     # -- Other Clothing (Dr Pepper set) ----------------------------------
     # Per-skater, but reuses the single skater_dd dropdown at the top of
     # this tab (same one Gender uses) rather than having its own - keeps
-    # the tab down to one skater selector total.
     other_group = MetroGroupBox(tab, title="Other Clothing")
     other_group.setFixedWidth(420)
     layout.addWidget(other_group, alignment=Qt.AlignHCenter)
@@ -1460,8 +1414,6 @@ def _build_extra(tab, state):
     # -- Missing Texture --------------------------------------------------
     # Per-skater, reuses the same shared skater_dd as Gender/Other Clothing.
     # Forces an invalid material on a slot so the game renders it as a
-    # missing texture. Refuses to touch a slot the skater isn't wearing
-    # anything in (checked by reading it first).
     mt_group = MetroGroupBox(tab, title="Missing Texture")
     mt_group.setFixedWidth(420)
     layout.addWidget(mt_group, alignment=Qt.AlignHCenter)
@@ -1476,6 +1428,7 @@ def _build_extra(tab, state):
     mt_group.add(mt_status_lbl)
 
     def on_mt_apply_clicked():
+        """On mt apply clicked."""
         if not state.is_ready():
             mt_status_lbl.setText("Connect and attach first.")
             return
@@ -1499,13 +1452,6 @@ def _build_extra(tab, state):
     # -- Head Gender --------------------------------------------------
     # Per-skater, reuses the same shared skater_dd as Gender/Other Clothing/
     # Missing Texture. Has its own "Male"/"Female" target dropdown (mirrors
-    # the main Gender control's dropdown+apply pattern rather than a blind
-    # toggle) - reads the skater's current Rostral (head) asset data,
-    # figures out what gender that head currently is, and if it isn't
-    # already the selected target, looks up the match in HEAD_GENDER_SWAP
-    # and writes it back. If nothing's equipped there or the current head
-    # isn't a recognized stock head (e.g. a custom/modded one), nothing is
-    # written and the status explains why.
     hg_group = MetroGroupBox(tab, title="Head Gender")
     hg_group.setFixedWidth(420)
     layout.addWidget(hg_group, alignment=Qt.AlignHCenter)
@@ -1520,6 +1466,7 @@ def _build_extra(tab, state):
     hg_group.add(hg_status_lbl)
 
     def on_hg_apply_clicked():
+        """On hg apply clicked."""
         if not state.is_ready():
             hg_status_lbl.setText("Connect and attach first.")
             return
@@ -1556,11 +1503,6 @@ def _build_extra(tab, state):
     # -- Eye Gender --------------------------------------------------
     # Same pattern as Head Gender above, but for the "Eyes" asset-data slot
     # and EYE_GENDER_SWAP - a separate group with its own "Male"/"Female"
-    # target dropdown (kept independent from Head Gender's dropdown so the
-    # two can be applied separately, e.g. swap the head but leave the eye
-    # color alone). Eye conversion is an exact 1:1 swap (same 5 color names
-    # exist for both genders), so unlike heads there's no approximation
-    # involved.
     eg_group = MetroGroupBox(tab, title="Eye Gender")
     eg_group.setFixedWidth(420)
     layout.addWidget(eg_group, alignment=Qt.AlignHCenter)
@@ -1575,6 +1517,7 @@ def _build_extra(tab, state):
     eg_group.add(eg_status_lbl)
 
     def on_eg_apply_clicked():
+        """On eg apply clicked."""
         if not state.is_ready():
             eg_status_lbl.setText("Connect and attach first.")
             return
@@ -1612,6 +1555,7 @@ def _build_extra(tab, state):
     group.add(status_lbl)
 
     def apply_simple_toggle(name):
+        """Apply simple toggle."""
         cfg = INVISIBLE_TOGGLES[name]
         pid = state.pid
         width = len(cfg["on"])
@@ -1624,6 +1568,7 @@ def _build_extra(tab, state):
             status_lbl.setText(f"{name} enabled.")
 
     def apply_invisible_pants():
+        """Apply invisible pants."""
         pid = state.pid
         current = state.ps3.Process.Memory.Get(pid, INVISIBLE_PANTS_ADDRESS, 1)[0]
         if current != 0x00:
@@ -1634,6 +1579,7 @@ def _build_extra(tab, state):
             status_lbl.setText("Invisible Pants enabled.")
 
     def on_invisible_apply_clicked():
+        """On invisible apply clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1648,6 +1594,7 @@ def _build_extra(tab, state):
             status_lbl.setText(str(e))
 
     def on_gender_apply_clicked():
+        """On gender apply clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1662,6 +1609,7 @@ def _build_extra(tab, state):
             status_lbl.setText(str(e))
 
     def on_other_apply_clicked():
+        """On other apply clicked."""
         if not state.is_ready():
             other_status_lbl.setText("Connect and attach first.")
             return
@@ -1711,6 +1659,7 @@ def _decode_name(raw: bytes) -> str:
 
 
 def _build_names(tab, state):
+    """Build names."""
     layout = QVBoxLayout(tab)
     layout.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
     layout.setContentsMargins(0, 20, 0, 0)
@@ -1730,6 +1679,7 @@ def _build_names(tab, state):
     group.add(grid_holder)
 
     def write_field(field_name, box):
+        """Write field."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
@@ -1746,6 +1696,7 @@ def _build_names(tab, state):
             status_lbl.setText(str(e))
 
     def read_field(field_name, box):
+        """Read field."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return

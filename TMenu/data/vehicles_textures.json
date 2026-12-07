@@ -1,0 +1,218 @@
+{
+ "fourdoor_sedan_01": {
+  "Accessory": {
+   "diffuse": "2C7F381800172781",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2403E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F1903E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F1A03E38818"
+  }
+ },
+ "hatchback_01": {
+  "Accessory": {
+   "diffuse": "00001F1703E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F1803E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F1903E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F1A03E38818"
+  }
+ },
+ "minivan_01": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727BB",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F0303E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F0403E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F0503E38818"
+  }
+ },
+ "mongo_patrol_01": {
+  "Accessory": {
+   "diffuse": "0000200603E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200703E38818"
+  },
+  "Equipment": {
+   "diffuse": "0000200803E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200903E38818"
+  }
+ },
+ "muscle_car_01": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727C3",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F1C03E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F1D03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F1E03E38818"
+  }
+ },
+ "older_sedan_01": {
+  "Accessory": {
+   "diffuse": "00001FFA03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FFB03E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001FFD03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FFC03E38818"
+  }
+ },
+ "pickup_truck_01": {
+  "Accessory": {
+   "diffuse": "00001F1F03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2003E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F2203E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2103E38818"
+  }
+ },
+ "pickup_truck_02": {
+  "Accessory": {
+   "diffuse": "00001FF603E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FF703E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001FF903E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FF803E38818"
+  }
+ },
+ "reda_car": {
+  "Accessory": {
+   "diffuse": "0000200C03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200D03E38818"
+  },
+  "Equipment": {
+   "diffuse": "0000200A03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200B03E38818"
+  }
+ },
+ "sedan_4door_02": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727B7",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FF303E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001FF503E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FF403E38818"
+  }
+ },
+ "sedan_4door_03": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727B8",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200F03E38818"
+  },
+  "Equipment": {
+   "diffuse": "0000201003E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000201103E38818"
+  }
+ },
+ "sports_car_01": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727BF",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2803E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F2903E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2A03E38818"
+  }
+ },
+ "sports_car_02": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727C0",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FFF03E38818"
+  },
+  "Equipment": {
+   "diffuse": "0000200003E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200103E38818"
+  }
+ },
+ "sports_car_03": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727C2",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200303E38818"
+  },
+  "Equipment": {
+   "diffuse": "0000200403E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "0000200503E38818"
+  }
+ },
+ "suv_01": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727BD",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2C03E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F2D03E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F2E03E38818"
+  }
+ },
+ "suv_02": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727BE",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FEF03E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001FF003E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001FF103E38818"
+  }
+ },
+ "taxi_sedan_01": {
+  "Accessory": {
+   "diffuse": "2C7F3818001727BC",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F3003E38818"
+  },
+  "Equipment": {
+   "diffuse": "00001F3103E38818",
+   "environment": "2C7F38180017266E",
+   "normal": "00001F3203E38818"
+  }
+ },
+ "z_pipeline_lw_vih": {
+  "Accessory": {
+   "diffuse": "2C7F381800020057",
+   "environment": "000000AE03E38818",
+   "normal": "2C7F381800020058"
+  },
+  "Equipment": {
+   "diffuse": "2C7F38180002005A",
+   "environment": "000000AD03E38818",
+   "normal": "2C7F381800020059"
+  }
+ }
+}

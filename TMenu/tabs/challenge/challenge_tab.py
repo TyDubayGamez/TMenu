@@ -1,26 +1,5 @@
-"""
-challenge_tab.py
-=================
-Builds the top-level CHALLENGE tab as two subtabs (PARTY PLAY / TIMERS),
-same MetroTabControl-as-subtabs pattern the other multi-subtab tabs use.
-
-PARTY PLAY
-  - Better Party Play: a normal on/off toggle (built by
-    toggleables_tab.build_toggle_group, so its bold on/off state, on-attach
-    refresh, BINDS hotkey and SAVE CONFIG tracking all work like any other
-    toggle). It used to live under TOGGLEABLES > MISC.
-  - 1 Player Party Play: a one-way button that writes 01 to 3004A487. It has
-    no off state and is NOT a plain toggle - it only takes effect when it's
-    pressed on the Party Play player-amount select screen WITHOUT changing
-    the selection, and then X is pressed in-game.
-
-TIMERS
-  - Float fields (field_widgets.build_float_grid) for the game's challenge /
-    ragdoll timers. Leave a box empty and SET writes the vanilla default
-    (shown greyed-out in the box).
-
-Address/value data lives in challenge_data.py.
-"""
+"""challenge_tab.py
+Builds the top-level CHALLENGE tab as two subtabs (PARTY PLAY / TIMERS), same MetroTabControl-as-subtabs pattern the other multi-subtab tabs use."""
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QVBoxLayout
@@ -37,6 +16,7 @@ SUBTAB_FONT = ("Segoe UI", 9)
 
 
 def build(parent_tab, win, state):
+    """Build."""
     layout = QVBoxLayout(parent_tab)
     layout.setContentsMargins(0, 0, 0, 0)
 
@@ -58,6 +38,7 @@ def build(parent_tab, win, state):
 
 
 def _build_party_play(tab, state):
+    """Build party play."""
     layout = card_row(tab)   # the two Party Play cards sit side by side
 
     # -- Better Party Play: ordinary on/off toggle ------------------------
@@ -87,6 +68,7 @@ def _build_party_play(tab, state):
     group.add(status_lbl)
 
     def on_clicked():
+        """On clicked."""
         if not state.is_ready():
             status_lbl.setText("Connect and attach first.")
             return
