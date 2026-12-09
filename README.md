@@ -181,7 +181,7 @@ Building a `.exe` has to be done on Windows (PyInstaller can't cross-compile).
 1. Install Python 3.10+ on Windows ([python.org](https://www.python.org), tick "Add to PATH" during install).
 2. Copy this folder onto your Windows machine.
 3. Run **`build.bat`**. It'll ask for a version number — type one (e.g. `15.2.0`) or press Enter to reuse the last one used.
-4. When it finishes, everything you need is in the new **`dist/`** folder: `TMenu.exe`, a `data/` folder (`settings.json`, `theme.json`, `challenge_keys.json`, `challenge_types.json`, `Animation_AoBs.json`) and a `Default Recipes/` folder — keep those next to the exe, since the app reads/writes them at runtime.
+4. When it finishes, everything you need is in the new **`dist/`** folder: `TMenu.exe`, a `data/` folder (`settings.json`, `theme.json`, `challenge_keys.json`, `challenge_types.json`, `Animation_AoBs.json`, the `*_diffuse.json` and `*_textures.json` lists and `cas_db.json`), a `Default Recipes/` folder and a `tools/` folder — keep those next to the exe, since the app reads/writes them at runtime.
 
 ## Disclaimer
 
