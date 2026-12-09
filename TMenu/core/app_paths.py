@@ -2,6 +2,7 @@
 One shared helper for "the folder the app lives in"."""
 
 import os
+import shutil
 import sys
 
 from PySide6.QtWidgets import QFileDialog
@@ -33,7 +34,29 @@ def data_dir() -> str:
     """Folder holding the app's own shipped/persisted JSON data - settings, theme, binds, the CHALLENGES presets - as opposed to base_dir() (the exe's own folder) or export_dir() (a per-kind folder for things the user explicitly exports/imports via a Save/Open dialog)."""
     path = os.path.join(base_dir(), "data")
     os.makedirs(path, exist_ok=True)
+    _seed_data_dir(path)
     return path
+
+
+_seeded = False
+
+
+def _seed_data_dir(path: str) -> None:
+    """Built exe only: copy any shipped data file (cas_db.json, ...) missing from data/ out of the copy bundled in the exe. Never overwrites existing files."""
+    global _seeded
+    if _seeded or not getattr(sys, "frozen", False):
+        return
+    _seeded = True
+    src = resource_path("data_defaults")
+    if not os.path.isdir(src):
+        return
+    for name in os.listdir(src):
+        dst = os.path.join(path, name)
+        if not os.path.exists(dst):
+            try:
+                shutil.copy2(os.path.join(src, name), dst)
+            except OSError:
+                pass
 
 
 def tools_dir() -> str:

@@ -30,7 +30,7 @@ REM      app reads at startup - into a build\ subfolder inside the bundle, to
 REM      match app_paths.resource_path("build", "icon.ico") - to set its
 REM      taskbar/alt-tab icon (--add-data). No loose .ico file is copied out
 REM      afterward either way.
-REM   4. Copies the JSON files the app reads/writes at runtime into a data\
+REM   4. Copies the JSON files the app reads/writes at runtime (incl. cas_db.json and the *_textures.json lists) into a data\
 REM      subfolder next to the exe (mirroring this repo's own data\ folder),
 REM      so they're editable and persist across runs/updates, and copies the
 REM      "Default Recipes" folder and the "tools" folder (nvcompress / PsgCliTool,
@@ -50,7 +50,7 @@ REM ..\dist\Default Recipes\ next to it - that whole dist\ folder (created next 
 REM the thing to hand out / move around.
 REM ---------------------------------------------------------------------------
 
-setlocal
+setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo.
@@ -80,6 +80,19 @@ if exist ..\_pyinstaller_work rmdir /s /q ..\_pyinstaller_work
 if exist ..\dist rmdir /s /q ..\dist
 if exist TMenu.spec del /q TMenu.spec
 
+REM Data files the app reads at runtime. To ship another one, add it here.
+set "DATA_FILES=settings.json theme.json challenge_keys.json challenge_types.json Animation_AoBs.json marquee_diffuse.json livingworld_diffuse.json vehicles_diffuse.json cas_db.json marquee_textures.json livingworld_textures.json vehicles_textures.json"
+REM Also bundle them inside the exe: the app re-creates any that are missing from data\ next to it.
+set "DATA_FLAGS="
+for %%F in (%DATA_FILES%) do (
+    if exist "..\data\%%F" (
+        set "DATA_FLAGS=!DATA_FLAGS! --add-data ..\data\%%F;data_defaults"
+    ) else (
+        echo ERROR: ..\data\%%F not found. Aborting.
+        exit /b 1
+    )
+)
+
 echo.
 echo === Compiling TMenu.exe ===
 set "ICON_FLAG="
@@ -99,7 +112,7 @@ if exist icon.ico (
 )
 pyinstaller --onefile --windowed --name TMenu --version-file version_info.txt ^
     --workpath ..\_pyinstaller_work --distpath ..\dist ^
-    %ICON_FLAG% %ADDDATA_FLAG% ..\app.py
+    %ICON_FLAG% %ADDDATA_FLAG% !DATA_FLAGS! ..\app.py
 if errorlevel 1 (
     echo.
     echo PyInstaller build failed - see above. Aborting.
@@ -109,14 +122,16 @@ if errorlevel 1 (
 echo.
 echo === Copying runtime JSON files next to the exe ===
 if not exist ..\dist\data mkdir ..\dist\data
-copy /y ..\data\settings.json ..\dist\data\ >nul
-copy /y ..\data\theme.json ..\dist\data\ >nul
-copy /y ..\data\challenge_keys.json ..\dist\data\ >nul
-copy /y ..\data\challenge_types.json ..\dist\data\ >nul
-copy /y ..\data\Animation_AoBs.json ..\dist\data\ >nul
-copy /y ..\data\marquee_diffuse.json ..\dist\data\ >nul
-copy /y ..\data\livingworld_diffuse.json ..\dist\data\ >nul
-copy /y ..\data\vehicles_diffuse.json ..\dist\data\ >nul
+for %%F in (%DATA_FILES%) do (
+    if exist "..\data\%%F" (
+        copy /y "..\data\%%F" ..\dist\data\ >nul
+    ) else (
+        echo WARNING: ..\data\%%F not found - it will be missing from dist\data.
+    )
+)
+echo.
+echo Files now in dist\data:
+dir /b ..\dist\data
 
 echo.
 echo === Copying Default Recipes next to the exe ===
@@ -140,7 +155,7 @@ echo.
 echo === Done ===
 echo ..\dist\TMenu.exe is ready (icon.ico compressed into the exe itself, not
 echo a loose file), with a data\ folder (settings.json / theme.json /
-echo challenge*.json / Animation_AoBs.json), a "Default Recipes" folder and a
+echo cas_db.json / *_textures.json / challenge*.json / etc), a "Default Recipes" folder and a
 echo "tools" folder sitting next to it. Hand out the
 echo whole dist\ folder
 echo together - it's created next to build\, not inside it.
