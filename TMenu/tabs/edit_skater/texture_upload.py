@@ -1,6 +1,7 @@
 """texture_upload.py
 The no-Qt half of the TEXTURE UPLOADING subtab: picture -> game texture (PSG) -> upload -> link."""
 
+import hashlib
 import json
 import os
 import random
@@ -205,9 +206,20 @@ def image_to_psg(image_path, temp_dir, res=RES_HIGH, opacity=1.0, fit=FIT_FIT):
         tex = normalize_to_size(img, RES_SIZES[res], fit)
     apply_opacity(tex, opacity).save(png_path)
 
-    out = _run([nvcompress, "-bc3", png_path, dds_path], tools)
-    if out.returncode != 0:
-        raise UploadError("nvcompress failed: " + out.stdout.decode(errors="ignore")[-200:])
+    try:
+        out = _run([nvcompress, "-bc3", png_path, dds_path], tools)
+        failed = out.returncode != 0 or not os.path.exists(dds_path)
+        reason = out.stdout.decode(errors="ignore")[-200:] or f"exit code {out.returncode:#x}"
+    except OSError as e:
+        failed, reason = True, str(e)
+    if failed:
+        # nvcompress.exe needs a CPU with AVX and crashes (0xC000001D) on older ones, so
+        # fall back to the built-in encoder, which gives the same DXT5 texture.
+        try:
+            from tabs.edit_skater.dds_builder import png_to_bc3_dds
+            png_to_bc3_dds(png_path, dds_path)
+        except Exception as e:
+            raise UploadError(f"nvcompress failed: {reason} (built-in encoder failed too: {e})")
     out = _run([psgclitool, dds_path, f"{alias}.psg"], psg_dir)
     if out.returncode != 0:
         raise UploadError("PsgCliTool failed: " + out.stdout.decode(errors="ignore")[-200:])
@@ -377,6 +389,8 @@ def upload_psg_bytes(psg_bytes, progress=None):
 # ---------------------------------------------------------------------------
 # MY TEXTURES library: uploaded_textures.json + a folder of the PSGs and previews
 # ---------------------------------------------------------------------------
+CAT_EXTRACTED, CAT_CFSS, CAT_UPLOADED = "Extracted", "cfss", "Uploaded"
+CATEGORIES = [CAT_EXTRACTED, CAT_CFSS, CAT_UPLOADED]     # the My Textures categories
 UPLOADS_FILE = "uploaded_textures.json"
 LIBRARY_DIRNAME = "uploaded textures"       # next to the app, like the other export folders
 LEGACY_LIBRARY_DIR = "my_textures"           # where earlier builds kept them (inside data/)
@@ -422,6 +436,12 @@ def _save_uploads(items):
 
 def _same(a, b):
     return a.get("id") == b.get("id") if a.get("id") and b.get("id") else a == b
+
+
+def entry_category(entry):
+    """The My Textures category of a saved texture: its own (e.g. "cfss"), else "Extracted"
+    for one pulled from a link and "Uploaded" for everything else (older entries too)."""
+    return entry.get("category") or (CAT_EXTRACTED if entry.get("extracted") else CAT_UPLOADED)
 
 
 def entry_res(entry):
@@ -475,10 +495,12 @@ def _write_preview(png_path, dest):
         return False
 
 
-def save_texture(source, psg_bytes, preview_png=None, res=None, opacity=None, size=None, fit=None):
-    """Keep a texture before it is uploaded: its PSG and a preview go into uploaded textures/ and an entry (status "pending", no link yet) into uploaded_textures.json."""
+def save_texture(source, psg_bytes, preview_png=None, res=None, opacity=None, size=None, fit=None,
+                 content_hash=None, extracted=False, name=None, category=None, extra=None):
+    """Keep a texture before it is uploaded: its PSG and a preview go into uploaded textures/ and an entry (status "pending", no link yet) into uploaded_textures.json.
+    `name` overrides the name taken from the file name, `category` files it under a My Textures category (e.g. "cfss"), `extra` adds more fields to the entry."""
     is_link = is_rx2_url(source)
-    stem = rx2_name(source) if is_link else os.path.splitext(os.path.basename(source))[0]
+    stem = name or (rx2_name(source) if is_link else os.path.splitext(os.path.basename(source))[0])
     try:
         items = load_uploads()
         tex_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + f"{random.randint(0, 0xFFFF):04x}"
@@ -500,7 +522,12 @@ def save_texture(source, psg_bytes, preview_png=None, res=None, opacity=None, si
             "uploaded": None,
             "psg_file": tex_id + ".psg",
             "preview_file": None,
+            "hash": content_hash,      # identifies the picture, so an identical one isn't uploaded twice
+            "extracted": bool(extracted),
         }
+        entry["category"] = category or (CAT_EXTRACTED if extracted else CAT_UPLOADED)
+        if extra:
+            entry.update(extra)
         if preview_png and _write_preview(preview_png, os.path.join(folder, tex_id + ".png")):
             entry["preview_file"] = tex_id + ".png"
         if is_link:
@@ -541,10 +568,102 @@ def delete_texture(entry):
         return False
 
 
+def _pixel_hash(png_path, res):
+    """Fingerprint of the final picture (pixels + size kind) that is about to become a PSG."""
+    with Image.open(png_path) as img:
+        img = img.convert("RGBA")
+        return hashlib.sha1(f"{res}{img.size}".encode() + img.tobytes()).hexdigest()
+
+
+def _psg_hash(psg):
+    """Fingerprint of a PSG file, ignoring the 8-byte name hash that differs per upload."""
+    b = bytearray(psg)
+    b[HASH_OFFSET:HASH_OFFSET + 8] = bytes(8)
+    return hashlib.sha1(bytes(b)).hexdigest()
+
+
+def find_duplicate(content_hash):
+    """The saved, already uploaded texture with this fingerprint, or None."""
+    if content_hash:
+        for e in load_uploads():
+            if e.get("hash") == content_hash and e.get("link"):
+                return e
+    return None
+
+
+def find_by_link(url):
+    """The saved texture whose link is the same as `url` (see asset_core.link_key), or None."""
+    from tabs.edit_skater.asset_core import link_key
+    key = link_key(url)
+    if key:
+        for e in load_uploads():
+            if e.get("link") and link_key(e["link"]) == key:
+                return e
+    return None
+
+
+def set_category_if_empty(entry, category):
+    """File an already saved texture under `category` unless it is already in one.
+    Returns the updated entry."""
+    if entry.get("category") or entry.get("extracted"):
+        return entry
+    entry = dict(entry, category=category)
+    try:
+        _save_uploads([entry if _same(i, entry) else i for i in load_uploads()])
+    except OSError:
+        pass
+    return entry
+
+
+def res_for_dims(w, h):
+    """RES_LOW / RES_HIGH for a texture of this size. The two real sizes map to themselves;
+    anything else gets the smallest kind of texture id that is big enough for it."""
+    exact = res_for_size(w, h)
+    if exact:
+        return exact
+    low_w, low_h = RES_SIZES[RES_LOW]
+    return RES_LOW if w <= low_w and h <= low_h else RES_HIGH
+
+
+def upload_psgs_session(psgs, progress=None):
+    """Sign in ONCE, upload every PSG in `psgs` (a list of bytes), sign out. Returns a list
+    the same length: (link, None) for an upload that worked, (None, message) for one that
+    didn't - one bad texture doesn't stop the others. A sign-in problem raises UploadError."""
+    say = progress or (lambda _m: None)
+    try:
+        creds = upload_creds.load()
+    except upload_creds.CredentialsError as e:
+        raise UploadError(str(e))
+    say("Signing in...")
+    sock, token = sign_in(creds, say)
+    results = []
+    try:
+        for i, psg in enumerate(psgs, 1):
+            say(f"Uploading {i}/{len(psgs)}...")
+            try:
+                results.append((upload_psg(psg, token, creds["upload"]), None))
+            except UploadError as e:
+                results.append((None, str(e)))
+            except Exception as e:
+                results.append((None, f"{type(e).__name__}: {e}"))
+    finally:
+        try:
+            sock.close()
+        except Exception:
+            pass
+    return results
+
+
 def upload_image(image_path, temp_dir, res=RES_HIGH, opacity=1.0, progress=None, fit=FIT_FIT):
-    """Whole job: convert the picture (or .rx2 link/file, or .psg file), keep a copy in
-    My Textures, then sign in and upload it. Returns the link. If the upload fails the
-    texture is removed again, so My Textures only ever holds uploaded textures."""
+    """Link of the uploaded texture (see upload_image_ex)."""
+    return upload_image_ex(image_path, temp_dir, res, opacity, progress, fit)[0]
+
+
+def upload_image_ex(image_path, temp_dir, res=RES_HIGH, opacity=1.0, progress=None, fit=FIT_FIT):
+    """Whole job: convert the picture (or .rx2 link/file, or .psg file), then sign in and
+    upload it. Returns (link, name of the existing texture it duplicated or None).
+    An identical texture that is already in My Textures isn't uploaded again: its link is used.
+    A copy is kept in My Textures; if the upload fails it is removed again."""
     say = progress or (lambda _m: None)
     source = image_path.strip()
     if is_rx2_url(source):
@@ -553,18 +672,36 @@ def upload_image(image_path, temp_dir, res=RES_HIGH, opacity=1.0, progress=None,
         picture = rx2_file_to_png(source, temp_dir, say)
     else:
         picture = source
+    if os.path.splitext(picture)[1].lower() == ".psg" and opacity < 1.0:
+        # A PSG can't be faded directly: decode it to a picture, then let the normal picture
+        # path change the opacity and encode it back to a PSG.
+        with open(picture, "rb") as f:
+            raw_psg = f.read()
+        say("Converting PSG to change its opacity...")
+        decoded = os.path.join(temp_dir, "psg_decoded.png")
+        size = psg_to_png(raw_psg, decoded)
+        if not size:
+            raise UploadError("Couldn't read that PSG to change its opacity - use 100% opacity to upload it as is.")
+        picture, res = decoded, res_for_size(*size) or res
     if os.path.splitext(picture)[1].lower() == ".psg":
         with open(picture, "rb") as f:
             psg = f.read()
         say("Reading PSG...")
         png = os.path.join(temp_dir, "psg_preview.png")
         size = psg_to_png(psg, png)         # the PSG turned back into a picture for My Textures
-        entry = save_texture(source, psg, png if size else None,
-                             res_for_size(*size) if size else None, None, size)
+        chash, saver = _psg_hash(psg), (lambda: save_texture(
+            source, psg, png if size else None, res_for_size(*size) if size else None, None, size,
+            content_hash=chash))
     else:
         say("Converting picture...")
         psg, preview_png = image_to_psg(picture, temp_dir, res, opacity, fit)
-        entry = save_texture(source, psg, preview_png, res, opacity, fit=fit)
+        chash, saver = _pixel_hash(preview_png, res), (lambda: save_texture(
+            source, psg, preview_png, res, opacity, fit=fit, content_hash=chash))
+    dup = find_duplicate(chash)
+    if dup:
+        say(f"Duplicate of '{dup.get('name', 'a saved texture')}' - using its link, nothing uploaded.")
+        return dup["link"], dup.get("name", "texture")
+    entry = saver()
     try:
         link = upload_psg_bytes(psg, say)
     except UploadError:
@@ -572,4 +709,42 @@ def upload_image(image_path, temp_dir, res=RES_HIGH, opacity=1.0, progress=None,
             delete_texture(entry)       # My Textures only holds textures that were uploaded
         raise
     mark_uploaded(entry, link)
-    return link
+    return link, None
+
+
+MAX_PSG_BYTES = 16 * 1024 * 1024
+
+
+def extract_psg_link(url, temp_dir, progress=None):
+    """Download the PSG behind a texture link and add it to My Textures (marked "extracted").
+    Returns (entry, added); added is False if that link is already in My Textures."""
+    say = progress or (lambda _m: None)
+    url = url.strip()
+    if not url.lower().startswith(("http://", "https://")):
+        raise UploadError("A texture link has to start with http:// or https://")
+    have = find_by_link(url)
+    if have is not None:
+        return have, False
+    say(f"Downloading {os.path.basename(urlsplit(url).path) or url}...")
+    try:
+        with requests.get(url, stream=True, timeout=60, headers={"User-Agent": "TMenu"}) as r:
+            if r.status_code != 200:
+                raise UploadError(f"Couldn't download it (HTTP {r.status_code}).")
+            data = bytearray()
+            for chunk in r.iter_content(65536):
+                data += chunk
+                if len(data) > MAX_PSG_BYTES:
+                    raise UploadError("That file is too big to be a texture.")
+    except requests.RequestException as e:
+        raise UploadError(f"Couldn't download it: {e}")
+    psg = bytes(data)
+    if not psg.startswith(PSG_MAGIC):
+        raise UploadError("That link isn't a PSG texture.")
+    png = os.path.join(temp_dir, "extract.png")
+    size = psg_to_png(psg, png)
+    entry = save_texture(urlsplit(url).path or "extracted", psg, png if size else None,
+                         res_for_size(*size) if size else None, None, size,
+                         content_hash=_psg_hash(psg), extracted=True)
+    if entry is None:
+        raise UploadError("Couldn't save the texture to My Textures.")
+    return mark_uploaded(entry, url), True

@@ -26,6 +26,9 @@ RES_FILTERS = [("All resolutions", None),
                (tu.RES_LABELS[tu.RES_HIGH], tu.RES_HIGH)]
 DATE_FILTERS = [("Any date", None), ("Today", 1), ("Last 7 days", 7), ("Last 30 days", 30),
                 ("Last year", 365)]
+# The category dropdown. The categories themselves (Extracted / cfss / Uploaded) live in
+# texture_upload.py (CATEGORIES, entry_category) so the uploader and this window agree.
+ALL_CATEGORIES = "All categories"
 SORTS = ["Newest first", "Oldest first", "Name A-Z"]
 OPACITY_VIEWS = ["Alpha: Original", "Alpha: 255"]     # preview alpha: as saved, or forced fully opaque (255)
 
@@ -54,7 +57,13 @@ def entry_time(entry):
     return datetime.min
 
 
-def filter_entries(entries, text="", res=None, days=None, sort="Newest first", now=None):
+def categories_of(entries):
+    """The categories to offer: Extracted, cfss and Uploaded (always), then any other the saved textures are filed under."""
+    extra = {tu.entry_category(e) for e in entries} - set(tu.CATEGORIES)
+    return list(tu.CATEGORIES) + sorted(extra, key=str.lower)
+
+
+def filter_entries(entries, text="", res=None, days=None, sort="Newest first", now=None, category=ALL_CATEGORIES):
     """The entries that pass the filters, in the chosen order. Pure function (no Qt)."""
     now = now or datetime.now()
     text = text.strip().lower()
@@ -63,6 +72,8 @@ def filter_entries(entries, text="", res=None, days=None, sort="Newest first", n
         if text and text not in str(e.get("name", "")).lower() and text not in str(e.get("file", "")).lower():
             continue
         if res and tu.entry_res(e) != res:
+            continue
+        if category and category != ALL_CATEGORIES and tu.entry_category(e) != category:
             continue
         if days:
             when = entry_time(e)
@@ -118,7 +129,7 @@ def _pretty_time(dt):
 class TextureLibraryDialog(MetroForm):
 
     """Texturelibrarydialog."""
-    def __init__(self, parent, use_link, on_closed=None):
+    def __init__(self, parent, use_link, on_closed=None, start_category=None):
         super().__init__("My Textures", heading="My Textures", size=DIALOG_SIZE,
                          style=getattr(parent, "metro_style", None),
                          theme=getattr(parent, "theme", None),
@@ -128,6 +139,7 @@ class TextureLibraryDialog(MetroForm):
         self._entries = []
         self._current = None
         self._delete_armed = False
+        self._start_category = start_category
         theme = self.theme
 
         root = QVBoxLayout(self.body)
@@ -142,8 +154,10 @@ class TextureLibraryDialog(MetroForm):
         self.res_dd = MetroDropdown(self.body, items=[t for t, _ in RES_FILTERS], width=160)
         self.date_dd = MetroDropdown(self.body, items=[t for t, _ in DATE_FILTERS], width=120)
         self.sort_dd = MetroDropdown(self.body, items=SORTS, width=120)
+        self.category_dd = MetroDropdown(self.body, items=[ALL_CATEGORIES], width=140)
         self.opacity_dd = MetroDropdown(self.body, items=OPACITY_VIEWS, width=140)
-        for w in (self.search, self.res_dd, self.date_dd, self.sort_dd, self.opacity_dd):
+        for w in (self.search, self.res_dd, self.date_dd, self.category_dd,
+                  self.sort_dd, self.opacity_dd):
             bar.addWidget(w)
         bar.addStretch(1)
         root.addLayout(bar)
@@ -212,7 +226,7 @@ class TextureLibraryDialog(MetroForm):
 
         # -- wiring ---------------------------------------------------------
         self.search.textChanged.connect(lambda _t: self.refresh_list())
-        for dd in (self.res_dd, self.date_dd, self.sort_dd):
+        for dd in (self.res_dd, self.date_dd, self.category_dd, self.sort_dd):
             dd.currentIndexChanged.connect(lambda _i: self.refresh_list())
         self.opacity_dd.currentIndexChanged.connect(lambda _i: self.refresh_list())
         self.grid.currentItemChanged.connect(lambda cur, _prev: self._select(cur))
@@ -231,14 +245,28 @@ class TextureLibraryDialog(MetroForm):
         # only textures that really got a link (a failed upload is removed by the uploader;
         # this also hides any left over from earlier builds)
         self._entries = [e for e in tu.load_uploads() if e.get("link")]
+        self._fill_categories()
         self.refresh_list()
+
+    def _fill_categories(self):
+        """List the categories that exist, keeping the one that is picked (the first time,
+        the one the dialog was opened on)."""
+        keep = self._start_category or self.category_dd.currentText()
+        self._start_category = None
+        names = [ALL_CATEGORIES] + categories_of(self._entries)
+        self.category_dd.blockSignals(True)
+        self.category_dd.clear()
+        self.category_dd.addItems(names)
+        self.category_dd.setCurrentText(keep if keep in names else ALL_CATEGORIES)
+        self.category_dd.blockSignals(False)
 
     def _filters(self):
         """Filters."""
         return dict(text=self.search.text(),
                     res=RES_FILTERS[self.res_dd.currentIndex()][1],
                     days=DATE_FILTERS[self.date_dd.currentIndex()][1],
-                    sort=self.sort_dd.currentText())
+                    sort=self.sort_dd.currentText(),
+                    category=self.category_dd.currentText() or ALL_CATEGORIES)
 
     def refresh_list(self):
         """Refresh list."""
@@ -295,6 +323,9 @@ class TextureLibraryDialog(MetroForm):
         lines = [f"<b>{_esc(e.get('name', 'texture'))}</b>",
                  f"File: {_esc(e.get('file', '-'))}",
                  f"Resolution: {_esc(e.get('resolution', '-'))}"]
+        lines.append(f"Category: {_esc(tu.entry_category(e))}")
+        if e.get("cfss") and e.get("cfss") != e.get("name"):
+            lines.append(f"From CFSS: {_esc(e['cfss'])}")
         if e.get("fit") in tu.FIT_LABELS:
             lines.append(f"Fit: {_esc(tu.FIT_LABELS[e['fit']])}")
         lines += [_esc(t) for t in opacity_lines(e)]

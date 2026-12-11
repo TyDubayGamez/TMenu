@@ -2,6 +2,7 @@
 Pure-Python (no Qt, no tkinter) byte-level logic behind TMenu's ASSETS subtab."""
 
 import random
+import re
 import struct
 from dataclasses import dataclass, field
 
@@ -809,6 +810,13 @@ def apply_custom_texture(raw: bytes, label: str, url: str, res: str = RES_HIGH,
     return _apply_custom(raw, [label], url, res, channel, rng)
 
 
+def apply_custom_texture_parts(raw: bytes, labels, url: str, res: str = RES_HIGH,
+                               channel: str = DEFAULT_CHANNEL, rng=None):
+    """apply_custom_texture for a chosen group of parts at once. They share ONE decal (one
+    custom-texture slot), and a link the recipe already has is reused, never added twice."""
+    return _apply_custom(raw, list(labels), url, res, channel, rng)
+
+
 def apply_custom_texture_all(raw: bytes, url: str, res: str = RES_HIGH,
                              channel: str = DEFAULT_CHANNEL, rng=None):
     """apply_custom_texture for every gear part at once. All the parts that have the `channel` texture share ONE decal (so it costs a single custom-texture slot); parts that don't have that channel are left alone."""
@@ -995,3 +1003,86 @@ def _apply_custom(raw: bytes, labels, url: str, res: str, channel: str, rng):
             + _graphic_entry(url, asset_id, material, 0))
     end = compute_offsets(mid)["asset_lists_end"]
     return _apply(mid, [(end, end, tail)]), "added", info
+
+
+def link_key(url: str) -> str:
+    """What two texture links are compared by: scheme and host ignore case, a trailing
+    slash and surrounding spaces are ignored, the rest of the link must match exactly."""
+    url = (url or "").strip()
+    scheme, sep, rest = url.partition("://")
+    if not sep:
+        return url
+    host, slash, path = rest.partition("/")
+    return f"{scheme.lower()}://{host.lower()}{slash}{path}".rstrip("/")
+
+
+def all_texture_links(raw: bytes) -> list:
+    """Every download link stored anywhere in a recipe (no repeats, in recipe order).
+
+    The whole buffer is searched, not just the graphics section the walker found, so a
+    link is still found when the section after the asset lists can't be read. A link is
+    stored as a 4-byte length followed by the link itself, so every "http(s)://" is only
+    taken when the 4 bytes in front of it really give the length of a clean ASCII link
+    (the 8-byte ids that follow a link can look like text, so the length is what ends it)."""
+    raw = bytes(raw)
+    found = []           # (position in the recipe, link) for every link seen
+    pos_end = 0          # where the last accepted link ended, so a match inside it is skipped
+    for m in re.finditer(rb"https?://", raw, re.IGNORECASE):
+        pos = m.start()
+        if pos < pos_end or pos < 4:
+            continue
+        length = int.from_bytes(raw[pos - 4:pos], "big")
+        if not 11 <= length <= MAX_URL or pos + length > len(raw):
+            continue
+        chunk = raw[pos:pos + length]
+        if all(0x21 <= b <= 0x7E for b in chunk):
+            found.append((pos, chunk.decode("ascii")))
+            pos_end = pos + length
+    try:    # whatever the walker read as graphic entries counts too (same links, so no repeats)
+        offs = compute_offsets(raw)
+        for blk in offs["graphic_blocks"]:
+            url = _span(raw, blk["url"]).decode("ascii", errors="replace")
+            if url.lower().startswith(("http://", "https://")):
+                found.append((blk["url"][0], url))
+    except Exception:
+        pass
+    found.sort(key=lambda x: x[0])
+    out, seen = [], set()
+    for _pos, url in found:
+        key = link_key(url)
+        if key not in seen:
+            seen.add(key)
+            out.append(url)
+    return out
+
+
+def custom_texture_links(raw: bytes) -> list:
+    """Download links of the custom textures in a recipe (no repeats, in recipe order).
+    Reads the entire recipe - see all_texture_links."""
+    return all_texture_links(raw)
+
+
+def reroll_arenas(raw: bytes, rng=None):
+    """Give every custom texture of a recipe a fresh texture ID (same resolution kind) and
+    repoint every part at it. This makes the game fetch the textures again. Returns (new raw, count)."""
+    rng = rng or random.SystemRandom()
+    offs = compute_offsets(raw)
+    used, old = set(), []
+    for al in offs["asset_lists"]:
+        for a in al["assets"]:
+            decal = _is_decal_asset(raw, a)
+            for m in a["models"]:
+                for t in _model_textures(m):
+                    name = _span(raw, t["name"])
+                    used.add(name)
+                    if decal and name not in old:
+                        old.append(name)
+    mapping = {}
+    for name in old:
+        mapping[name] = _pick_arena(arena_res(name), used, rng)
+        used.add(mapping[name])
+    patches = [(*t["name"], mapping[_span(raw, t["name"])])
+               for al in offs["asset_lists"] for a in al["assets"] for m in a["models"]
+               for t in _model_textures(m) if _span(raw, t["name"]) in mapping]
+    return (_apply(raw, patches) if patches else raw), len(mapping)
+

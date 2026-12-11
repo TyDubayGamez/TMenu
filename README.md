@@ -31,7 +31,7 @@ TMenu connects to a PS3 running [webMAN-MOD](https://github.com/aldostools/webMA
 ## Tabs
 
 - **Connection** — connect to your PS3's IP and attach to the running game
-- **Edit Skater** — per-skater (1–5) editing: RGB colors, RGB swapping, body/face sliders, stance/style/posture, clothing recipes (including importing straight from a `skater.p` save), an **Assets** editor, a **Texture Uploading** tool, clothing lock, graphics, invisible parts, gender, team & player names
+- **Edit Skater** — per-skater (1–5) editing: RGB colors, RGB swapping, body/face sliders, stance/style/posture, clothing recipes (including importing straight from a `skater.p` save), an **Assets** editor, a **Texture Uploading** tool, a **CFSS** importer, clothing lock, graphics, invisible parts, gender, team & player names
 - **Challenge** — **Party Play** (Better Party Play, 1 Player Party Play) and **Timers** (bail/ragdoll/HoM/S.K.A.T.E./1up/spot-battle timers; leave a box empty and SET writes the vanilla default)
 - **Toggleables** — on-board, off-board, environment, and misc gameplay toggles (see [Toggleables](#toggleables) below)
 - **Adjustables** — global values like ollie height, jump height, and plant height
@@ -82,6 +82,46 @@ TMenu turns whatever you give it into a Skate 3 texture (`.psg`), uploads it, an
 
 Pictures are resized to **Low res (256x128)** or **High res (512x512)** using your chosen **Fit** mode and opacity, converted to a PSG, and uploaded. Every texture is saved to **My Textures** (below) before it uploads, and kept only if the upload succeeds. Uploading needs no console; applying a link to a part does.
 
+### The 5 texture limit (and how links are reused)
+
+A skater's recipe can hold at most **5 different custom textures** (5 different download links). This is a limit of the recipe, not of TMenu. It counts *links*, not parts, so:
+
+- **Only 5 different textures can be used on one skater**, in total, whether they came from UPLOAD, APPLY LINK, EXTRACT or CFSS.
+- **The same texture can be reused as many times as you like.** Put one texture on every part, on several parts, or on several channels (diffuse, normal, ...) and the recipe stores **one link** for it and uses one slot, shared by all of them.
+- Putting a new picture on a part that already has a custom texture **replaces** it instead of using another slot.
+- Hitting the limit never loses anything: the textures you made are still in **My Textures**, they just can't all be on the same skater at once. TMenu tells you when the limit stops something from being applied.
+
+### Extract textures, duplicates and re-rolling
+
+- **EXTRACT TEXTURES** adds textures to My Textures from their links.
+  - Paste a PSG link in the link box to extract that one (no console needed), or leave the box empty to extract every custom texture link on the selected skater (needs the console).
+  - The **whole recipe** is searched for links, not just its graphics section, so none are missed.
+  - Every link found is **compared with the links My Textures already has** (ignoring upper/lower case and a trailing `/`; a link that shows up twice in the recipe counts once). Only links that **aren't there yet** are downloaded and added. The status says how many were found, added, and already there.
+  - Extracted textures are filed under the **Extracted** category in My Textures.
+  - A skater has at most 5 custom textures (see above), so a recipe gives at most 5 links.
+- **Duplicates are not uploaded twice.** If you upload a picture that is identical to one already in My Textures, TMenu reuses that texture's link instead of uploading it again. Only textures saved by this version and later can be matched.
+- **REROLL ARENA IDS** gives every custom texture on the selected skater a new texture ID (same resolution kind) and repoints the parts at it, which makes the game fetch the textures again. Use it when a texture doesn't reload properly. It doesn't add textures, so it never runs into the 5 texture limit.
+
+### CFSS (outfit packs)
+
+**EDIT SKATER > CFSS** turns a `.cfss` outfit pack into a skater recipe whose textures load from uploaded links, so the outfit works without anyone having the pack's texture files.
+
+A `.cfss` is just a **renamed zip** holding:
+- `ALIAS_SKATER/SKATER.P` — a skater.p save. Its **skater 1** is the outfit's recipe.
+- `CHARACTER_TEXTURES/0x<id>.psg` — the outfit's custom textures, which were never uploaded anywhere. Each file is named after the texture id the recipe points at.
+- `config.json` (title and description) and `skater.png` (a preview) — optional, shown after loading.
+
+**Steps**
+1. **BROWSE** to the `.cfss` (or paste its path) and **LOAD CFSS**. TMenu reads skater 1 out of the pack's skater.p and compares the texture ids in its recipe with the file names in the pack's texture folder. The textures the recipe really uses are listed with the parts they're on. Texture files the recipe doesn't use are left out and not uploaded.
+2. **UPLOAD TEXTURES** uploads each texture it found (one sign-in for all of them) and rebuilds the recipe: every place that used one of the pack's textures now loads it from its link. Uploading needs no console. The rebuilt recipe is also saved to `recipes/cfss/<title>.recipe` so you can load it later with RECIPES > IMPORT.
+3. **INJECT RECIPE** writes the rebuilt recipe into the chosen skater slot (needs the console; **UNDO** works on it).
+
+**What to know**
+- **Every texture is uploaded once and has one link.** If the pack uses a texture on several parts (or in several channels) they all share that one link and one slot. A texture that is already in My Textures (same picture) isn't uploaded again, its link is used.
+- **5 texture limit.** The recipe can only hold 5 different custom textures. If a pack has more than that, **all of them are still uploaded** and saved in My Textures (category `cfss`), but only the first 5 go into the recipe and the rest are left as they were. A **warning** is shown when you load the pack and again after the upload, saying how many fit and listing the ones that didn't. You can use the others later from My Textures.
+- **Size.** Every texture is **forced to 512x512** before it's uploaded (nearly all of them are squares). The only exception is a **256x128** texture, or one of that 2:1 shape, which stays low res (256x128). A texture already at its size is left untouched. Resizing needs Windows and the `tools` folder like normal uploads; if a texture can't be resized it's uploaded as it is and a warning says so.
+- **Where they go.** The textures are saved in **My Textures** under the **cfss** category (named `<pack title> - <part>`), and the **MY TEXTURES (CFSS)** button on the tab opens My Textures on that category.
+
 ### Upload server and thanks
 
 Uploads go to the Skate 3 Blaze server made by **Wispp**: <https://github.com/skate6743/Skate3BlazeServer>. Wispp gave me permission to use his server for TMenu's uploader, so please **thank him**, and go star his repo.
@@ -91,6 +131,13 @@ Uploads go to the Skate 3 Blaze server made by **Wispp**: <https://github.com/sk
 **Do not upload NSFW content to the server.** I am not responsible for what users upload or for anything that happens as a result of it. Uploads are your own responsibility.
 
 ### My Textures
+
+Every texture is filed in one of three **categories**, picked with the **category** dropdown (next to the name / resolution / date filters):
+- **Extracted** — pulled from a link with EXTRACT TEXTURES.
+- **cfss** — uploaded from a `.cfss` pack on the CFSS tab.
+- **Uploaded** — your own pictures, `.rx2` and `.psg` files from TEXTURE UPLOADING.
+
+Textures saved by an older version are sorted into Extracted or Uploaded automatically. The details panel shows a texture's category and, for cfss textures, which pack it came from.
 
 Every texture you upload is listed in **MY TEXTURES**. Open it from the uploader to see thumbnails, filter them (name, resolution, date) and sort them. For each one you can **USE LINK** (fills the link box, then **APPLY LINK** on a part), **COPY LINK**, or **DELETE** it. Files live in `uploaded textures/` and the list is in `data/uploaded_textures.json`. It works without the console. Details are below.
 
@@ -157,7 +204,8 @@ TMenu/
   ui/               Metro widget kit, color picker, shared field widgets
   tabs/             one module per tab (+ *_data.py for its addresses)
     challenge/      CHALLENGE tab
-    edit_skater/    EDIT SKATER tab, recipe/asset logic, Default Recipes picker
+    edit_skater/    EDIT SKATER tab, recipe/asset logic, Default Recipes picker,
+                    texture uploading + My Textures, and the CFSS importer (cfss_import.py / cfss_tab.py)
     binds/          BINDS tab and keyboard hooks
   data/             settings/theme/challenge JSONs
   Default Recipes/  shipped default recipes (one subfolder per category)

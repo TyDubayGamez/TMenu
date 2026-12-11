@@ -133,3 +133,26 @@ def save_dds(source_path: str, dest_path: str, **kwargs) -> int:
     with open(dest_path, "wb") as f:
         f.write(data)
     return len(data)
+
+
+def make_dds_header(w: int, h: int, mips: int) -> bytes:
+    """Standard 128-byte DXT5 DDS header for any size (same layout as DDS_HEADER_TEMPLATE)."""
+    top = max(1, (w + 3) // 4) * max(1, (h + 3) // 4) * 16
+    fields = [124, 0x000A1007, h, w, top, 1, mips] + [0] * 11     # size, flags, h, w, linear size, depth, mips, reserved
+    fields += [32, 4]                                              # pixel format: size, FOURCC flag
+    return b"DDS " + b"".join(f.to_bytes(4, "little") for f in fields) + b"DXT5" + bytes(20) + \
+        (0x00401008).to_bytes(4, "little") + bytes(16)             # caps: texture | mipmap | complex
+
+
+def png_to_bc3_dds(png_path: str, dds_path: str) -> None:
+    """Pure-Python stand-in for `nvcompress -bc3` (no AVX needed): full mip chain, DXT5."""
+    with Image.open(png_path) as img:
+        base = img.convert("RGBA")
+    payload = bytearray()
+    mips = 0
+    for mip in generate_mip_chain(base):
+        payload += encode_dxt5(_pad_to_multiple_of_4(np.array(mip, dtype=np.uint8)))
+        mips += 1
+    with open(dds_path, "wb") as f:
+        f.write(make_dds_header(base.width, base.height, mips) + bytes(payload))
+

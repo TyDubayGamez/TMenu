@@ -38,10 +38,59 @@ def _transparent(widget):
     return widget
 
 
+class ExtractWorker(QThread):
+    """Downloads texture links and adds them to My Textures, off the GUI thread."""
+    progress = Signal(str)
+    done = Signal(str)
+
+    def __init__(self, urls, parent=None):
+        super().__init__(parent)
+        self.urls = urls
+
+    def run(self):
+        """Compare every link with the ones My Textures already has first (repeats inside the
+        list count once), then download and add only the ones that aren't there yet."""
+        temp_dir = tempfile.mkdtemp(prefix="tmenu_ext_")
+        added = have = 0
+        errors = []
+        # Step 1: compare. `seen` holds the normalised form of every link looked at so far, so a
+        # link that appears twice in the recipe is only handled once; links that My Textures
+        # already has are counted but never downloaded. Only the rest go into `todo`.
+        seen, todo = set(), []
+        for url in self.urls:
+            key = core.link_key(url)
+            if key in seen:
+                continue
+            seen.add(key)
+            if tu.find_by_link(url) is not None:
+                have += 1
+            else:
+                todo.append(url)
+        # Step 2: download and add only the new ones.
+        try:
+            for i, url in enumerate(todo, 1):
+                self.progress.emit(f"Extracting {i}/{len(todo)}...")
+                try:
+                    _entry, new = tu.extract_psg_link(url, temp_dir, self.progress.emit)
+                    added, have = added + new, have + (not new)
+                except tu.UploadError as e:
+                    errors.append(str(e))
+                except Exception as e:
+                    errors.append(f"{type(e).__name__}: {e}")
+        finally:
+            shutil.rmtree(temp_dir, ignore_errors=True)
+        msg = (f"Found {len(seen)} link(s) in the recipe: added {added} to MY TEXTURES "
+               f"(category: Extracted), {have} already there.")
+        if errors:
+            msg += f" {len(errors)} failed: {errors[0]}"
+        self.done.emit(msg)
+
+
 class UploadWorker(QThread):
     """Converts and uploads off the GUI thread (sign-in alone can take several seconds)."""
     progress = Signal(str)
     succeeded = Signal(str)     # link
+    dup_name = None             # set when an identical texture was already uploaded
     failed = Signal(str)
 
     def __init__(self, path, res, opacity, fit, parent=None):
@@ -52,8 +101,9 @@ class UploadWorker(QThread):
         """Run."""
         temp_dir = tempfile.mkdtemp(prefix="tmenu_tex_")
         try:
-            self.succeeded.emit(tu.upload_image(self.path, temp_dir, self.res, self.opacity,
-                                                progress=self.progress.emit, fit=self.fit))
+            link, self.dup_name = tu.upload_image_ex(self.path, temp_dir, self.res, self.opacity,
+                                                     progress=self.progress.emit, fit=self.fit)
+            self.succeeded.emit(link)
         except tu.UploadError as e:
             self.failed.emit(str(e))
         except Exception as e:      # never let a thread die silently
@@ -97,6 +147,8 @@ def build(tab, win, state):
 
     undo_btn = MetroButton(target_group, text="UNDO", width=FIELD_W, height=BTN_H)
     target_group.add(undo_btn)
+    reroll_btn = MetroButton(target_group, text="REROLL ARENA IDS", width=FIELD_W, height=BTN_H)
+    target_group.add(reroll_btn)
 
     # ------------------------------------------------------------------
     # Right column: TEXTURE
@@ -144,6 +196,8 @@ def build(tab, win, state):
     tex_group.add(link_btn)
     library_btn = MetroButton(tex_group, text="MY TEXTURES", width=FIELD_W, height=BTN_H)
     tex_group.add(library_btn)
+    extract_btn = MetroButton(tex_group, text="EXTRACT TEXTURES", width=FIELD_W, height=BTN_H)
+    tex_group.add(extract_btn)
     preview_btn = MetroButton(tex_group, text="TEXTURE PREVIEW", width=FIELD_W, height=BTN_H)
     tex_group.add(preview_btn)
 
@@ -157,7 +211,7 @@ def build(tab, win, state):
     # helpers
     # ------------------------------------------------------------------
     worker_ref = {"w": None}
-    busy_widgets = (upload_btn, upload_apply_btn, link_btn, refresh_btn, undo_btn)
+    busy_widgets = (upload_btn, upload_apply_btn, link_btn, refresh_btn, undo_btn, reroll_btn, extract_btn)
 
     def say(text):
         status_lbl.setText(text)
@@ -344,7 +398,8 @@ def build(tab, win, state):
             """Ok."""
             link_box.setText(url)
             if not apply:
-                say("Uploaded - it's in MY TEXTURES. Connect, pick a part and APPLY LINK to use it.")
+                say(f"Already uploaded as '{w.dup_name}' - reusing its link. Connect, pick a part and APPLY LINK to use it."
+                    if w.dup_name else "Uploaded - it's in MY TEXTURES. Connect, pick a part and APPLY LINK to use it.")
             else:
                 try:
                     say(apply_link(url, res, part, channel))
@@ -378,6 +433,54 @@ def build(tab, win, state):
         except Exception as e:
             say(str(e))
 
+    def on_reroll():
+        """Give every custom texture on this skater a new texture ID so the game loads them again."""
+        if not ready():
+            return
+        try:
+            skater = _skater_num(skater_dd)
+            raw = recipe_io.read_recipe(state, skater)
+            new_raw, n = core.reroll_arenas(raw)
+            if not n:
+                say("This skater has no custom textures to re-roll.")
+                return
+            recipe_io.write_recipe(state, skater, raw, new_raw, "re-rolled texture IDs")
+            current["raw"] = new_raw
+            fill_parts(new_raw, part_dd.currentText())
+            say(f"Skater {skater}: re-rolled {n} texture ID(s) - the game will fetch them again.")
+        except Exception as e:
+            say(str(e))
+
+    def on_extract():
+        """Add textures to My Textures from the link in the link box, or (empty box) from every
+        custom texture link on the selected skater."""
+        link = link_box.text().strip()
+        if link.lower().startswith(("http://", "https://")) and not tu.is_rx2_url(link):
+            urls = [link]
+        else:
+            if not ready():
+                return
+            try:
+                urls = core.custom_texture_links(recipe_io.read_recipe(state, _skater_num(skater_dd)))
+            except Exception as e:
+                say(str(e))
+                return
+            if not urls:
+                say("No custom textures on this skater. (Or paste a PSG link in the link box.)")
+                return
+        set_busy(True)
+        w = ExtractWorker(urls, win)
+        worker_ref["w"] = w
+        w.progress.connect(say)
+
+        def finished(msg):
+            say(msg)
+            set_busy(False)
+            refresh_library()
+
+        w.done.connect(finished)
+        w.start()
+
     def on_undo():
         """On undo."""
         if not ready():
@@ -401,6 +504,8 @@ def build(tab, win, state):
     library_btn.clicked.connect(open_library)
     preview_btn.clicked.connect(open_preview)
     undo_btn.clicked.connect(on_undo)
+    reroll_btn.clicked.connect(on_reroll)
+    extract_btn.clicked.connect(on_extract)
     part_dd.currentTextChanged.connect(lambda _t: fill_channels(current["raw"]) if current["raw"] else None)
     skater_dd.currentTextChanged.connect(lambda _t: do_refresh(announce=False) if state.is_ready() else None)
     recipe_io.undo_stack(state).listeners.append(refresh_undo_button)

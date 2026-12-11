@@ -1,5 +1,5 @@
 """edit_skater_tab.py
-Builds the EDIT SKATER tab as its own row of subtabs (RGB / BODY MODS / STYLE / RECIPES / CLOTHING LOCK / GRAPHICS / EXTRA / TEAM NAMES), using the same MetroTabControl the top-level tabs use, just smaller - same underline animation, same look, scaled down."""
+Builds the EDIT SKATER tab as its own row of subtabs (RGB / BODY MODS / STYLE / RECIPES / CLOTHING LOCK / GRAPHICS / EXTRA / ASSETS / TEXTURE UPLOADING / CFSS / TEAM NAMES), using the same MetroTabControl the top-level tabs use, just smaller - same underline animation, same look, scaled down."""
 
 import os
 import struct
@@ -13,7 +13,7 @@ from ui.TsUI_qt import (
     MetroTabControl, MetroSwitch, show_subtab_gallery,
 )
 from ui.color_picker import open_color_picker
-from tabs.edit_skater import asset_editor_tab, texture_upload_tab
+from tabs.edit_skater import asset_editor_tab, cfss_tab, texture_upload_tab
 from tabs.edit_skater import skaterp_extractor
 from tabs.edit_skater.skaterp_import_dialog import SkaterPImportDialog
 from core.app_paths import export_dir, export_save_path
@@ -62,6 +62,7 @@ def _populate_subtabs(subtabs, win, state):
     subtabs.add("EXTRA")
     subtabs.add("ASSETS")
     subtabs.add("TEXTURE UPLOADING")
+    subtabs.add("CFSS")
     subtabs.add("TEAM NAMES")
 
     _build_rgb(colors_frame, rgb_swap_frame, win, state)
@@ -73,6 +74,7 @@ def _populate_subtabs(subtabs, win, state):
     _build_extra(subtabs.tab("EXTRA"), state)
     asset_editor_tab.build(subtabs.tab("ASSETS"), win, state)
     texture_upload_tab.build(subtabs.tab("TEXTURE UPLOADING"), win, state)
+    cfss_tab.build(subtabs.tab("CFSS"), win, state)
     _build_names(subtabs.tab("TEAM NAMES"), state)
 
 
